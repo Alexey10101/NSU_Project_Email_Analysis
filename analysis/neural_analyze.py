@@ -1,12 +1,11 @@
 """
-Нейросетевой анализ письма по абзацам методом текстовых возмущений.
-Distilbert заменяет слова, qwen оценивает изменение предсказуемости текста.
+оценивает письма по абзацам через кривизну условной вероятности токенов.
+сравнивает лог-вероятности базовой и инструктивной моделей без переписывания текста.
 """
 
 import argparse
 import json
 import math
-import random
 import re
 import sys
 from pathlib import Path
@@ -16,95 +15,106 @@ from parser import EmailParser, clean_email_body
 from text_analyze import sigmoid
 
 
-class PerturbationDetector:
-    mask_name = "distilbert-base-uncased"
-    eval_name = "Qwen/Qwen2.5-0.5B"
+DEFAULT_REF_MODEL = "Qwen/Qwen2.5-1.5B"
+DEFAULT_EVAL_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
+DEFAULT_PERTURBATIONS = 1
+DEFAULT_SEED = 42
 
-    def __init__(self):
+
+class FastDetector:
+    def __init__(self, ref_model_name=DEFAULT_REF_MODEL, eval_model_name=DEFAULT_EVAL_MODEL):
         import torch
-        from transformers import AutoModelForCausalLM, AutoModelForMaskedLM, AutoTokenizer
+        from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.torch = torch
-        self.mask_tokenizer = AutoTokenizer.from_pretrained(self.mask_name)
-        self.mask_model = AutoModelForMaskedLM.from_pretrained(self.mask_name).eval()
-        self.eval_tokenizer = AutoTokenizer.from_pretrained(self.eval_name)
-        self.eval_model = AutoModelForCausalLM.from_pretrained(self.eval_name).eval()
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        dtype = torch.float16 if self.device == "cuda" else torch.float32
+        # mask_name оставлен для совместимости с метаданными catboost
+        self.mask_name = ref_model_name
+        self.eval_name = eval_model_name
+        print(f"загрузка {ref_model_name} и {eval_model_name} на {self.device}...", file=sys.stderr)
 
-    def _get_loss(self, text):
-        inputs = self.eval_tokenizer(text, return_tensors="pt", truncation=True, max_length=512)
-        if inputs["input_ids"].shape[-1] < 2:
+        self.tokenizer = AutoTokenizer.from_pretrained(eval_model_name)
+        self.eval_model = AutoModelForCausalLM.from_pretrained(
+            eval_model_name, dtype=dtype, low_cpu_mem_usage=True).to(self.device).eval()
+        self.ref_model = None
+        if ref_model_name != eval_model_name:
+            if len(AutoTokenizer.from_pretrained(ref_model_name)) != len(self.tokenizer):
+                raise ValueError("токенизаторы базовой и оценивающей моделей не совпадают")
+            self.ref_model = AutoModelForCausalLM.from_pretrained(
+                ref_model_name, dtype=dtype, low_cpu_mem_usage=True).to(self.device).eval()
+        print("модели загружены", file=sys.stderr)
+
+    def _score_chunk(self, text):
+        inputs = self.tokenizer(text, return_tensors="pt", truncation=True, max_length=512).to(self.device)
+        ids = inputs["input_ids"]
+        if ids.shape[-1] < 4:
             return None
+        labels = ids[:, 1:]
         with self.torch.inference_mode():
-            loss = float(self.eval_model(**inputs, labels=inputs["input_ids"]).loss)
-        return loss if math.isfinite(loss) else None
-
-    def perturb_text(self, words, eligible, rng):
-        index = rng.choice(eligible)
-        masked = list(words)
-        masked[index] = self.mask_tokenizer.mask_token
-        inputs = self.mask_tokenizer(" ".join(masked), return_tensors="pt", truncation=True, max_length=512)
-        positions = (inputs["input_ids"][0] == self.mask_tokenizer.mask_token_id).nonzero(as_tuple=True)[0]
-        if len(positions) != 1:
+            logits_score = self.eval_model(**inputs, use_cache=False).logits[:, :-1, :].float()
+            logits_ref = (logits_score if self.ref_model is None
+                          else self.ref_model(**inputs, use_cache=False).logits[:, :-1, :].float())
+        vocab = min(logits_ref.size(-1), logits_score.size(-1))
+        if int(labels.max().item()) >= vocab:
             return None
-
-        with self.torch.inference_mode():
-            logits = self.mask_model(**inputs).logits[0, positions[0]]
-        for token_id in logits.topk(10).indices.tolist():
-            token = self.mask_tokenizer.convert_ids_to_tokens(token_id)
-            if token.isalpha() and token.casefold() != words[index].casefold():
-                masked[index] = token.capitalize() if words[index][0].isupper() else token
-                return " ".join(masked)
-        return None
-
-    def evaluate_paragraph(self, words, n_perturbations, rng):
-        eligible = [i for i, word in enumerate(words) if len(word) > 3 and word.isalpha()]
-        if not eligible:
+        probs_ref = self.torch.softmax(logits_ref[..., :vocab], dim=-1)
+        log_probs = self.torch.log_softmax(logits_score[..., :vocab], dim=-1)
+        real = log_probs.gather(-1, labels.unsqueeze(-1)).squeeze(-1)
+        mean = (probs_ref * log_probs).sum(dim=-1)
+        variance = ((probs_ref * log_probs.square()).sum(dim=-1) - mean.square()).clamp(min=0.0)
+        total_var = float(variance.sum().item())
+        if not math.isfinite(total_var) or total_var <= 1e-8:
             return None
-        original_loss = self._get_loss(" ".join(words))
-        if original_loss is None:
-            return None
+        value = float((real.sum() - mean.sum()).item()) / math.sqrt(total_var)
+        return value if math.isfinite(value) else None
 
-        losses = []
-        for _ in range(n_perturbations):
-            variant = self.perturb_text(words, eligible, rng)
-            loss = self._get_loss(variant) if variant else None
-            if loss is not None:
-                losses.append(loss)
-        return sum(losses) / len(losses) - original_loss if losses else None
+    def evaluate(self, text, n_perturbations=DEFAULT_PERTURBATIONS, seed=DEFAULT_SEED):
+        paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+        chunks, pending = [], []
+        for paragraph in paragraphs:
+            pending.append(paragraph)
+            if sum(len(part.split()) for part in pending) >= 20:
+                chunks.append("\n\n".join(pending))
+                pending.clear()
+        if pending:
+            tail = "\n\n".join(pending)
+            if chunks:
+                chunks[-1] = f"{chunks[-1]}\n\n{tail}"
+            else:
+                chunks.append(tail)
 
-    def evaluate(self, text, n_perturbations=5, seed=42):
-        if n_perturbations < 1:
-            raise ValueError("число возмущений должно быть положительным")
-        rng = random.Random(seed)
-        paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if len(p.split()) >= 10]
         scores = []
-        for paragraph in paragraphs or [text]:
-            words = paragraph.split()[:250]
-            if len(words) < 5:
+        for chunk in chunks:
+            if len(chunk.split()) < 5:
                 continue
-            value = self.evaluate_paragraph(words, n_perturbations, rng)
-            if value is not None:
-                scores.append((value, " ".join(words[:20])))
+            score = self._score_chunk(chunk)
+            if score is not None:
+                scores.append((score, chunk))
         if not scores:
-            return dict(neural_ai_status="insufficient_text", neural_discrepancy=None)
+            return dict(neural_ai_status="insufficient_text", neural_discrepancy=None,
+                        neural_mean_discrepancy=None, neural_ai_score=None,
+                        neural_ai_reasons=["недостаточно текста для анализа"])
 
         maximum, excerpt = max(scores, key=lambda row: row[0])
-        return dict(neural_ai_status="ok", neural_discrepancy=maximum,
-                    neural_mean_discrepancy=sum(value for value, _ in scores) / len(scores),
-                    most_suspicious_excerpt=excerpt)
+        return dict(neural_ai_status="ok", neural_discrepancy=round(maximum, 6),
+                    neural_mean_discrepancy=round(sum(x for x, _ in scores) / len(scores), 6),
+                    neural_ai_score=None,
+                    neural_ai_reasons=["кривизна условной вероятности по абзацам"],
+                    most_suspicious_excerpt=excerpt[:120])
 
 
 _detector = None
 
 
-def get_detector():
+def get_detector(ref_model_name=DEFAULT_REF_MODEL, eval_model_name=DEFAULT_EVAL_MODEL):
     global _detector
-    if _detector is None:
-        _detector = PerturbationDetector()
+    if _detector is None or (_detector.mask_name, _detector.eval_name) != (ref_model_name, eval_model_name):
+        _detector = FastDetector(ref_model_name, eval_model_name)
     return _detector
 
 
-def analyze_email_from_file(file_path, n_perturbations=4, seed=42):
+def analyze_email_from_file(file_path, n_perturbations=DEFAULT_PERTURBATIONS, seed=DEFAULT_SEED):
     parsed = EmailParser().parse_from_file(file_path)
     text = clean_email_body(parsed.text_plain or parsed.extracted_text_from_html)
     return dict(subject=parsed.subject, **get_detector().evaluate(text, n_perturbations, seed))
@@ -114,33 +124,25 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("file", type=Path, help="письмо или папка с eml")
     cli.add_argument("--output", type=Path)
-    cli.add_argument("--roberta", action="store_true", help="использовать RoBERTa-large и Qwen2.5-1.5B")
-    cli.add_argument("--perturbations", type=int, default=4)
     cli.add_argument("--calibration", type=Path, help="json-отчёт проверки нейросети")
-    cli.add_argument("--seed", type=int, default=42)
+    cli.add_argument("--ref-model", default=DEFAULT_REF_MODEL)
+    cli.add_argument("--eval-model", default=DEFAULT_EVAL_MODEL)
+    cli.add_argument("--seed", type=int, default=DEFAULT_SEED)
     args = cli.parse_args()
-    if args.perturbations is not None and args.perturbations < 1:
-        cli.error("--perturbations должно быть положительным")
     try:
-        analyze = analyze_email_from_file
-        detector = get_detector
-        if args.roberta:
-            from neural_roberta import analyze_email_from_file as analyze, get_detector as detector
+        model = get_detector(args.ref_model, args.eval_model)
         report = json.loads(args.calibration.read_text(encoding="utf-8")) if args.calibration else None
-        if report and "calibration" not in report:
-            report = report["roberta" if args.roberta else "distilbert"]
         if report:
-            model = detector()
-            expected = (model.mask_name, model.eval_name, args.perturbations, args.seed)
-            actual = tuple(report[key] for key in ("mask_model", "eval_model", "perturbations", "seed"))
-            if expected != actual:
-                raise ValueError("калибровка рассчитана для других настроек")
+            if (model.mask_name, model.eval_name) != (report["mask_model"], report["eval_model"]):
+                raise ValueError("калибровка рассчитана для других моделей")
             cal = report["calibration"]
             if not cal.get("usable", True):
                 raise ValueError("на validation не найден рабочий порог")
 
         def evaluate(path):
-            result = analyze(path, args.perturbations, args.seed)
+            parsed = EmailParser().parse_from_file(path)
+            text = clean_email_body(parsed.text_plain or parsed.extracted_text_from_html)
+            result = dict(subject=parsed.subject, **model.evaluate(text, DEFAULT_PERTURBATIONS, args.seed))
             score = result["neural_discrepancy"]
             if report and score is not None:
                 probability = sigmoid(cal["weight"] * score + cal["bias"])

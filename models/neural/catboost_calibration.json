@@ -1,0 +1,24 @@
+{
+  "weight": 0.4135837369967013,
+  "bias": 0.0365815150469715,
+  "threshold": 0.5504635490046933,
+  "max_fpr": 0.2,
+  "fitted_on": "validation",
+  "usable": true,
+  "validation_metrics": {
+    "precision": 0.7058823529411765,
+    "recall": 0.48,
+    "f1": 0.5714285714285713,
+    "roc_auc": 0.6489,
+    "fpr": 0.2,
+    "accuracy": 0.64,
+    "brier": 0.2362166342750293,
+    "confusion": {
+      "tp": 48.0,
+      "fp": 20.0,
+      "fn": 52.0,
+      "tn": 80.0
+    }
+  },
+  "model_sha256": "77c451358decb7df02fe7727214efa41ef393a24aff1d7c9220ab07ea79d7e35"
+}

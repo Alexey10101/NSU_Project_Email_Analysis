@@ -1,0 +1,68 @@
+{
+  "model_sha256": "77c451358decb7df02fe7727214efa41ef393a24aff1d7c9220ab07ea79d7e35",
+  "mode": "neural_features",
+  "used_blocks": [
+    "text_features",
+    "neural_features"
+  ],
+  "splits": {
+    "train": {
+      "emails": 200,
+      "groups": 100
+    },
+    "validation": {
+      "emails": 200,
+      "groups": 100
+    },
+    "test": {
+      "emails": 200,
+      "groups": 100
+    }
+  },
+  "threshold": 0.5504635490046933,
+  "validation": {
+    "precision": 0.7058823529411765,
+    "recall": 0.48,
+    "f1": 0.5714285714285713,
+    "roc_auc": 0.6489,
+    "fpr": 0.2,
+    "accuracy": 0.64,
+    "brier": 0.2362166342750293,
+    "confusion": {
+      "tp": 48.0,
+      "fp": 20.0,
+      "fn": 52.0,
+      "tn": 80.0
+    }
+  },
+  "test": {
+    "precision": 0.5942028985507246,
+    "recall": 0.41,
+    "f1": 0.485207100591716,
+    "roc_auc": 0.6099,
+    "fpr": 0.28,
+    "accuracy": 0.565,
+    "brier": 0.24086067504455516,
+    "confusion": {
+      "tp": 41.0,
+      "fp": 28.0,
+      "fn": 59.0,
+      "tn": 72.0
+    }
+  },
+  "feature_importance": {
+    "text_sentence_count": 6.077963904865437,
+    "text_avg_sentence_len": 17.24148054104447,
+    "text_sentence_len_variance": 15.787067395488629,
+    "text_burstiness_ratio": 11.020084276384221,
+    "text_vocab_richness_ttr": 8.827614467281755,
+    "text_ai_buzzwords_count": 1.68679318600767,
+    "text_multi_punctuation_count": 2.3047014300251236,
+    "text_bracket_smiles_count": 0.0,
+    "text_caps_words_count": 3.7057579851256186,
+    "neural_discrepancy": 15.521101713859402,
+    "neural_mean_discrepancy": 17.827435099917693
+  },
+  "meets_quality_target": false,
+  "note": "калибровка и порог получены только на validation; test использован один раз для итоговой проверки"
+}
