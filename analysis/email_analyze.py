@@ -31,15 +31,13 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("file", type=Path, help="письмо eml или папка")
     cli.add_argument("--output", type=Path)
-    cli.add_argument("--neural", choices=("distilbert", "roberta"))
+    cli.add_argument("--neural", action="store_true")
     cli.add_argument("--models", type=Path, default=boosting_analyze.MODEL_PATH.parent)
     args = cli.parse_args()
     try:
         neural = None
-        if args.neural == "distilbert":
+        if args.neural:
             from neural_analyze import analyze_email_from_file as neural
-        elif args.neural == "roberta":
-            from neural_roberta import analyze_email_from_file as neural
         path = image_analyze.MODEL_PATH
         images = image_analyze.ImageClassifier(json.loads(path.read_text(encoding="utf-8"))) if path.is_file() else None
         path = args.models / boosting_analyze.MODEL_PATH.name

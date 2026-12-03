@@ -107,7 +107,7 @@ def analyze_email_from_bytes(raw_bytes, classifier=None, threshold=None):
             return result
         classifier = BoostingClassifier()
     if "neural_features" in classifier.metadata["used_blocks"]:
-        from neural_roberta import get_detector
+        from neural_analyze import get_detector
 
         detector = get_detector()
         settings = classifier.metadata["neural"]
