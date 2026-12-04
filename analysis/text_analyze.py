@@ -277,34 +277,28 @@ def extract_all_features(cleaned_text: str, include_score: bool = True) -> dict:
     return features
 
 
+def analyze_parsed_email(parsed, include_body=False) -> dict:
+    raw_body = parsed.text_plain or parsed.extracted_text_from_html
+    clean_body = clean_email_body(raw_body)
+    features = extract_all_features(clean_body)
+
+    result = {
+        "subject": parsed.subject,
+        "cleaned_text": clean_body,
+        "images_count": len(parsed.images),
+        **features
+    }
+    if include_body:
+        result["original_body"] = raw_body
+    return result
+
+
 def analyze_email_from_file(file_path: str) -> dict:
-    parser = EmailParser()
-    parsed = parser.parse_from_file(file_path)
-    raw_body = parsed.text_plain if parsed.text_plain else parsed.extracted_text_from_html
-    clean_body = clean_email_body(raw_body)
-    features = extract_all_features(clean_body)
-
-    return {
-        "subject": parsed.subject,
-        "cleaned_text": clean_body,
-        "images_count": len(parsed.images),
-        **features
-    }
+    return analyze_parsed_email(EmailParser().parse_from_file(file_path))
 
 
-def analyze_email_from_bytes(raw_bytes: bytes) -> dict:
-    parser = EmailParser()
-    parsed = parser.parse_from_bytes(raw_bytes)
-    raw_body = parsed.text_plain if parsed.text_plain else parsed.extracted_text_from_html
-    clean_body = clean_email_body(raw_body)
-    features = extract_all_features(clean_body)
-
-    return {
-        "subject": parsed.subject,
-        "cleaned_text": clean_body,
-        "images_count": len(parsed.images),
-        **features
-    }
+def analyze_email_from_bytes(raw_bytes: bytes, include_body=False) -> dict:
+    return analyze_parsed_email(EmailParser().parse_from_bytes(raw_bytes), include_body)
 
 
 if __name__ == "__main__":
