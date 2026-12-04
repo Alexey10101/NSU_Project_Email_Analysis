@@ -3,6 +3,7 @@
 сохраняет исходные архивы, сведения об источниках и подготовленные данные по отдельным папкам.
 для GenImage по умолчанию сохраняет небольшую выборку Tiny-GenImage; полный набор включается отдельно.
 повторный запуск использует готовые файлы и продолжает незавершённые загрузки.
+кейс куратора хранится отдельно в datasets/Кейс_1.
 """
 
 import argparse
@@ -442,15 +443,22 @@ def prepare_genimage(root, generators, download_only=False):
 def prepare_genimage_sample(root, generators, limit):
     folder = root / "GenImage"
     repo = "TheKernel01/Tiny-GenImage"
-    with open_url(f"https://huggingface.co/api/datasets/{repo}/revision/main") as response:
-        revision = json.load(response)["sha"]
     names = {"ADM": "ADM", "BigGAN": "BigGAN", "Midjourney": "Midjourney", "VQDM": "VQDM",
              "glide": "GLIDE", "stable_diffusion_v_1_4": "SD14", "stable_diffusion_v_1_5": "SD15", "wukong": "Wukong"}
     selected = [names[name] for name in generators]
-    settings = dict(version=1, repo=repo, revision=revision, generators=selected, images_per_class=limit)
+    settings = dict(version=1, repo=repo, generators=selected, images_per_class=limit)
     output = folder / "data"
-    if ready(output, settings):
-        return read_json(output / "manifest.json")
+    if output.exists():
+        marker = output / "manifest.json"
+        manifest = read_json(marker) if marker.is_file() else {}
+        revision = manifest.get("settings", {}).get("revision")
+        if not revision or not (output / "annotations.jsonl").is_file():
+            raise ValueError(f"в {output} неполная выборка; укажи другую --output-dir")
+        if ready(output, dict(settings, revision=revision)):
+            return manifest
+    with open_url(f"https://huggingface.co/api/datasets/{repo}/revision/main") as response:
+        revision = json.load(response)["sha"]
+    settings["revision"] = revision
     folder.mkdir(parents=True, exist_ok=True)
     save_json(folder / "source.json", dict(repo=repo, revision=revision,
               homepage=f"https://huggingface.co/datasets/{repo}", original=GENIMAGE_HOME,

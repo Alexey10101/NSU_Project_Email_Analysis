@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Анализ писем</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="shell heading">
+            <span class="mail-icon" aria-hidden="true"></span>
+            <div>
+                <h1>Анализ писем</h1>
+                <p>Проверка текста, HTML и изображений на признаки генерации ИИ</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="shell workspace">
+        <section class="panel upload-panel" aria-labelledby="upload-title">
+            <h2 id="upload-title">Загрузка</h2>
+            <form id="upload" action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data"
+                  data-max-files="{{ max_files }}" data-max-email="{{ max_email_size }}" data-max-zip="{{ max_zip_size }}">
+                <input id="files" class="visually-hidden" name="files" type="file" accept=".eml,.zip" multiple>
+                <label for="files" id="dropzone" class="dropzone">
+                    <strong>Выбрать файлы</strong>
+                    <span>или перетащить их сюда</span>
+                </label>
+                <p class="limits">До {{ max_files }} файлов EML по {{ max_email_size // 1048576 }} МиБ или один ZIP до {{ max_zip_size // 1048576 }} МиБ.</p>
+
+                <div id="queue" hidden>
+                    <div class="queue-head">
+                        <span id="queue-summary" aria-live="polite"></span>
+                        <button id="clear" class="text-button" type="button">Очистить</button>
+                    </div>
+                    <ul id="file-list" class="file-list" aria-label="Выбранные файлы"></ul>
+                </div>
+                <button id="submit" class="primary" type="submit" disabled>Запустить анализ</button>
+                <p id="progress" class="notice" role="status" aria-live="polite" hidden></p>
+            </form>
+        </section>
+
+        <section class="panel report-panel" aria-labelledby="results-title">
+            <header class="panel-head">
+                <div>
+                    <h2 id="results-title">Результаты</h2>
+                    <p id="summary" class="report-summary" role="status" hidden></p>
+                </div>
+                <button id="download" type="button" hidden>Скачать JSON</button>
+            </header>
+
+            <div id="empty" class="empty">
+                <p>После анализа здесь появятся оценки и причины по каждому письму.</p>
+            </div>
+            <div id="results" hidden>
+                <div class="filters">
+                    <label>Поиск письма
+                        <input id="search" type="search" placeholder="Тема или имя файла">
+                    </label>
+                    <label>ИИ-правки
+                        <select id="filter">
+                            <option value="all">Все письма</option>
+                            <option value="ai">С признаками ИИ</option>
+                            <option value="human">Без явных признаков ИИ</option>
+                            <option value="unscored">Без оценки</option>
+                            <option value="error">Ошибки</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="results-workspace">
+                    <div>
+                        <p id="no-matches" class="empty" hidden>Письма по этому фильтру не найдены.</p>
+                        <table id="table" aria-label="Результаты по письмам">
+                            <thead>
+                                <tr><th scope="col">Письмо</th><th scope="col">Индекс ИИ</th><th scope="col">ИИ-правки</th></tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                        <nav id="pages" class="pages" aria-label="Страницы результатов" hidden>
+                            <button id="previous" type="button">Назад</button>
+                            <span id="page" aria-live="polite"></span>
+                            <button id="next" type="button">Далее</button>
+                        </nav>
+                    </div>
+                    <article id="detail" class="detail" aria-label="Отчёт по выбранному письму" hidden></article>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

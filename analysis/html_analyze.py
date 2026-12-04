@@ -206,9 +206,8 @@ def find_evidence(html, contributions):
     return spans
 
 
-def analyze_email_from_bytes(raw_bytes: bytes, include_score: bool = True, threshold=None,
-                             model_path=MODEL_PATH, calibration_path=CALIBRATION_PATH) -> dict:
-    parsed = EmailParser().parse_from_bytes(raw_bytes)
+def analyze_parsed_email(parsed, include_score: bool = True, threshold=None,
+                         model_path=MODEL_PATH, calibration_path=CALIBRATION_PATH) -> dict:
     html = parsed.text_html
     features = extract_all_features(html, parsed.headers, parsed.text_plain)
     result = dict(subject=parsed.subject, method="html_features_logistic", has_html=bool(html),
@@ -238,6 +237,12 @@ def analyze_email_from_bytes(raw_bytes: bytes, include_score: bool = True, thres
     return result
 
 
+def analyze_email_from_bytes(raw_bytes: bytes, include_score: bool = True, threshold=None,
+                             model_path=MODEL_PATH, calibration_path=CALIBRATION_PATH) -> dict:
+    parsed = EmailParser().parse_from_bytes(raw_bytes)
+    return analyze_parsed_email(parsed, include_score, threshold, model_path, calibration_path)
+
+
 def analyze_email_from_file(file_path: str, include_score: bool = True, **options) -> dict:
     return analyze_email_from_bytes(Path(file_path).read_bytes(), include_score, **options)
 
@@ -251,10 +256,10 @@ def train_classifier(dataset_dir=DATASET_PATH, model_path=MODEL_PATH, calibratio
     records = read_dataset(dataset_dir)
     text_hashes = {}
     for row in records:
-        values = analyze_email_from_file(str(row["path"]), include_score=False)
+        parsed = EmailParser().parse_from_file(str(row["path"]))
+        values = analyze_parsed_email(parsed, include_score=False)
         if not values["has_html"]:
             raise ValueError(f"в парном датасете нет html: {row['filename']}")
-        parsed = EmailParser().parse_from_file(str(row["path"]))
         digest = hashlib.sha256(re.sub(r"\s+", " ", parsed.text_html).encode("utf-8")).hexdigest()
         if digest in text_hashes and text_hashes[digest] != row["split"]:
             raise ValueError("одинаковый html попал в разные разбиения")

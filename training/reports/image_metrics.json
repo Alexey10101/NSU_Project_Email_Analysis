@@ -1,4 +1,26 @@
 {
+  "model_version": 2,
+  "features": [
+    "detail",
+    "flat",
+    "contrast",
+    "color",
+    "edge_strength",
+    "texture",
+    "chroma_detail",
+    "residual_correlation",
+    "texture_tail"
+  ],
+  "dataset_settings": {
+    "version": 1,
+    "repo": "TheKernel01/Tiny-GenImage",
+    "revision": "89c4fe9efd0ebc7ce5c7641ef57d578ccd639c69",
+    "generators": [
+      "ADM",
+      "BigGAN"
+    ],
+    "images_per_class": 50
+  },
   "dataset_annotations_sha256": "825fa83933bd8e5da874b9371fc3eb6179949a39fdbfdc065b34e7cc797d41f9",
   "duplicates_removed": 0,
   "counts": {
@@ -6,35 +28,37 @@
     "test": 51,
     "validation": 49
   },
-  "threshold": 0.5698856794157553,
+  "threshold": 0.4964171789357137,
+  "calibration_usable": true,
+  "split_seed": 42,
   "validation": {
-    "precision": 0.75,
-    "recall": 0.625,
-    "f1": 0.6818181818181818,
-    "roc_auc": 0.7516666666666667,
+    "precision": 0.782608695652174,
+    "recall": 0.75,
+    "f1": 0.7659574468085107,
+    "roc_auc": 0.77,
     "fpr": 0.2,
-    "accuracy": 0.7142857142857143,
-    "brier": 0.20197314493527876,
+    "accuracy": 0.7755102040816326,
+    "brier": 0.1971155185320136,
     "confusion": {
-      "tp": 15.0,
+      "tp": 18.0,
       "fp": 5.0,
-      "fn": 9.0,
+      "fn": 6.0,
       "tn": 20.0
     }
   },
   "test": {
-    "precision": 0.6666666666666666,
-    "recall": 0.38461538461538464,
-    "f1": 0.4878048780487804,
-    "roc_auc": 0.6723076923076923,
-    "fpr": 0.2,
-    "accuracy": 0.5882352941176471,
-    "brier": 0.24238289899470786,
+    "precision": 0.7647058823529411,
+    "recall": 0.5,
+    "f1": 0.6046511627906976,
+    "roc_auc": 0.7276923076923076,
+    "fpr": 0.16,
+    "accuracy": 0.6666666666666666,
+    "brier": 0.22150824913330233,
     "confusion": {
-      "tp": 10.0,
-      "fp": 5.0,
-      "fn": 16.0,
-      "tn": 20.0
+      "tp": 13.0,
+      "fp": 4.0,
+      "fn": 13.0,
+      "tn": 21.0
     }
   },
   "scope": "выборка GenImage; качество на изображениях из писем не проверялось"

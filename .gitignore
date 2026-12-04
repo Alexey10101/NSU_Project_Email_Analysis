@@ -8,6 +8,7 @@ __pycache__/
 .env
 .env.*
 datasets/
+/Кейс_1.zip
 GPT3.5_dataset/
 catboost_info/
 training/catboost_info/

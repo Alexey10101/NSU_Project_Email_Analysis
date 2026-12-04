@@ -5,7 +5,8 @@
 Команды ниже запускаются из корня проекта. В PowerShell используй `& .\.venv\Scripts\python.exe` вместо `python`, если окружение не активировано.
 
 ```text
-python -m pip install -r training/requirements.txt
+python -m pip install --upgrade "pip>=25.1"
+python -m pip install --group training
 ```
 
 Файлы разложены так:
@@ -68,5 +69,7 @@ python training/train_boosting.py
 ```text
 python tests/test_models.py
 ```
+
+Для запуска всех автоматических тестов, включая загрузку писем через API, установи группу `web` и выполни `python -m unittest discover -s tests -p "test_*.py"`.
 
 Тесты проверяют некорректные ссылки, отсутствие модели, калибровку, пересечение групп, локальность API и сквозное обучение с загрузкой JSON-моделей. Ручные тестовые пары существуют только во временной папке и не используются для обучения рабочей модели. Их метрики не считаются качеством проекта.

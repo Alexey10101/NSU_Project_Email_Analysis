@@ -32,13 +32,30 @@ FEATURE_LABELS.update(zip(NEURAL_FEATURES, ("максимальная разни
 
 def email_features(raw_bytes):
     parsed = EmailParser().parse_from_bytes(raw_bytes)
-    text = clean_email_body(parsed.text_plain or parsed.extracted_text_from_html)
-    text_values = extract_all_features(text, include_score=False)
-    html_values = extract_html_features(parsed.text_html, parsed.headers, parsed.text_plain)
+    return parsed, extract_email_features(parsed)
+
+
+def extract_email_features(parsed, text_values=None, html_values=None):
+    if text_values is None:
+        text = clean_email_body(parsed.text_plain or parsed.extracted_text_from_html)
+        text_values = extract_all_features(text, include_score=False)
+    if html_values is None:
+        html_values = extract_html_features(parsed.text_html, parsed.headers, parsed.text_plain)
     features = {"text_" + name: float(text_values[name]) for name in TEXT_FEATURES}
     features.update({"html_" + name: float(html_values[name]) for name in HTML_FEATURES})
     features["has_html"] = int(bool(parsed.text_html))
-    return parsed, features
+    return features
+
+
+def score_neural(text, settings=None):
+    from neural_analyze import DEFAULT_EVAL_MODEL, DEFAULT_PERTURBATIONS, DEFAULT_REF_MODEL, DEFAULT_SEED, get_detector
+
+    perturbations, seed = DEFAULT_PERTURBATIONS, DEFAULT_SEED
+    if settings is not None:
+        if (settings["mask_model"], settings["eval_model"]) != (DEFAULT_REF_MODEL, DEFAULT_EVAL_MODEL):
+            raise ValueError("модель catboost обучена с другим нейросетевым анализатором")
+        perturbations, seed = settings["perturbations"], settings["seed"]
+    return get_detector().evaluate(text, perturbations, seed)
 
 
 class BoostingClassifier:
@@ -93,8 +110,9 @@ class BoostingClassifier:
                     reasons=reasons or [dict(reason="признаки близки к средним значениям обучающей выборки")])
 
 
-def analyze_email_from_bytes(raw_bytes, classifier=None, threshold=None):
-    parsed, features = email_features(raw_bytes)
+def analyze_parsed_email(parsed, classifier=None, threshold=None, features=None, neural_result=None):
+    if features is None:
+        features = extract_email_features(parsed)
     result = dict(subject=parsed.subject, features=features, parse_warnings=parsed.warnings,
                   ai_index=None, ai_score=None, verdict=None, status="not_trained",
                   missing_blocks=["нейросетевой анализ текста", "оценка изображений"], reasons=[])
@@ -107,18 +125,13 @@ def analyze_email_from_bytes(raw_bytes, classifier=None, threshold=None):
             return result
         classifier = BoostingClassifier()
     if "neural_features" in classifier.metadata["used_blocks"]:
-        from neural_analyze import get_detector
-
-        detector = get_detector()
-        settings = classifier.metadata["neural"]
-        if (detector.mask_name, detector.eval_name) != (settings["mask_model"], settings["eval_model"]):
-            raise ValueError("модель catboost обучена с другим нейросетевым анализатором")
-        text = clean_email_body(parsed.text_plain or parsed.extracted_text_from_html)
-        neural = detector.evaluate(text, settings["perturbations"], settings["seed"])
-        if neural["neural_discrepancy"] is None:
+        if neural_result is None:
+            text = clean_email_body(parsed.text_plain or parsed.extracted_text_from_html)
+            neural_result = score_neural(text, classifier.metadata["neural"])
+        if neural_result["neural_discrepancy"] is None:
             result.update(status="insufficient_text", reasons=[dict(reason="нет нейросетевых признаков для этой модели catboost")])
             return result
-        features.update({name: neural[name] for name in NEURAL_FEATURES})
+        features.update({name: neural_result[name] for name in NEURAL_FEATURES})
         result["missing_blocks"].remove("нейросетевой анализ текста")
     result.update(classifier.evaluate(features, threshold), status="ok", method=classifier.metadata["mode"],
                   used_blocks=classifier.metadata["used_blocks"])
@@ -127,6 +140,11 @@ def analyze_email_from_bytes(raw_bytes, classifier=None, threshold=None):
     if result["missing_blocks"]:
         result["status"] = "partial"
     return result
+
+
+def analyze_email_from_bytes(raw_bytes, classifier=None, threshold=None):
+    parsed = EmailParser().parse_from_bytes(raw_bytes)
+    return analyze_parsed_email(parsed, classifier, threshold)
 
 
 def analyze_email_from_file(file_path, **options):
