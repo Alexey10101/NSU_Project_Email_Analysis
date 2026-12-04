@@ -1,0 +1,24 @@
+[dependency-groups]
+base = [
+    "beautifulsoup4>=4.12,<5",
+    "catboost==1.2.10",
+    "numpy",
+    "Pillow>=10",
+    "opencv-python-headless>=4.12,<5",
+]
+web = [
+    {include-group = "base"},
+    "Flask>=3.1,<4",
+    "waitress>=3,<4",
+]
+training = [
+    {include-group = "base"},
+    "pandas",
+    "matplotlib",
+    "scikit-learn",
+]
+neural = [
+    {include-group = "base"},
+    "torch>=2.6,<3",
+    "transformers>=4.56,<5",
+]
