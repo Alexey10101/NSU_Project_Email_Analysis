@@ -1,0 +1,10 @@
+**
+!pyproject.toml
+!analysis/
+!analysis/**
+!models/
+!models/**
+!web/
+!web/**
+**/__pycache__/
+**/*.pyc
