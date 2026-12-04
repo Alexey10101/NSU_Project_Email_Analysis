@@ -38,6 +38,31 @@ def make_email(html, number=0):
 
 
 class ModelTests(unittest.TestCase):
+    def test_saved_catboost_models(self):
+        from boosting_analyze import BoostingClassifier
+        from email_analyze import analyze_email_from_bytes
+        from neural_analyze import DEFAULT_EVAL_MODEL, DEFAULT_REF_MODEL
+
+        models = BASE_DIR / "models"
+        classifiers = {}
+        for name in ("", "comparison", "neural"):
+            with self.subTest(model=name or "основная"):
+                folder = models / name
+                classifiers[name] = BoostingClassifier(folder / "catboost_email_model.json",
+                                                       folder / "catboost_calibration.json",
+                                                       folder / "catboost_metadata.json")
+        experimental = classifiers["neural"]
+        settings = experimental.metadata["neural"]
+        self.assertEqual((settings["mask_model"], settings["eval_model"]), (DEFAULT_REF_MODEL, DEFAULT_EVAL_MODEL))
+        self.assertEqual(experimental.metadata["table_sha256"], classifiers["comparison"].metadata["table_sha256"])
+        scores = dict(neural_discrepancy=0.25, neural_mean_discrepancy=0.15)
+        with patch("boosting_analyze.score_neural", return_value=scores) as score:
+            result = analyze_email_from_bytes(make_email("<p>текст</p>"), boosting_model=experimental,
+                                              include_neural=True)
+        score.assert_called_once()
+        self.assertEqual(result["neural"]["neural_discrepancy"], scores["neural_discrepancy"])
+        self.assertIn("neural_features", result["catboost"]["used_blocks"])
+
     def test_links_and_headers(self):
         html = '<a href="https://[broken">ошибка</a><a href="https://evil.example/?utm_source=x">good.example</a>'
         values = html_analyze.extract_all_features(html, {"From": "a@one.example", "Reply-To": ["b@two.example"],
