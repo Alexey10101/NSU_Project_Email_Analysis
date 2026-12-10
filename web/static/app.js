@@ -187,11 +187,15 @@ function showDetail(item) {
     }
     const signals = element('dl', null, 'signals');
     const imageSummary = images.counts.total ? `${images.counts.scored} из ${images.counts.total} оценено` : 'нет доступных';
-    for (const [label, value] of [
+    const blocks = [
         ['Текст', percent(text.text_ai_score)],
         ['HTML', percent(html.html_ai_score, html.has_html ? 'нет оценки' : 'нет HTML')],
         ['Изображения', imageSummary],
-    ]) {
+    ];
+    if (item.neural) blocks.push(['FastDetector', percent(item.neural.neural_ai_score)]);
+    if (item.multilingual) blocks.push(['Многоязычная модель', percent(item.multilingual.ai_score)]);
+    if (item.spans) blocks.push(['Фрагменты текста', percent(item.spans.ai_score)]);
+    for (const [label, value] of blocks) {
         const signal = element('div');
         signal.append(element('dt', label), element('dd', value));
         signals.append(signal);
@@ -209,10 +213,15 @@ function showDetail(item) {
         detail.append(element('p', 'В письме нет текста.', 'detail-note'));
     }
     if (overall.reasons.length) detail.append(listSection('Причины оценки', overall.reasons));
+    if (item.spans?.regions?.length) {
+        detail.append(listSection('Фрагменты с признаками ИИ', item.spans.regions.slice(0, 20).map(region =>
+            `${percent(region.ai_index * 100)} · ${region.text}`)));
+    }
     if (images.images.length) {
         detail.append(listSection('Изображения в письме', images.images.map(image => {
             const qr = image.qr_codes.length ? ` · найдено QR: ${image.qr_codes.length}` : '';
-            return `${image.filename} · ${percent(image.image_ai_score, image.error || 'нет оценки')}${qr}`;
+            const learned = image.learned?.ai_score == null ? '' : ` · нейросеть ${percent(image.learned.ai_score)}`;
+            return `${image.filename} · ${percent(image.image_ai_score, image.error || 'нет оценки')}${learned}${qr}`;
         })));
     }
     if (images.external_images_count) {

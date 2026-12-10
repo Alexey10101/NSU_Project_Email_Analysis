@@ -4,6 +4,7 @@
 """
 
 import argparse
+import os
 import sys
 from functools import lru_cache, partial
 from pathlib import Path
@@ -28,8 +29,20 @@ app.json.ensure_ascii = False
 
 @lru_cache(maxsize=1)
 def analyzer():
-    images, boosting = load_models()
-    return partial(analyze_email_from_bytes, image_model=images, boosting_model=boosting)
+    model_dir = Path(os.environ.get("ANALYSIS_MODELS", BASE_DIR / "models"))
+    images, boosting = load_models(model_dir)
+    return partial(analyze_email_from_bytes, image_model=images, boosting_model=boosting,
+                   include_neural=os.environ.get("ANALYSIS_NEURAL") == "1",
+                   include_learned=os.environ.get("ANALYSIS_NEURAL") == "1", model_root=model_dir)
+
+
+@app.get("/health")
+def health():
+    try:
+        analyzer()
+    except (OSError, ValueError, KeyError, ImportError, RuntimeError):
+        return jsonify(status="model_error"), 503
+    return jsonify(status="ok")
 
 
 @app.get("/")
