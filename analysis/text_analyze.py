@@ -93,22 +93,25 @@ def feature_vector(features: dict) -> list:
 
 
 def fit_logistic(vectors, labels, sample_weights, epochs=300, penalty=0.01):
-    weights = [0.0] * len(vectors[0])
+    import numpy as np
+
+    vectors = np.asarray(vectors, dtype=np.float64)
+    labels = np.asarray(labels, dtype=np.float64)
+    sample_weights = np.asarray(sample_weights, dtype=np.float64)
+    if vectors.ndim != 2 or not len(vectors) or len(vectors) != len(labels) or len(labels) != len(sample_weights):
+        raise ValueError("неверные размеры обучающей выборки")
+    weights = np.zeros(vectors.shape[1])
     bias = 0.0
-    total_weight = sum(sample_weights)
+    total_weight = float(sample_weights.sum())
+    if total_weight <= 0:
+        raise ValueError("нужны положительные веса")
     for _ in range(epochs):
-        gradient = [0.0] * len(weights)
-        bias_gradient = 0.0
-        for vector, label, sample_weight in zip(vectors, labels, sample_weights):
-            value = bias + sum(w * x for w, x in zip(weights, vector))
-            error = (sigmoid(value) - label) * sample_weight
-            bias_gradient += error
-            for index, x in enumerate(vector):
-                gradient[index] += error * x
-        for index in range(len(weights)):
-            weights[index] -= 0.1 * (gradient[index] / total_weight + penalty * weights[index])
-        bias -= 0.1 * bias_gradient / total_weight
-    return weights, bias
+        values = bias + np.einsum("ij,j->i", vectors, weights)
+        errors = (1.0 / (1.0 + np.exp(-np.clip(values, -35, 35))) - labels) * sample_weights
+        gradient = np.einsum("i,ij->j", errors, vectors)
+        weights -= 0.1 * (gradient / total_weight + penalty * weights)
+        bias -= 0.1 * float(errors.sum()) / total_weight
+    return weights.tolist(), bias
 
 
 class TextClassifier:
@@ -240,18 +243,16 @@ def train_classifier(dataset_dir: Path = BASE_DIR / "datasets" / "PASTED" / "dat
                                                             calibration_weights, epochs=400, penalty=0.001)
     model.update(calibration_weight=calibration_weights_fit[0], calibration_bias=calibration_bias)
     predictions = [classifier.probability(values) for values in test_features]
-    tp = sum(w for p, y, w in zip(predictions, test_labels, test_weights) if p >= 0.5 and y == 1)
-    fp = sum(w for p, y, w in zip(predictions, test_labels, test_weights) if p >= 0.5 and y == 0)
-    fn = sum(w for p, y, w in zip(predictions, test_labels, test_weights) if p < 0.5 and y == 1)
-    precision = tp / (tp + fp) if tp + fp else 0.0
-    recall = tp / (tp + fn) if tp + fn else 0.0
-    metrics = dict(precision=precision, recall=recall,
-                   f1=2 * precision * recall / (precision + recall) if precision + recall else 0.0)
+    from model_utils import calculate_metrics, save_json
+
+    metrics = calculate_metrics(predictions, test_labels, test_weights)
     model.update(metrics=metrics, seed=42,
                  split_groups=dict(train=len(train_names), calibration=len(calibration_names), test=len(test_names)))
     MODEL_PATH.write_text(json.dumps(model, ensure_ascii=False, indent=2), encoding="utf-8")
+    save_json(BASE_DIR / "training/reports/text_metrics.json", dict(test=metrics, splits=model["split_groups"],
+                                                                   threshold=0.5, seed=42))
     print(f"модель сохранена: {MODEL_PATH}")
-    print(f"проверка на {len(test_names)} группах: precision={precision:.3f}, recall={recall:.3f}, "
+    print(f"проверка на {len(test_names)} группах: precision={metrics['precision']:.3f}, recall={metrics['recall']:.3f}, "
           f"f1={metrics['f1']:.3f}")
     return metrics
 

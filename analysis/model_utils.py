@@ -16,6 +16,20 @@ from pathlib import Path
 from text_analyze import dataset_files, fit_logistic, sigmoid
 
 
+class SimilarImages:
+    # пять полос: при расстоянии <= 4 хотя бы одна совпадает целиком
+    def __init__(self):
+        self.buckets = {}
+
+    def add(self, value):
+        keys = [(part, (value >> (part * 13)) & ((1 << 13) - 1)) for part in range(5)]
+        if any((value ^ old).bit_count() <= 4 for key in keys for old in self.buckets.get(key, ())):
+            return False
+        for key in keys:
+            self.buckets.setdefault(key, []).append(value)
+        return True
+
+
 def save_json(path, values):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -159,10 +173,26 @@ def calibrate(logits, labels, weights, max_fpr=0.2):
     # калибровка не должна переворачивать порядок оценок модели
     weight = max(0.0, fitted[0])
     probabilities = [sigmoid(weight * x + bias) for x in logits]
-    candidates = sorted({0.0, 0.5, 1.0, *probabilities})
-    valid = [(t, calculate_metrics(probabilities, labels, weights, t)) for t in candidates]
-    threshold, metrics = max((row for row in valid if row[1]["fpr"] <= max_fpr),
-                             key=lambda row: (row[1]["f1"], -row[1]["fpr"], row[0]))
+    candidates = sorted({0.0, 0.5, 1.0, *probabilities}, reverse=True)
+    rows = sorted(zip(probabilities, labels, weights), reverse=True)
+    positives = math.fsum(w for y, w in zip(labels, weights) if y)
+    negatives = math.fsum(w for y, w in zip(labels, weights) if not y)
+    tp = fp = 0.0
+    index = 0
+    best = (-1.0, -1.0, 1.0)
+    # пороги перебираются одним проходом после сортировки, иначе большие выборки требуют O(n²).
+    for threshold in candidates:
+        while index < len(rows) and rows[index][0] >= threshold:
+            _, label, sample_weight = rows[index]
+            tp += sample_weight if label else 0.0
+            fp += sample_weight if not label else 0.0
+            index += 1
+        fpr = fp / negatives
+        f1 = 2 * tp / (positives + tp + fp)
+        if fpr <= max_fpr + 1e-12:
+            best = max(best, (f1, -fpr, threshold))
+    threshold = best[2]
+    metrics = calculate_metrics(probabilities, labels, weights, threshold)
     return dict(weight=weight, bias=bias, threshold=threshold, max_fpr=max_fpr,
                 fitted_on="validation", usable=metrics["f1"] > 0, validation_metrics=metrics)
 
