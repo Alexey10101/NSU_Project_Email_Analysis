@@ -109,7 +109,7 @@ def generate_html(html, base_url, model, variant):
     return edited
 
 
-def replace_html(raw_bytes, html):
+def replace_html(raw_bytes, html, sync_plain=True):
     msg = BytesParser(policy=policy.default).parsebytes(raw_bytes)
     parts = list(EmailParser()._message_parts(msg))
     selected = [part for part in parts if part.get_content_type() == "text/html"
@@ -126,7 +126,7 @@ def replace_html(raw_bytes, html):
     # альтернативный plain-text тоже должен соответствовать новой HTML-части
     text = BeautifulSoup(html, "html.parser").get_text("\n", strip=True)
     for plain in parts:
-        if plain.get_content_type() == "text/plain" and plain.get_content_disposition() != "attachment":
+        if sync_plain and plain.get_content_type() == "text/plain" and plain.get_content_disposition() != "attachment":
             plain.set_payload(text.encode("utf-8"))
             plain.set_param("charset", "utf-8", header="Content-Type")
             if plain.get("Content-Transfer-Encoding"):
@@ -136,37 +136,56 @@ def replace_html(raw_bytes, html):
 
 
 def changed_spans(before, after, zone):
-    return [dict(zone=zone, start=j1, end=j2) for tag, _, _, j1, j2 in
-            difflib.SequenceMatcher(None, before, after, autojunk=False).get_opcodes()
+    left = 0
+    while left < min(len(before), len(after)) and before[left] == after[left]:
+        left += 1
+    right = 0
+    while right < min(len(before), len(after)) - left and before[-right - 1] == after[-right - 1]:
+        right += 1
+    b, a = before[left:len(before) - right], after[left:len(after) - right]
+    return [dict(zone=zone, start=left + j1, end=left + j2) for tag, _, _, j1, j2 in
+            difflib.SequenceMatcher(None, b, a, autojunk=False).get_opcodes()
             if tag in ("replace", "insert") and j2 > j1]
 
 
-def prepare_dataset(source=SOURCE_PATH, output=OUTPUT_PATH, base_url="http://127.0.0.1:1234/v1", model=None, limit=120, variants=1):
+def prepare_dataset(source=SOURCE_PATH, output=OUTPUT_PATH, base_url="http://127.0.0.1:1234/v1", model=None,
+                    limit=120, variants=1, writer=None, ham_only=False):
     source, output = Path(source), Path(output)
     if output.exists():
         raise ValueError("выходная папка уже существует; для нового набора укажи другую --output")
     if limit < 20 or variants < 1:
         raise ValueError("нужны хотя бы 20 исходных писем и один вариант")
-    check_local_url(base_url)
-    available = request_json(base_url.rstrip("/") + "/models").get("data", [])
-    if model is None:
-        if len(available) != 1:
-            raise ValueError("укажи --model: локальный API должен предоставить название модели")
-        model = available[0]["id"]
-    elif available and model not in {row["id"] for row in available}:
-        raise ValueError("указанная модель не найдена в локальном API")
+    if writer is None:
+        check_local_url(base_url)
+        available = request_json(base_url.rstrip("/") + "/models").get("data", [])
+        if model is None:
+            if len(available) != 1:
+                raise ValueError("укажи --model: локальный API должен предоставить название модели")
+            model = available[0]["id"]
+        elif available and model not in {row["id"] for row in available}:
+            raise ValueError("указанная модель не найдена в локальном API")
+    else:
+        from local_writer import Excerpts
+        model = writer.name
+    revision = getattr(writer, "revision", None)
+    prompt_version = "partial-v2" if writer else 1
     parser = EmailParser()
     candidates = []
     seen = set()
     for path in sorted(source.rglob("*.eml")):
         try:
+            if ham_only and not any(part in ("easy_ham", "easy_ham_2", "hard_ham") for part in path.relative_to(source).parts):
+                continue
             raw = path.read_bytes()
             parsed = parser.parse_from_bytes(raw)
             html = parsed.text_html
-            if not html or len(html) > 12000:
+            if not html or len(html) > (100000 if writer else 12000):
                 continue
-            visible = BeautifulSoup(html, "html.parser").get_text(" ", strip=True)
-            if not 20 <= len(visible.split()) <= 600:
+            soup = BeautifulSoup(html, "html.parser")
+            visible = soup.get_text(" ", strip=True)
+            if not (6 if writer else 20) <= len(visible.split()) <= (4000 if writer else 600):
+                continue
+            if writer and (not Excerpts(html).matches or soup.find(("script", "iframe", "form", "object", "embed"))):
                 continue
             # близкие шаблоны без текста не отправляем в разные разбиения
             skeleton = re.sub(r"\d+", "#", re.sub(r"\s+", " ", visible).casefold())
@@ -192,20 +211,24 @@ def prepare_dataset(source=SOURCE_PATH, output=OUTPUT_PATH, base_url="http://127
             try:
                 versions = []
                 for variant in range(1, variants + 1):
-                    settings = json.dumps(dict(source=hashlib.sha256(raw).hexdigest(), model=model, variant=variant, prompt_version=1), sort_keys=True)
+                    settings = json.dumps(dict(source=hashlib.sha256(raw).hexdigest(), model=model, revision=revision,
+                                               variant=variant, prompt_version=prompt_version), sort_keys=True)
                     key = hashlib.sha256(settings.encode()).hexdigest()
                     cache = checkpoint / (key + ".json")
                     if cache.is_file():
                         html = json.loads(cache.read_text(encoding="utf-8"))["html"]
                     else:
-                        html = generate_html(parsed.text_html, base_url, model, variant)
+                        html = writer.rewrite_html(parsed.text_html, variant) if writer else generate_html(parsed.text_html, base_url, model, variant)
                         save_json(cache, dict(html=html, model=model, variant=variant, source_sha256=hashlib.sha256(raw).hexdigest()))
-                    edited = replace_html(raw, html)
+                    edited = replace_html(raw, html, sync_plain=writer is None)
                     check = parser.parse_from_bytes(edited)
-                    if get_references(check.text_html) != get_references(parsed.text_html):
-                        raise ValueError("после MIME-кодирования изменились ссылки")
+                    if check.text_html == parsed.text_html or get_references(check.text_html) != get_references(parsed.text_html):
+                        raise ValueError("после MIME-кодирования нет правки или изменились ссылки")
+                    if any(check.text_html == item[1].text_html for item in versions):
+                        continue
                     versions.append((edited, check))
-                generated.append((index, path, raw, parsed, group, versions))
+                if versions:
+                    generated.append((index, path, raw, parsed, group, versions))
                 print(f"готово групп: {len(generated)}/{len(candidates)}", flush=True)
             except (OSError, ValueError, KeyError, TypeError) as error:
                 print(f"не удалось подготовить {path.name}: {error}", file=sys.stderr)
@@ -229,7 +252,7 @@ def prepare_dataset(source=SOURCE_PATH, output=OUTPUT_PATH, base_url="http://127
                              changed_spans(parsed.text_plain, checked.text_plain, "body")) if label else []
                     annotation = dict(file=relative, group_id=group, split=split, ai_label=label,
                                       source=path.relative_to(source).as_posix(), source_sha256=hashlib.sha256(raw).hexdigest(),
-                                      generator=model if label else None, generation_method="local_html_rewrite" if label else "original",
+                                      generator=model if label else None, generation_method=("local_partial_html_edit" if writer else "local_html_rewrite") if label else "original",
                                       language="ru" if re.search(r"[а-яё]", checked.text_html, re.I) else "en",
                                       email_type="historical_email", generated_spans=spans,
                                       offsets="символы MIME-декодированной зоны после strip; переносы сохранены",
@@ -237,7 +260,8 @@ def prepare_dataset(source=SOURCE_PATH, output=OUTPUT_PATH, base_url="http://127
                     file.write(json.dumps(annotation, ensure_ascii=False) + "\n")
                     counts[split] += 1
         save_json(stage / "manifest.json", dict(source="SpamAssassin", local_model=model, seed=42, variants=variants,
-                  emails=dict(counts), groups=len(generated), ai_labels=True, prompt_version=1,
+                  emails=dict(counts), groups=len(generated), ai_labels=True, prompt_version=prompt_version,
+                  model_revision=revision, validated_manually=False,
                   note="метки относятся к оригиналам и реальным ответам локальной LLM; spam/ham не используется как AI-метка"))
         stage.rename(output)
     print(f"датасет сохранён: {output}")
@@ -251,9 +275,16 @@ if __name__ == "__main__":
     cli.add_argument("--model")
     cli.add_argument("--limit", type=int, default=120)
     cli.add_argument("--variants", type=int, default=1)
+    cli.add_argument("--local-model", help="название или путь к весам transformers")
+    cli.add_argument("--allow-download", action="store_true")
+    cli.add_argument("--ham-only", action="store_true")
     args = cli.parse_args()
     try:
-        prepare_dataset(args.source, args.output, args.base_url, args.model, args.limit, args.variants)
+        writer = None
+        if args.local_model:
+            from local_writer import LocalWriter
+            writer = LocalWriter(args.local_model, local_only=not args.allow_download)
+        prepare_dataset(args.source, args.output, args.base_url, args.model, args.limit, args.variants, writer, args.ham_only)
     except (OSError, ValueError, KeyError) as error:
         print(f"ошибка подготовки HTML-датасета: {error}", file=sys.stderr)
         sys.exit(1)
