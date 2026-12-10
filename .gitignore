@@ -17,3 +17,10 @@ training/logs/
 training/dataset_table.csv
 training/model_evaluation_report.png
 *.log
+build/
+dist/
+*.egg-info/
+models/**/checkpoint-*/
+models/**/*.safetensors
+models/**/*.pt
+models/**/*.bin
