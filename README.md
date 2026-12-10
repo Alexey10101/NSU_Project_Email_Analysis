@@ -17,10 +17,12 @@
 
 ```text
 python -m pip install --upgrade "pip>=25.1"
-python -m pip install --group web
+python -m pip install -e ".[web]"
 ```
 
-В `pyproject.toml` есть четыре группы: `base` для анализа через консоль, `web` для браузера и API, `training` для обучения и графиков, `neural` для нейросетевого анализа. Каждая дополнительная группа уже включает `base`.
+В `pyproject.toml` указаны метаданные проекта, зависимости и система сборки setuptools. Обычные зависимости устанавливаются автоматически. Дополнения `web`, `training`, `neural` и `vision` нужны для соответствующих режимов. Группа `dev` содержит инструмент сборки. Старый способ с `--group web` заменён на установку дополнения `.[web]`.
+
+Команда `email-analysis письмо.eml` доступна после установки пакета. Прежние команды `python analysis/email_analyze.py` также поддерживаются.
 
 ## Установка датасетов
 
@@ -29,6 +31,8 @@ python scripts/download_datasets.py
 ```
 
 Загрузчик подготавливает PASTED, SpamAssassin и небольшую выборку Tiny-GenImage. Для установки только нужного набора укажи `--datasets pasted`, `--datasets spamassassin` или `--datasets genimage`. Повторный запуск использует готовые данные с теми же параметрами.
+
+Дополнительные датасеты из Hugging Face настраиваются через `python scripts/prepare_training_data.py`. Без аргументов команда только показывает список. Параметр `--source starter` загружает ограниченные выборки для первого этапа. Большие наборы запрашиваются отдельно.
 
 Кейс куратора находится локально в `datasets/Кейс_1`. Внутри лежат инструкция и каталог писем `AI_generated_emails`. Папка `datasets` исключена из Git.
 
@@ -64,14 +68,15 @@ curl -F "files=@first.eml" -F "files=@second.eml" http://127.0.0.1:8000/api/anal
 ## Запуск в Docker
 
 ```text
-docker build -t email-analysis .
-docker run --rm -p 127.0.0.1:8000:8000 email-analysis
+docker compose up --build web
 ```
 
-Форма открывается на `http://127.0.0.1:8000`. Для анализа через консоль можно подключить каталог писем только для чтения и передать команду контейнеру:
+Форма открывается на `http://127.0.0.1:8000`. Для GPU с NVIDIA есть отдельный профиль `docker compose --profile gpu up --build gpu` на порту 8001. Подробные шаги установки, запуска и сохранения отчётов собраны в [инструкции по Docker](DOCKER.md).
+
+Для анализа каталога через консоль можно подключить папку писем только для чтения и передать команду контейнеру:
 
 ```text
-docker run --rm --mount "type=bind,source=<путь к письмам>,target=/mail,readonly" email-analysis python analysis/email_analyze.py /mail
+docker compose run --rm -v "<путь к письмам>:/mail:ro" web python analysis/email_analyze.py /mail
 ```
 
 Образ запускается от непривилегированного пользователя и содержит базовый анализ и веб-интерфейс. Датасеты и веса Qwen загружаются отдельно для локальной работы. GitHub Actions запускает тесты на Windows и Linux. На Linux также проверяется загрузка EML через Docker.
@@ -81,7 +86,7 @@ docker run --rm --mount "type=bind,source=<путь к письмам>,target=/m
 Текущий детектор использует Qwen2.5-1.5B и Qwen2.5-1.5B-Instruct. При наличии CUDA вычисления идут на GPU. Для Windows с NVIDIA сначала установи подходящую сборку PyTorch по [инструкции](https://pytorch.org/get-started/locally/), затем установи группы из проекта. Скрипты проверки и сборки таблицы ищут PASTED в `/content/datasets/PASTED/data` для Colab и в `datasets/PASTED/data` на ПК.
 
 ~~~text
-python -m pip install --group neural --group training
+python -m pip install -e ".[neural,training]"
 python tests/evaluate_neural.py --output training/reports/neural_fast.json --plot training/reports/neural_fast.png
 python analysis/neural_analyze.py письмо.eml --calibration training/reports/neural_fast.json
 ~~~
@@ -100,3 +105,9 @@ python analysis/boosting_analyze.py письмо.eml --models models/neural
 Обе модели CatBoost обучаются на одной таблице. Модель в `models/neural` использует признаки FastDetector, а `models/comparison` служит для сравнения по текстовым признакам. Сохранённые версии обучены в пробном прогоне на 36 группах PASTED, по 12 на каждое разбиение. Результаты обеих моделей ниже целевых метрик в ТЗ. На большой выборке расчёт признаков лучше запускать с CUDA. Оценка изображений выводится отдельно от CatBoost и учитывается в блоке `overall`. Подготовка HTML-пар и обучение основного CatBoost описаны в [инструкции](training/README.md).
 
 [Отчёт раннего эксперимента](training/reports/archive/neural_before_roberta.png) относится к предыдущей версии нейросетевого анализа.
+
+## Расширенное обучение
+
+Для многоязычного анализа и локализации фрагментов подготовлены XLM-RoBERTa, для изображений ResNet18. Веса этих моделей создаются отдельными командами. Общий CatBoost обучается на зарезервированных письмах, не использованных для обучения базовых моделей. Подробные команды, этапы и сохранение checkpoint описаны в [инструкции](training/README.md).
+
+Текущие метрики доступны в [сводке](training/reports/check/saved_models.md), подробный JSON и графики ROC находятся рядом. Повторная проверка уже сохранённых моделей: `python training/evaluate_project.py`. Проверка полного кейса и сохранение JSON по каждому письму: `python training/evaluate_project.py --case "datasets/Кейс_1/AI_generated_emails"`.

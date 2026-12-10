@@ -1,0 +1,181 @@
+{
+  "text": {
+    "test": {
+      "precision": 0.6189290161892902,
+      "recall": 0.5930787589498807,
+      "f1": 0.6057282145033517,
+      "roc_auc": 0.6458859029055428,
+      "fpr": 0.36515513126491644,
+      "accuracy": 0.613961813842482,
+      "brier": 0.23608739509253987,
+      "confusion": {
+        "tp": 497.0,
+        "fp": 306.0,
+        "fn": 341.0,
+        "tn": 532.0
+      }
+    },
+    "threshold": 0.5,
+    "emails": 1676,
+    "scope": "официальный test локального PASTED; точные группы старой текстовой модели не сохранены"
+  },
+  "catboost": {
+    "test": {
+      "precision": 0.6960167714884696,
+      "recall": 0.39618138424821003,
+      "f1": 0.5049429657794676,
+      "roc_auc": 0.6725461520497149,
+      "fpr": 0.1730310262529833,
+      "accuracy": 0.6115751789976134,
+      "brier": 0.22732933131075858,
+      "confusion": {
+        "tp": 332.0,
+        "fp": 145.0,
+        "fn": 506.0,
+        "tn": 693.0
+      }
+    },
+    "threshold": 0.5816236553204612,
+    "emails": 1676,
+    "scope": "официальный test локального PASTED"
+  },
+  "overall": {
+    "test": {
+      "precision": 0.6960167714884696,
+      "recall": 0.39618138424821003,
+      "f1": 0.5049429657794676,
+      "roc_auc": 0.6725461520497149,
+      "fpr": 0.1730310262529833,
+      "accuracy": 0.6115751789976134,
+      "brier": 0.22732933131075858,
+      "confusion": {
+        "tp": 332.0,
+        "fp": 145.0,
+        "fn": 506.0,
+        "tn": 693.0
+      }
+    },
+    "threshold": 0.5816236553204612,
+    "emails": 1676,
+    "scope": "PASTED без HTML и изображений, общий индекс равен CatBoost"
+  },
+  "comparison": {
+    "test": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.25000477723961273,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 12.0,
+        "tn": 12.0
+      }
+    },
+    "threshold": 1.0,
+    "emails": 24,
+    "scope": "test из сохранённой таблицы FastDetector",
+    "table_sha256": "39014987d9e5ea90ce93532ea13d7b65bd3ffa88c973aa9ea2a9a6fe61d4a77f"
+  },
+  "neural": {
+    "test": {
+      "precision": 0.3333333333333333,
+      "recall": 0.08333333333333333,
+      "f1": 0.13333333333333333,
+      "roc_auc": 0.4930555555555556,
+      "fpr": 0.16666666666666666,
+      "accuracy": 0.4583333333333333,
+      "brier": 0.25090322002926685,
+      "confusion": {
+        "tp": 1.0,
+        "fp": 2.0,
+        "fn": 11.0,
+        "tn": 10.0
+      }
+    },
+    "threshold": 0.5282145562698378,
+    "emails": 24,
+    "scope": "test из сохранённой таблицы FastDetector",
+    "table_sha256": "39014987d9e5ea90ce93532ea13d7b65bd3ffa88c973aa9ea2a9a6fe61d4a77f"
+  },
+  "fast_cached": {
+    "test": {
+      "precision": 0.4444444444444444,
+      "recall": 0.3333333333333333,
+      "f1": 0.380952380952381,
+      "roc_auc": 0.4548611111111111,
+      "fpr": 0.4166666666666667,
+      "accuracy": 0.4583333333333333,
+      "brier": 0.28503061936072094,
+      "confusion": {
+        "tp": 4.0,
+        "fp": 5.0,
+        "fn": 8.0,
+        "tn": 7.0
+      }
+    },
+    "threshold": 0.5786523069759818,
+    "emails": 24,
+    "scope": "сохранённые реальные признаки FastDetector, без нового расчёта Qwen"
+  },
+  "image": {
+    "test": {
+      "precision": 0.7647058823529411,
+      "recall": 0.5,
+      "f1": 0.6046511627906976,
+      "roc_auc": 0.7276923076923076,
+      "fpr": 0.16,
+      "accuracy": 0.6666666666666666,
+      "brier": 0.22150824913330233,
+      "confusion": {
+        "tp": 13.0,
+        "fp": 4.0,
+        "fn": 13.0,
+        "tn": 21.0
+      }
+    },
+    "threshold": 0.4964171789357137,
+    "emails": 51,
+    "scope": "Tiny-GenImage, сохранённый локальный набор",
+    "annotations_sha256": "825fa83933bd8e5da874b9371fc3eb6179949a39fdbfdc065b34e7cc797d41f9",
+    "duplicates_removed": 0
+  },
+  "html": {
+    "status": "not_trained"
+  },
+  "multilingual": {
+    "status": "not_trained"
+  },
+  "spans": {
+    "status": "not_trained"
+  },
+  "image_net": {
+    "status": "not_trained"
+  },
+  "fusion": {
+    "status": "not_trained"
+  },
+  "fast_previous": {
+    "test": {
+      "precision": 0.65,
+      "recall": 0.26,
+      "f1": 0.37142857142857144,
+      "roc_auc": 0.5944,
+      "fpr": 0.14,
+      "accuracy": 0.56,
+      "brier": 0.24302431553282294,
+      "confusion": {
+        "tp": 13.0,
+        "fp": 7.0,
+        "fn": 37.0,
+        "tn": 43.0
+      }
+    },
+    "threshold": 0.5786523069759818,
+    "emails": 100,
+    "scope": "сохранённая проверка FastDetector на PASTED"
+  }
+}

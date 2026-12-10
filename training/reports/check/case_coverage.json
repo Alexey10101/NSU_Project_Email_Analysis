@@ -1,0 +1,33 @@
+{
+  "total": 1941,
+  "errors": 0,
+  "analyzed": 1941,
+  "has_html": 1940,
+  "has_images": 4,
+  "scored": 1941,
+  "folders": {
+    "AI_generated_emails": {
+      "total": 1,
+      "analyzed": 1,
+      "scored": 1
+    },
+    "samples_gray": {
+      "total": 29,
+      "analyzed": 29,
+      "scored": 29
+    },
+    "samples_prompt": {
+      "total": 1850,
+      "analyzed": 1850,
+      "scored": 1850
+    },
+    "samples_spam": {
+      "total": 61,
+      "analyzed": 61,
+      "scored": 61
+    }
+  },
+  "seconds": 101.895,
+  "seconds_per_email": 0.052496,
+  "note": "разметки авторства каждого письма нет, поэтому F1 и ROC-AUC кейса не вычисляются"
+}
