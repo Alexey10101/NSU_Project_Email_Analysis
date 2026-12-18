@@ -1,0 +1,8 @@
+From: Demo <demo@example.org>
+To: Team <team@example.org>
+Subject: Freitag
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+<html><body><main><section><header><h2>Treffen am Freitag</h2></header><p>Wir treffen uns am Freitag um <strong>12 Uhr</strong> in Raum 208.</p><p>Falls der Termin nicht passt, gebt mir bitte heute Bescheid.</p><footer><a href="https://example.org/">Stundenplan</a></footer></section></main></body></html>

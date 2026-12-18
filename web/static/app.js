@@ -12,6 +12,10 @@ const reportSummary = document.querySelector('#summary');
 const download = document.querySelector('#download');
 const search = document.querySelector('#search');
 const filter = document.querySelector('#filter');
+const languageFilter = document.querySelector('#language');
+const resetLayout = document.querySelector('#reset-layout');
+const languages = new Intl.DisplayNames(['ru'], {type: 'language'});
+let layoutId;
 const table = document.querySelector('#table');
 const rows = document.querySelector('#rows');
 const detail = document.querySelector('#detail');
@@ -111,7 +115,7 @@ demo.addEventListener('click', async () => {
     pending = true;
     showQueue();
     try {
-        const names = ['revision.eml', 'meeting.eml', 'schedule.eml'];
+        const names = ['revision.eml', 'meeting.eml', 'schedule.eml', 'freitag.eml'];
         files = await Promise.all(names.map(async name => {
             const response = await fetch('/static/examples/' + name);
             if (!response.ok) throw new Error('Не удалось загрузить примеры.');
@@ -203,10 +207,24 @@ function showDetail(item) {
     if (Number.isFinite(overall.ai_score)) score.append(element('strong', percent(overall.ai_score), 'detail-score'));
     score.append(element('span', `ИИ-правки — ${verdictLabel(item, verdict).toLowerCase()}`, `badge ${verdict}`));
     heading.append(score);
-    const languages = new Intl.DisplayNames(['ru'], {type: 'language'});
     const language = item.language === 'und' ? 'не определён' : languages.of(item.language);
     detail.append(element('p', 'Язык по тексту — ' + language, 'detail-note'));
-    if (item.template_count > 1) {
+    if (item.layout_count > 1) {
+        const names = item.layout_languages.map(code => languages.of(code)).join(', ');
+        detail.append(element('p', 'Общий шаблон у ' + item.layout_count + ' писем' +
+            (names ? ' (' + names + ')' : '') + '. Совпадение само по себе не доказывает генерацию.', 'detail-note'));
+        if (!layoutId) {
+            const similar = element('button', 'Показать письма с этим шаблоном', 'text-button');
+            similar.addEventListener('click', () => {
+                layoutId = item.layout_id;
+                search.value = '';
+                languageFilter.value = '';
+                filter.value = 'all';
+                resetPage();
+            });
+            detail.append(similar);
+        }
+    } else if (item.template_count > 1) {
         detail.append(element('p', 'Та же структура HTML у ' + item.template_count +
             ' писем в загрузке. Совпадение само по себе не доказывает генерацию.', 'detail-note'));
     }
@@ -236,6 +254,10 @@ function showDetail(item) {
         ['HTML', percent(html.html_ai_score, html.has_html ? 'нет оценки' : 'нет HTML')],
         ['Изображения', imageSummary],
     ];
+    if (item.characters) {
+        blocks.push(['Символы', percent(item.characters.ai_score)]);
+        detail.append(element('p', 'Символьная модель проходит проверку. Её оценка не влияет на итог.', 'detail-note'));
+    }
     if (item.neural) blocks.push(['FastDetector', percent(item.neural.neural_ai_score)]);
     if (item.multilingual) blocks.push(['Многоязычная модель', percent(item.multilingual.ai_score)]);
     if (item.spans) blocks.push(['Фрагменты текста', percent(item.spans.ai_score)]);
@@ -322,7 +344,10 @@ function makeRow(item) {
 
 function showPage() {
     const query = search.value.trim().toLocaleLowerCase('ru-RU');
+    resetLayout.hidden = !layoutId;
     const matching = report.results.filter(item => {
+        if (layoutId && layoutId !== item.layout_id) return false;
+        if (languageFilter.value && item.language !== languageFilter.value) return false;
         const name = `${item.text?.subject || ''} ${item.file}`.toLocaleLowerCase('ru-RU');
         return name.includes(query) && (filter.value === 'all' || category(item) === filter.value);
     });
@@ -347,6 +372,11 @@ function resetPage() {
 
 search.addEventListener('input', resetPage);
 filter.addEventListener('change', resetPage);
+languageFilter.addEventListener('change', resetPage);
+resetLayout.addEventListener('click', () => {
+    layoutId = null;
+    resetPage();
+});
 previous.addEventListener('click', () => {
     page -= 1;
     showPage();
@@ -371,6 +401,12 @@ form.addEventListener('submit', async event => {
         const payload = await response.json();
         if (!payload.results) throw new Error(payload.error || 'Не удалось получить результат.');
         report = payload;
+        layoutId = null;
+        const codes = new Set(report.results.map(item => item.language).filter(Boolean));
+        languageFilter.replaceChildren(new Option('Все языки', ''));
+        for (const code of [...codes].sort()) {
+            languageFilter.add(new Option(code === 'und' ? 'Не определён' : languages.of(code), code));
+        }
         reportSummary.textContent = `Обработано ${report.analyzed} из ${report.total} · ошибок ${report.errors}`;
         reportSummary.hidden = false;
         search.value = '';

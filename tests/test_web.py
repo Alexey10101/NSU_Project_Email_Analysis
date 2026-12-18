@@ -42,13 +42,19 @@ class WebTest(unittest.TestCase):
 
     def test_demo(self):
         files = []
-        for name in ("revision.eml", "meeting.eml", "schedule.eml"):
+        for name in ("revision.eml", "meeting.eml", "schedule.eml", "freitag.eml"):
             with self.client.get("/static/examples/" + name) as response:
                 self.assertEqual(response.status_code, 200)
                 files.append((io.BytesIO(response.data), name))
         result = self.client.post("/api/analyze?include_body=1", data={"files": files}).json
-        self.assertEqual(result["analyzed"], 3)
-        edited, casual, russian = result["results"]
+        self.assertEqual(result["analyzed"], 4)
+        edited, casual, russian, german = result["results"]
+        self.assertEqual(german["language"], "de")
+        self.assertNotEqual(russian["template_id"], german["template_id"])
+        self.assertEqual(russian["layout_count"], 2)
+        self.assertEqual(german["layout_languages"], ["de", "ru"])
+        self.assertEqual(german["layout_id"], russian["layout_id"])
+        self.assertFalse(russian["characters"]["included_in_overall"])
         self.assertEqual(edited["overall"]["method"], "paragraphs")
         self.assertEqual(edited["overall"]["verdict"], "AI-Generated")
         self.assertEqual(casual["overall"]["verdict"], "Human-Written")
