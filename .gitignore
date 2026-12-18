@@ -24,3 +24,4 @@ models/**/checkpoint-*/
 models/**/*.safetensors
 models/**/*.pt
 models/**/*.bin
+/info/Выступление.md
