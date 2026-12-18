@@ -294,7 +294,7 @@ def train_classifier(dataset_dir=DATASET_PATH, model_path=MODEL_PATH, calibratio
     print(f"обучение на {len(train)} письмах...", flush=True)
     weights, bias = fit_logistic(scaled, [row["target"] for row in train], sample_weights)
     model = dict(version=2, feature_names=list(MODEL_FEATURE_NAMES), weights=weights, bias=bias, mean=mean, scale=scale,
-                 seed=42, dataset=str(dataset_dir.resolve()), splits=split_summary(records),
+                 seed=42, dataset=dataset_dir.name, splits=split_summary(records),
                  train_groups=sorted({row["group_id"] for row in train}),
                  scope="парные оригинальные и отредактированные HTML-письма; это не spam/ham-классификатор")
     model["model_id"] = hashlib.sha256(json.dumps(model, sort_keys=True).encode("utf-8")).hexdigest()
@@ -307,7 +307,7 @@ def train_classifier(dataset_dir=DATASET_PATH, model_path=MODEL_PATH, calibratio
     test = parts["test"]
     metrics = calculate_metrics([classifier.probability(row["features"]) for row in test],
                                 [row["target"] for row in test], [row["weight"] for row in test], calibration["threshold"])
-    report = dict(model_id=model["model_id"], dataset=str(dataset_dir.resolve()), splits=model["splits"],
+    report = dict(model_id=model["model_id"], dataset=dataset_dir.name, splits=model["splits"],
                   validation=calibration["validation_metrics"], test=metrics, threshold=calibration["threshold"],
                   meets_quality_target=metrics["f1"] >= 0.7 and metrics["roc_auc"] >= 0.7 and metrics["fpr"] <= 0.2,
                   note="тест не участвовал в обучении, калибровке и выборе порога; интервалы объясняют признаки, а не заменяют локализацию ИИ")
