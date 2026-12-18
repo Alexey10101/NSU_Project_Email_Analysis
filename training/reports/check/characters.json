@@ -1,0 +1,401 @@
+{
+  "mode": "both",
+  "unit": "lines",
+  "threshold": 0.8235338529029043,
+  "annotations_sha256": "ea1badcbbd284637c2087fbcca6b9196c506ce318e44863771b5ec8c4f538596",
+  "counts": {
+    "train": 172,
+    "validation": 44,
+    "test": 46
+  },
+  "validation": {
+    "precision": 0.6,
+    "recall": 0.2727272727272727,
+    "f1": 0.37499999999999994,
+    "roc_auc": 0.5413223140495868,
+    "fpr": 0.18181818181818182,
+    "accuracy": 0.5454545454545454,
+    "brier": 0.3006427945159112,
+    "confusion": {
+      "tp": 6.0,
+      "fp": 4.0,
+      "fn": 16.0,
+      "tn": 18.0
+    }
+  },
+  "test": {
+    "precision": 0.5,
+    "recall": 0.21739130434782608,
+    "f1": 0.30303030303030304,
+    "roc_auc": 0.504725897920605,
+    "fpr": 0.21739130434782608,
+    "accuracy": 0.5,
+    "brier": 0.3131947598998604,
+    "confusion": {
+      "tp": 5.0,
+      "fp": 5.0,
+      "fn": 18.0,
+      "tn": 18.0
+    }
+  },
+  "by_language": {
+    "all": {
+      "emails": 46,
+      "pairs": 23,
+      "same_verdict": 23,
+      "correct_pairs": 0,
+      "characters": {
+        "precision": 0.5,
+        "recall": 0.21739130434782608,
+        "f1": 0.30303030303030304,
+        "roc_auc": 0.504725897920605,
+        "fpr": 0.21739130434782608,
+        "accuracy": 0.5,
+        "brier": 0.3131947598998604,
+        "confusion": {
+          "tp": 5.0,
+          "fp": 5.0,
+          "fn": 18.0,
+          "tn": 18.0
+        }
+      },
+      "catboost": {
+        "precision": 0.5,
+        "recall": 0.043478260869565216,
+        "f1": 0.08,
+        "roc_auc": 0.4716446124763705,
+        "fpr": 0.043478260869565216,
+        "accuracy": 0.5,
+        "brier": 0.2947102380653478,
+        "confusion": {
+          "tp": 1.0,
+          "fp": 1.0,
+          "fn": 22.0,
+          "tn": 22.0
+        }
+      },
+      "overall": {
+        "precision": 0.5,
+        "recall": 0.13043478260869565,
+        "f1": 0.20689655172413793,
+        "roc_auc": 0.4943289224952741,
+        "fpr": 0.13043478260869565,
+        "accuracy": 0.5,
+        "brier": 0.3287685542153261,
+        "confusion": {
+          "tp": 3.0,
+          "fp": 3.0,
+          "fn": 20.0,
+          "tn": 20.0
+        }
+      }
+    },
+    "de": {
+      "emails": 6,
+      "pairs": 3,
+      "same_verdict": 3,
+      "correct_pairs": 0,
+      "characters": {
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1": 0.4,
+        "roc_auc": 0.5555555555555556,
+        "fpr": 0.3333333333333333,
+        "accuracy": 0.5,
+        "brier": 0.3009266409554365,
+        "confusion": {
+          "tp": 1.0,
+          "fp": 1.0,
+          "fn": 2.0,
+          "tn": 2.0
+        }
+      },
+      "catboost": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "fpr": 0.0,
+        "accuracy": 0.5,
+        "brier": 0.28642499906816665,
+        "confusion": {
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 3.0,
+          "tn": 3.0
+        }
+      },
+      "overall": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "fpr": 0.0,
+        "accuracy": 0.5,
+        "brier": 0.28642499906816665,
+        "confusion": {
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 3.0,
+          "tn": 3.0
+        }
+      }
+    },
+    "en": {
+      "emails": 12,
+      "pairs": 6,
+      "same_verdict": 6,
+      "correct_pairs": 0,
+      "characters": {
+        "precision": 0.5,
+        "recall": 0.16666666666666666,
+        "f1": 0.25,
+        "roc_auc": 0.5138888888888888,
+        "fpr": 0.16666666666666666,
+        "accuracy": 0.5,
+        "brier": 0.32293109106406875,
+        "confusion": {
+          "tp": 1.0,
+          "fp": 1.0,
+          "fn": 5.0,
+          "tn": 5.0
+        }
+      },
+      "catboost": {
+        "precision": 0.5,
+        "recall": 0.16666666666666666,
+        "f1": 0.25,
+        "roc_auc": 0.3888888888888889,
+        "fpr": 0.16666666666666666,
+        "accuracy": 0.5,
+        "brier": 0.28142249346075005,
+        "confusion": {
+          "tp": 1.0,
+          "fp": 1.0,
+          "fn": 5.0,
+          "tn": 5.0
+        }
+      },
+      "overall": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "roc_auc": 0.4722222222222222,
+        "fpr": 0.5,
+        "accuracy": 0.5,
+        "brier": 0.41197937203566665,
+        "confusion": {
+          "tp": 3.0,
+          "fp": 3.0,
+          "fn": 3.0,
+          "tn": 3.0
+        }
+      }
+    },
+    "it": {
+      "emails": 6,
+      "pairs": 3,
+      "same_verdict": 3,
+      "correct_pairs": 0,
+      "characters": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "fpr": 0.0,
+        "accuracy": 0.5,
+        "brier": 0.2699428827250212,
+        "confusion": {
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 3.0,
+          "tn": 3.0
+        }
+      },
+      "catboost": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.4444444444444444,
+        "fpr": 0.0,
+        "accuracy": 0.5,
+        "brier": 0.27266305097416665,
+        "confusion": {
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 3.0,
+          "tn": 3.0
+        }
+      },
+      "overall": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.4444444444444444,
+        "fpr": 0.0,
+        "accuracy": 0.5,
+        "brier": 0.27266305097416665,
+        "confusion": {
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 3.0,
+          "tn": 3.0
+        }
+      }
+    },
+    "ja": {
+      "emails": 6,
+      "pairs": 3,
+      "same_verdict": 3,
+      "correct_pairs": 0,
+      "characters": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "fpr": 0.0,
+        "accuracy": 0.5,
+        "brier": 0.28588621650285045,
+        "confusion": {
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 3.0,
+          "tn": 3.0
+        }
+      },
+      "catboost": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "fpr": 0.0,
+        "accuracy": 0.5,
+        "brier": 0.37717783933800003,
+        "confusion": {
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 3.0,
+          "tn": 3.0
+        }
+      },
+      "overall": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "fpr": 0.0,
+        "accuracy": 0.5,
+        "brier": 0.37717783933800003,
+        "confusion": {
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 3.0,
+          "tn": 3.0
+        }
+      }
+    },
+    "nl": {
+      "emails": 6,
+      "pairs": 3,
+      "same_verdict": 3,
+      "correct_pairs": 0,
+      "characters": {
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.5714285714285715,
+        "roc_auc": 0.5,
+        "fpr": 0.6666666666666666,
+        "accuracy": 0.5,
+        "brier": 0.37520426604004325,
+        "confusion": {
+          "tp": 2.0,
+          "fp": 2.0,
+          "fn": 1.0,
+          "tn": 1.0
+        }
+      },
+      "catboost": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.3888888888888889,
+        "fpr": 0.0,
+        "accuracy": 0.5,
+        "brier": 0.28791039476600006,
+        "confusion": {
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 3.0,
+          "tn": 3.0
+        }
+      },
+      "overall": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.3888888888888889,
+        "fpr": 0.0,
+        "accuracy": 0.5,
+        "brier": 0.28791039476600006,
+        "confusion": {
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 3.0,
+          "tn": 3.0
+        }
+      }
+    },
+    "ru": {
+      "emails": 10,
+      "pairs": 5,
+      "same_verdict": 5,
+      "correct_pairs": 0,
+      "characters": {
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1": 0.28571428571428575,
+        "roc_auc": 0.44,
+        "fpr": 0.2,
+        "accuracy": 0.5,
+        "brier": 0.3140025825284646,
+        "confusion": {
+          "tp": 1.0,
+          "fp": 1.0,
+          "fn": 4.0,
+          "tn": 4.0
+        }
+      },
+      "catboost": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.52,
+        "fpr": 0.0,
+        "accuracy": 0.5,
+        "brier": 0.2834543324599,
+        "confusion": {
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 5.0,
+          "tn": 5.0
+        }
+      },
+      "overall": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.52,
+        "fpr": 0.0,
+        "accuracy": 0.5,
+        "brier": 0.2834543324599,
+        "confusion": {
+          "tp": 0.0,
+          "fp": 0.0,
+          "fn": 5.0,
+          "tn": 5.0
+        }
+      }
+    }
+  },
+  "scope": "Пилотная проверка на исторических рассылках. Символьная оценка не влияет на вердикт."
+}
