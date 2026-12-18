@@ -4,14 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nsu-email-analysis"
-version = "0.4.0"
+version = "0.5.0"
 description = "Анализ электронных писем на признаки ИИ-генерации"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "beautifulsoup4>=4.12,<5",
     "catboost==1.2.10",
-    "numpy>=1.26,<3",
+    "numpy>=2,<3",
+    "py3langid==0.4.0",
     "Pillow>=10",
     "opencv-python-headless>=4.12,<5",
 ]
@@ -34,4 +35,4 @@ include-package-data = false
 
 [tool.setuptools.package-data]
 models = ["*.json", "comparison/*.json", "neural/*.json"]
-web = ["templates/*.html", "static/*.css", "static/*.js"]
+web = ["templates/*.html", "static/*.css", "static/*.js", "static/examples/*.eml"]
