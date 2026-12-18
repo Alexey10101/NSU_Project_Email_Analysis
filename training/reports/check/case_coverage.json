@@ -15,6 +15,35 @@
   "has_html": 1940,
   "has_images": 4,
   "scored": 1941,
+  "characters": {
+    "en": {
+      "scored": 1877,
+      "flagged": 1387
+    },
+    "ru": {
+      "scored": 51,
+      "flagged": 10
+    },
+    "de": {
+      "scored": 4,
+      "flagged": 4
+    },
+    "ja": {
+      "scored": 3,
+      "flagged": 2
+    },
+    "nl": {
+      "scored": 3,
+      "flagged": 3
+    },
+    "it": {
+      "scored": 1,
+      "flagged": 0
+    }
+  },
+  "repeated_layout_groups": 57,
+  "cross_language_groups": 0,
+  "emails_in_repeated_layouts": 1883,
   "folders": {
     "AI_generated_emails": {
       "total": 1,
@@ -53,7 +82,7 @@
       "repeated_layout": 35
     }
   },
-  "seconds": 212.518,
-  "seconds_per_email": 0.109489,
+  "seconds": 229.147,
+  "seconds_per_email": 0.118056,
   "note": "samples_prompt содержит сгенерированные письма одного задания. Остальные папки не образуют контрольную выборку. Язык определён автоматически."
 }

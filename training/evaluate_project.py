@@ -8,7 +8,7 @@ import csv
 import hashlib
 import json
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from time import perf_counter
 
@@ -21,6 +21,7 @@ import html_analyze
 import image_analyze
 import text_analyze
 from email_analyze import analyze_email_from_bytes, load_models
+from mail_context import group_templates
 from model_utils import calculate_metrics, read_dataset, save_json
 from parser import EmailParser, clean_email_body
 from text_analyze import sigmoid
@@ -129,6 +130,10 @@ def evaluate_saved(args):
             probabilities.append(model.probability(html_analyze.extract_all_features(parsed.text_html, parsed.headers, parsed.text_plain)))
         result["html"] = metrics_entry("html", probabilities, [row["target"] for row in rows], [row["weight"] for row in rows],
                                         model.calibration["threshold"], reports, "парный HTML test")
+    if (reports / "characters.json").is_file():
+        pilot = json.loads((reports / "characters.json").read_text(encoding="utf-8"))
+        result["characters"] = dict(test=pilot["test"], threshold=pilot["threshold"], emails=pilot["counts"]["test"],
+                                    scope=pilot["scope"], annotations_sha256=pilot["annotations_sha256"])
     for name in ("multilingual", "spans", "image_net", "fusion"):
         report = BASE_DIR / "training/reports" / f"{name}_metrics.json"
         result[name] = json.loads(report.read_text(encoding="utf-8")) if report.is_file() else dict(status="not_trained")
@@ -150,7 +155,9 @@ def write_summary(result, path):
             lines.append(f'| {name} | {row.get("status", "нет метрик")} | — | — | — |')
     lines.extend(["", "Цели ТЗ: F1 ≥ 0,70, ROC-AUC ≥ 0,70 и FPR ≤ 0,20.",
                   "В кейсе куратора 1 850 писем по одному заданию. Для оценки ложных тревог нужна отдельная контрольная группа.",
-                  "Результаты разных тестовых выборок нельзя напрямую сравнивать."])
+                  "Результаты разных тестовых выборок нельзя напрямую сравнивать.",
+                  "Символьный классификатор characters проверен на 23 парах из шести языковых рассылок.",
+                  "Подробности по языкам в [отчёте](characters.json). Строка multilingual относится к отдельной XLM-R."])
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -163,6 +170,7 @@ def evaluate_case(source, output, reports):
     begun = perf_counter()
     counters, by_folder, errors, records = Counter(), {}, [], []
     languages, templates = Counter(), {}
+    char_counts = defaultdict(Counter)
     for index, path in enumerate(emails, 1):
         name = path.relative_to(source).as_posix()
         folder = by_folder.setdefault(path.parent.name, Counter())
@@ -170,7 +178,12 @@ def evaluate_case(source, output, reports):
         try:
             result = analyze_email_from_bytes(path.read_bytes(), image_model=image, boosting_model=boosting)
             result["file"] = name
-            languages[result["language"]] += 1
+            lang = result["language"]
+            languages[lang] += 1
+            if result.get("characters"):
+                score = result["characters"]
+                char_counts[lang]["scored"] += 1
+                char_counts[lang]["flagged"] += score["ai_index"] >= score["threshold"]
             templates.setdefault(path.parent.name, Counter())[result["template_id"]] += 1
             folder["analyzed"] += 1
             folder["flagged"] += result["overall"]["verdict"] not in (None, "Human-Written")
@@ -185,15 +198,22 @@ def evaluate_case(source, output, reports):
             errors.append(dict(file=name, type=type(error).__name__))
             folder["errors"] += 1
         save_json(output / Path(name).with_suffix(".json"), result)
-        records.append(dict(file=name, status=result.get("status", "ok"), overall=result.get("overall")))
+        records.append(dict(file=name, status=result.get("status", "ok"), overall=result.get("overall"),
+                            language=result.get("language", "und"), layout_id=result.get("layout_id"),
+                            template_id=result.get("template_id")))
         if index % 100 == 0:
             print(f"кейс: {index}/{len(emails)}", flush=True)
+    group_templates(records)
+    layouts = {row["layout_id"] for row in records if row.get("layout_count", 0) > 1}
+    mixed = {row["layout_id"] for row in records if len(row.get("layout_languages", [])) > 1}
     elapsed = perf_counter() - begun
     for folder, counts in templates.items():
         counts.pop(None, None)
         by_folder[folder]["templates"] = len(counts)
         by_folder[folder]["repeated_layout"] = sum(n for n in counts.values() if n > 1)
     summary = dict(total=len(emails), errors=len(errors), languages=dict(languages.most_common()), **counters,
+                   characters=dict(char_counts), repeated_layout_groups=len(layouts), cross_language_groups=len(mixed),
+                   emails_in_repeated_layouts=sum(row["layout_id"] in layouts for row in records),
                   folders={name: dict(values) for name, values in by_folder.items()}, seconds=round(elapsed, 3),
                   seconds_per_email=round(elapsed / len(emails), 6),
                   note="samples_prompt содержит сгенерированные письма одного задания. Остальные папки не образуют контрольную выборку. Язык определён автоматически.")

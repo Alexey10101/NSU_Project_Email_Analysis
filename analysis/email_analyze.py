@@ -11,12 +11,13 @@ from pathlib import Path
 from zipfile import BadZipFile
 
 import boosting_analyze
+import char_analyze
 import fragment_analyze
 import html_analyze
 import image_analyze
 import text_analyze
 from email_inputs import EMAIL_HEADER, MAX_EMAIL_SIZE, MAX_ZIP_SIZE, email_data, zip_emails
-from mail_context import group_templates, language, template_id
+from mail_context import group_templates, language, layout_id, template_id
 from model_utils import analyze_path, print_error, print_json, save_json
 from parser import EmailParser
 
@@ -123,8 +124,11 @@ def analyze_email_from_bytes(raw_bytes, image_model=None, boosting_model=None, i
     if not include_neural and "neural_features" not in catboost.get("used_blocks", []):
         lexical = fragment_analyze.analyze(raw_text, Path(model_root) / "paragraphs.json", lang)
     result = dict(text=text, html=html, images=images, catboost=catboost, zones=[],
-                  language=lang, template_id=template_id(parsed.text_html),
+                  language=lang, template_id=template_id(parsed.text_html), layout_id=layout_id(parsed.text_html),
                   overall=overall_score(lexical or catboost, images["images"], image_weight))
+    characters = char_analyze.analyze(raw_text, lang, Path(model_root) / "characters.json")
+    if characters:
+        result["characters"] = characters
     if lexical:
         result["zones"] = lexical.pop("zones")
         result["paragraphs"] = lexical
