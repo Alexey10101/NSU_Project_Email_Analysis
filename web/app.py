@@ -4,6 +4,7 @@
 """
 
 import argparse
+import os
 import sys
 from functools import lru_cache, partial
 from pathlib import Path
@@ -17,6 +18,7 @@ sys.path.insert(0, str(BASE_DIR / "analysis"))
 
 from email_analyze import analyze_email_from_bytes, load_models
 from email_inputs import MAX_EMAIL_SIZE, MAX_ZIP_SIZE, analyze_input, zip_emails
+from mail_context import group_templates
 from model_utils import print_error
 
 
@@ -28,8 +30,20 @@ app.json.ensure_ascii = False
 
 @lru_cache(maxsize=1)
 def analyzer():
-    images, boosting = load_models()
-    return partial(analyze_email_from_bytes, image_model=images, boosting_model=boosting)
+    model_dir = Path(os.environ.get("ANALYSIS_MODELS", BASE_DIR / "models"))
+    images, boosting = load_models(model_dir)
+    return partial(analyze_email_from_bytes, image_model=images, boosting_model=boosting,
+                   include_neural=os.environ.get("ANALYSIS_NEURAL") == "1",
+                   include_learned=os.environ.get("ANALYSIS_NEURAL") == "1", model_root=model_dir)
+
+
+@app.get("/health")
+def health():
+    try:
+        analyzer()
+    except (OSError, ValueError, KeyError, ImportError, RuntimeError):
+        return jsonify(status="model_error"), 503
+    return jsonify(status="ok")
 
 
 @app.get("/")
@@ -74,6 +88,7 @@ def analyze():
                 results.append(analyze_input(name, file.stream.read(MAX_EMAIL_SIZE + 1), run))
             else:
                 results.append(dict(file=name, status="parse_error", error="ожидается файл eml"))
+    group_templates(results)
     done = sum(result["status"] == "ok" for result in results)
     return jsonify(total=len(results), analyzed=done, errors=len(results) - done, results=results), 200 if done else 422
 

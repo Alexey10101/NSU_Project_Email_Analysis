@@ -128,7 +128,7 @@ button.text-button { padding: 3px 4px; border-color: transparent; background: tr
 
 .empty { padding: 35px 14px; text-align: center; color: var(--muted); }
 #empty { margin-top: 15px; border-top: 1px solid var(--line); }
-.filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, .45fr); gap: 12px; margin: 18px 0 16px; }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, .45fr) minmax(150px, .6fr); gap: 12px; margin: 18px 0 16px; }
 .filters label { min-width: 0; font-size: .84rem; font-weight: 600; }
 .filters input, .filters select {
     width: 100%;
@@ -202,7 +202,12 @@ pre { overflow: auto; max-height: 340px; padding: 10px; background: #fff; border
     .shell { width: calc(100% - 24px); }
     .heading, .panel { padding-block: 17px; }
     .panel { padding-inline: 12px; }
-    .filters { grid-template-columns: minmax(0, 1fr) minmax(0, .65fr); gap: 7px; }
+    .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .filters label:first-child { grid-column: 1 / -1; }
     th, td { padding-inline: 5px; }
     .detail { padding: 10px; }
 }
+
+.demo { width: 100%; margin-top: 12px; }
+.message-body mark { color: inherit; background: #ffe4a3; }
+.badge.review { color: #70470d; background: #ffedc9; }

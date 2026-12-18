@@ -38,6 +38,8 @@
                     <ul id="file-list" class="file-list" aria-label="Выбранные файлы"></ul>
                 </div>
                 <button id="submit" class="primary" type="submit" disabled>Запустить анализ</button>
+                <button type="button" class="demo" id="demo">Проверить четыре примера</button>
+                <p class="limits">Примеры вымышлены. Индекс показывает признаки ИИ-правок и может ошибаться.</p>
                 <p id="progress" class="notice" role="status" aria-live="polite" hidden></p>
             </form>
         </section>
@@ -59,16 +61,21 @@
                     <label>Поиск письма
                         <input id="search" type="search" placeholder="Тема или имя файла">
                     </label>
+                    <label>Язык
+                        <select id="language"><option value="">Все языки</option></select>
+                    </label>
                     <label>ИИ-правки
                         <select id="filter">
                             <option value="all">Все письма</option>
                             <option value="ai">С признаками ИИ</option>
                             <option value="human">Без явных признаков ИИ</option>
+                            <option value="review">Требуют проверки</option>
                             <option value="unscored">Без оценки</option>
                             <option value="error">Ошибки</option>
                         </select>
                     </label>
                 </div>
+                <button type="button" class="text-button" id="reset-layout" hidden>Снять фильтр по шаблону</button>
                 <div class="results-workspace">
                     <div>
                         <p id="no-matches" class="empty" hidden>Письма по этому фильтру не найдены.</p>

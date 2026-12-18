@@ -1,24 +1,38 @@
-[dependency-groups]
-base = [
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nsu-email-analysis"
+version = "0.5.1"
+description = "Анализ электронных писем на признаки ИИ-генерации"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
     "beautifulsoup4>=4.12,<5",
     "catboost==1.2.10",
-    "numpy",
+    "numpy>=2,<3",
+    "py3langid==0.4.0",
     "Pillow>=10",
     "opencv-python-headless>=4.12,<5",
 ]
-web = [
-    {include-group = "base"},
-    "Flask>=3.1,<4",
-    "waitress>=3,<4",
-]
-training = [
-    {include-group = "base"},
-    "pandas",
-    "matplotlib",
-    "scikit-learn",
-]
-neural = [
-    {include-group = "base"},
-    "torch>=2.6,<3",
-    "transformers>=4.56,<5",
-]
+
+[project.optional-dependencies]
+web = ["Flask>=3.1,<4", "waitress>=3,<4"]
+training = ["pandas", "matplotlib", "scikit-learn", "datasets>=3.5,<6"]
+neural = ["torch>=2.6,<3", "transformers>=4.56,<5", "accelerate>=1.6,<2", "sentencepiece"]
+vision = ["torch>=2.6,<3", "torchvision>=0.21,<1"]
+
+[dependency-groups]
+dev = ["build>=1.2,<2"]
+
+[project.scripts]
+email-analysis = "analysis.email_analyze:main"
+
+[tool.setuptools]
+packages = ["analysis", "models", "web"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+models = ["*.json", "comparison/*.json", "neural/*.json"]
+web = ["templates/*.html", "static/*.css", "static/*.js", "static/examples/*.eml"]

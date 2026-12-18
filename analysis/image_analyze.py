@@ -17,7 +17,7 @@ from urllib.parse import unquote
 import numpy as np
 from PIL import Image, ImageFilter, ImageOps
 
-from model_utils import analyze_path, calculate_metrics, calibrate, print_error, print_json, save_json
+from model_utils import SimilarImages, analyze_path, calculate_metrics, calibrate, print_error, print_json, save_json
 from parser import EmailParser, load_image_from_file
 from text_analyze import fit_logistic, sigmoid
 
@@ -211,7 +211,8 @@ def read_dataset(directory):
     directory = Path(directory).resolve()
     annotations = directory / "annotations.jsonl"
     strata = defaultdict(list)
-    seen = []
+    seen = SimilarImages()
+    accepted = 0
     lines = [json.loads(line) for line in annotations.read_text(encoding="utf-8").splitlines() if line.strip()]
     part = {"train": 0, "validation": 1, "test": 2}
     for row in sorted(lines, key=lambda item: part[item["split"]]):
@@ -222,9 +223,9 @@ def read_dataset(directory):
         if row.get("sha256") and hashlib.sha256(data).hexdigest() != row["sha256"]:
             raise ValueError(f"изображение не совпадает с разметкой: {path.name}")
         features, fingerprint = image_features(data)
-        if any((old ^ fingerprint).bit_count() <= 4 for old in seen):
+        if not seen.add(fingerprint):
             continue
-        seen.append(fingerprint)
+        accepted += 1
         strata[row["split"], row["ai_label"], row.get("generator") or ""].append(features)
 
     splits = defaultdict(list)
@@ -239,7 +240,7 @@ def read_dataset(directory):
         splits[split].extend((row, label) for row in rows)
     if any({label for _, label in splits[split]} != {0, 1} for split in part):
         raise ValueError("в каждом разбиении нужны изображения обоих классов")
-    return splits, len(lines) - len(seen), hashlib.sha256(annotations.read_bytes()).hexdigest()
+    return splits, len(lines) - accepted, hashlib.sha256(annotations.read_bytes()).hexdigest()
 
 
 def train_classifier(dataset, model_path, report_path):
@@ -255,6 +256,9 @@ def train_classifier(dataset, model_path, report_path):
     settings = json.loads(manifest.read_text(encoding="utf-8")).get("settings", {}) if manifest.is_file() else {}
     model = dict(version=2, features=names, center=center.tolist(), scope=settings.get("repo", "GenImage").split("/")[-1],
                  scale=scale.tolist(), weights=weights, bias=bias)
+    annotations = [json.loads(line) for line in (Path(dataset) / "annotations.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    model["train_groups"] = sorted({row.get("group", row.get("group_id", row.get("sha256", row["file"])))
+                                   for row in annotations if row["split"] == "train"})
     classifier = ImageClassifier(model)
     val_features, val_labels = zip(*splits["validation"])
     cal = calibrate([classifier.decision(row) for row in val_features], list(val_labels), [1.0] * len(val_labels))

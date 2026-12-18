@@ -40,6 +40,56 @@ class WebTest(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
 
+    def test_demo(self):
+        files = []
+        for name in ("revision.eml", "meeting.eml", "schedule.eml", "freitag.eml"):
+            with self.client.get("/static/examples/" + name) as response:
+                self.assertEqual(response.status_code, 200)
+                files.append((io.BytesIO(response.data), name))
+        result = self.client.post("/api/analyze?include_body=1", data={"files": files}).json
+        self.assertEqual(result["analyzed"], 4)
+        edited, casual, russian, german = result["results"]
+        self.assertEqual(german["language"], "de")
+        self.assertNotEqual(russian["template_id"], german["template_id"])
+        self.assertEqual(russian["layout_count"], 2)
+        self.assertEqual(german["layout_languages"], ["de", "ru"])
+        self.assertEqual(german["layout_id"], russian["layout_id"])
+        self.assertFalse(russian["characters"]["included_in_overall"])
+        self.assertEqual(edited["overall"]["method"], "paragraphs")
+        self.assertEqual(edited["overall"]["verdict"], "AI-Generated")
+        self.assertEqual(casual["overall"]["verdict"], "Human-Written")
+        flagged = [z for z in edited["zones"] if z["zone"] == "paragraph" and z["ai_index"] >= z["threshold"]]
+        self.assertEqual(len(flagged), 1)
+        zone = flagged[0]
+        self.assertTrue(edited["body_preview"]["text"][zone["start"]:zone["end"]].startswith("It is essential"))
+        self.assertNotIn("paragraphs", russian)
+        self.assertEqual(russian["language"], "ru")
+        self.assertEqual(russian["overall"]["status"], "experimental_language")
+        self.assertEqual(russian["overall"]["method"], "catboost")
+        self.assertTrue(russian["html"]["has_html"])
+        self.assertEqual(russian["overall"]["ai_index"], russian["catboost"]["ai_index"])
+
+    def test_language_with_long_links(self):
+        from mail_context import language
+        links = " (https://example.org/" + "ab31" * 800 + ")"
+        text = "The meeting will take place on Friday and we need to discuss the schedule."
+        self.assertEqual(language(links * 5 + text), "en")
+        self.assertEqual(language(links), "und")
+
+    def test_languages_and_layout(self):
+        files = []
+        for i, body in enumerate(("Wir treffen uns morgen im Büro und besprechen die neuen Aufgaben für diese Woche.",
+                                  "We will meet in the office tomorrow to discuss the plans for the next week.")):
+            message = EmailMessage()
+            message["Subject"] = "Agenda"
+            message.set_content(f"<html><body><table><tr><td><div><p>{body}</p><br><hr><br></div></td></tr></table></body></html>", subtype="html")
+            files.append((io.BytesIO(message.as_bytes()), f"{i}.eml"))
+        result = self.client.post("/api/analyze", data={"files": files}).json["results"]
+        self.assertEqual([row["language"] for row in result], ["de", "en"])
+        self.assertNotIn("paragraphs", result[0])
+        self.assertEqual(result[0]["template_count"], 2)
+        self.assertEqual(result[0]["template_id"], result[1]["template_id"])
+
     def test_single_with_images(self):
         self.assertEqual(self.client.get("/").status_code, 200)
         with patch.object(EmailParser, "parse_from_bytes", autospec=True, side_effect=EmailParser.parse_from_bytes) as parse:

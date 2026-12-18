@@ -24,7 +24,10 @@ import html_analyze
 from model_utils import calculate_metrics, calibrate, read_dataset
 from build_html_dataset import check_local_url, replace_html, changed_spans
 from build_html_dataset import prepare_dataset
-from parser import EmailParser
+from parser import EmailParser, clean_email_body
+from build_mail_dataset import archive_message
+from mail_context import language, group_templates, layout_id
+import char_analyze
 
 
 def make_email(html, number=0):
@@ -38,6 +41,47 @@ def make_email(html, number=0):
 
 
 class ModelTests(unittest.TestCase):
+    def test_old_russian_mail(self):
+        text = "После установки принтера документы распечатываются в текстовом режиме."
+        for encoding in ("koi8-r", "cp1251", "utf-8"):
+            raw = b"Subject: Test\n\n" + text.encode(encoding)
+            self.assertEqual(EmailParser().parse_from_bytes(raw).text_plain, text)
+        mixed = b"Subject: Test\n\n" + text.encode("koi8-r") + b"\n" + text.encode("utf-8")
+        parsed = EmailParser().parse_from_bytes(archive_message(mixed, "ru"))
+        self.assertEqual(parsed.text_plain, text + "\n" + text)
+        self.assertEqual(clean_email_body("On Monday Sam wrote:\n> old\nNew reply"), "New reply")
+
+    def test_character_model(self):
+        samples = {
+            "ru": "Встреча состоится в пятницу в двенадцать часов. Напишите мне, если вы не сможете прийти.",
+            "de": "Das Treffen findet am Freitag um zwölf Uhr statt. Bitte gebt mir Bescheid, falls ihr verhindert seid.",
+            "ja": "会議は金曜日の正午に始まります。ご都合の悪い方は本日中にお知らせください。",
+            "it": "La riunione si terrà venerdì a mezzogiorno. Fatemi sapere se non potete venire.",
+            "nl": "De vergadering begint vrijdag om twaalf uur. Laat het me vandaag weten als je niet kunt komen.",
+            "en": "Our meeting is scheduled for Friday at noon. Please let me know if you cannot attend.",
+        }
+        for code, text in samples.items():
+            with self.subTest(language=code):
+                self.assertEqual(language(text), code)
+                result = char_analyze.analyze(text, code)
+                self.assertFalse(result["included_in_overall"])
+                self.assertTrue(0 <= result["ai_index"] <= 1)
+        self.assertIsNone(char_analyze.analyze(samples["en"], "und"))
+        self.assertIsNone(char_analyze.analyze(samples["en"], "fr"))
+        self.assertIsNone(char_analyze.analyze("Hello", "en"))
+
+    def test_layout_groups(self):
+        base = "<html><body><main><div><h2>Title</h2><p>{}</p><p>Text</p><footer>End</footer></div></main></body></html>"
+        rows = [dict(language="ru", layout_id=layout_id(base.format("Пример"))),
+                dict(language="de", layout_id=layout_id(base.format("<strong>Beispiel</strong>"))),
+                dict(language="en", layout_id=layout_id(base.replace("footer", "section"))), {}]
+        group_templates(rows)
+        self.assertEqual(rows[0]["layout_languages"], ["de", "ru"])
+        self.assertEqual(rows[0]["layout_count"], 2)
+        self.assertEqual(rows[2]["layout_count"], 1)
+        self.assertNotIn("layout_count", rows[3])
+        self.assertIsNone(layout_id("<p>Test</p>"))
+
     def test_saved_catboost_models(self):
         from boosting_analyze import BoostingClassifier
         from email_analyze import analyze_email_from_bytes

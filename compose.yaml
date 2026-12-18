@@ -1,0 +1,35 @@
+services:
+  web:
+    build:
+      context: .
+      target: cpu
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+      - reports:/output
+  gpu:
+    profiles: [gpu]
+    build:
+      context: .
+      target: gpu
+    ports:
+      - "127.0.0.1:8001:8000"
+    command: ["waitress-serve", "--listen=0.0.0.0:8000", "--threads=1", "--max-request-body-size=68157440", "web.app:app"]
+    environment:
+      ANALYSIS_NEURAL: "1"
+    volumes:
+      - ./models:/app/models:ro
+      - huggingface:/home/app/.cache/huggingface
+      - reports:/output
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  huggingface:
+  reports:
