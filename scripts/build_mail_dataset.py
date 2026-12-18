@@ -22,11 +22,13 @@ from urllib.request import urlopen
 BASE_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE_DIR / "analysis"))
 from model_utils import save_json
+from mail_context import language as detect_language
 from parser import EmailParser
 from local_writer import DEFAULT_MODEL, LocalWriter
 
 
-ARCHIVES = {"ru": "ubuntu-ru", "en": "ubuntu-users", "fr": "ubuntu-fr", "es": "ubuntu-es"}
+ARCHIVES = {"ru": "ubuntu-ru", "en": "ubuntu-users", "fr": "ubuntu-fr", "es": "ubuntu-es",
+            "de": "ubuntu-de", "nl": "ubuntu-nl", "it": "ubuntu-it", "ja": "ubuntu-jp"}
 MONTHS = ("2009-September", "2009-October", "2009-November")
 ROOT = BASE_DIR / "datasets/Multilingual"
 
@@ -48,7 +50,12 @@ def usable_language(text, language):
     return cyrillic > .5 if language == "ru" else cyrillic < .05
 
 
-def excerpt(text):
+def excerpt(text, language=None):
+    if language == "ja":
+        for match in re.finditer(r"[^。\n！？]{15,80}[。！？]", text):
+            if len(re.findall("[ぁ-んァ-ン一-龯]", match.group())) >= 12 and not re.search(r"\[|[<>]|https?://", match.group()):
+                return *match.span(), match.group()
+        return None
     for line in re.finditer(r"[^\n]+", text):
         words = list(re.finditer(r"\S+", line.group()))
         for index in range(0, len(words) - 7, 10):
@@ -92,6 +99,21 @@ def fetch_archive(language, month, folder):
     return target, url
 
 
+def archive_message(raw, language):
+    # в старых текстовых архивах Ubuntu утрачены MIME-заголовки, иногда встречаются смешанные кодировки
+    head, sep, body = raw.partition(b"\n\n")
+    if not sep or re.search(br"(?im)^content-(?:type|transfer-encoding):", head):
+        return raw
+    fallback = {"ru": "koi8-r", "ja": "euc_jp"}.get(language, "cp1252")
+    lines = []
+    for line in body.split(b"\n"):
+        try:
+            lines.append(line.decode("utf-8"))
+        except UnicodeDecodeError:
+            lines.append(line.decode(fallback))
+    return head + sep + "\n".join(lines).encode("utf-8")
+
+
 def candidates(language, files):
     parser = EmailParser()
     seen, records = set(), []
@@ -101,13 +123,19 @@ def candidates(language, files):
             for key in box.keys():
                 try:
                     raw = box.get_bytes(key, from_=False)
-                    parsed = parser.parse_from_bytes(raw)
+                    parsed = parser.parse_from_bytes(archive_message(raw, language))
                     subject = re.sub(r"^(?:(?:re|fw|fwd|aw):\s*)+", "", parsed.subject or "", flags=re.I).strip()
                     if not subject or "\n" in subject or "\r" in subject:
                         continue
                     text = parsed.text_plain or parsed.extracted_text_from_html
+                    text = re.split(r"(?m)^-{8,} [^\n]* -{8,}$", text, maxsplit=1)[0]
+                    if language == "ru":
+                        text = "\n".join(line for line in text.splitlines() if len(re.findall("[─-╿]", line)) < 3)
                     text = scrub("\n".join(line for line in text.splitlines() if not line.lstrip().startswith(">"))).strip()
-                    if not 20 <= len(text.split()) <= 350 or not usable_language(text, language) or excerpt(text) is None:
+                    size_ok = 60 <= len(text) <= 1500 if language == "ja" else 20 <= len(text.split()) <= 350
+                    if not size_ok or not usable_language(text, language) or excerpt(text, language) is None:
+                        continue
+                    if detect_language(text) != language:
                         continue
                     group = digest(language + ":" + re.sub(r"\s+", " ", subject).casefold())
                     if group in seen:
@@ -134,8 +162,8 @@ def create_pairs(sources, output, writer, limit=100, seed=42):
         random.Random(seed).shuffle(rows)
         ready = []
         for row in rows[:limit * 5]:
-            a, b, original = excerpt(row["text"])
-            key = digest(f"{writer.name}:{writer.revision}:{row['source_sha256']}:{a}:{b}:mail-v1")
+            a, b, original = excerpt(row["text"], language)
+            key = digest(f"{writer.name}:{writer.revision}:{row['source_sha256']}:{a}:{b}:{digest(original)}:mail-v2")
             try:
                 cached = cache / (key + ".json")
                 if cached.is_file():
@@ -145,7 +173,10 @@ def create_pairs(sources, output, writer, limit=100, seed=42):
                     save_json(cached, {"text": changed})
                 if not usable_language(changed, language) or re.sub(r"\s+", " ", changed).strip().casefold() == re.sub(r"\s+", " ", original).strip().casefold():
                     continue
-                row.update(edited=row["text"][:a] + changed + row["text"][b:],
+                edited = row["text"][:a] + changed + row["text"][b:]
+                if detect_language(edited) != language:
+                    continue
+                row.update(edited=edited,
                            spans=[dict(zone="body", start=a, end=a + len(changed))])
                 ready.append(row)
                 print(f"{language}: {len(ready)}/{limit} групп", flush=True)
@@ -161,6 +192,10 @@ def create_pairs(sources, output, writer, limit=100, seed=42):
             groups.append((language, split, row))
     if len(groups) < 20:
         raise ValueError("нужно хотя бы 20 групп")
+    save_pairs(groups, output, writer, seed)
+
+
+def save_pairs(groups, output, writer, seed):
     with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
         stage = Path(temporary) / "data"
         stage.mkdir()
@@ -182,7 +217,7 @@ def create_pairs(sources, output, writer, limit=100, seed=42):
                               "end": len(row[key][:span["end"]].replace("\n", "\r\n"))}
                              for span in row["spans"]] if label and "\r\n" in parsed.text_plain else row["spans"] if label else []
                     annotation = dict(file=relative, group_id=row["group"], split=split, ai_label=label,
-                                       language=language, generator=writer.name if label else None, source=row["source"],
+                                       language=language, generator=row.get("generator", writer.name) if label else None, source=row["source"],
                                        source_sha256=row["source_sha256"], email_type="historical_mailing_list",
                                        generation_method="partial_text_rewrite" if label else "sanitized_original", generated_spans=spans)
                     file.write(json.dumps(annotation, ensure_ascii=False) + "\n")

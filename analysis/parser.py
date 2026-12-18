@@ -45,6 +45,22 @@ class ParsedEmail:
     source_file: str = ""
 
 
+def legacy_russian(data):
+    # в старых рассылках иногда нет charset, а обе однобайтные кодировки допустимы
+    from py3langid import classify
+
+    sample = data[:12000]
+    win = sample.decode("cp1251", errors="replace")
+    if len(re.findall("[А-Яа-яЁё]", win)) < 16:
+        return "cp1251"
+    koi = sample.decode("koi8-r")
+    # при неверном чтении koi8-r почти весь текст часто оказывается в верхнем регистре
+    caps = len(re.findall("[А-ЯЁ]", win)) > 2 * len(re.findall("[а-яё]", win))
+    if (caps or classify(win)[0] != "ru") and classify(koi)[0] == "ru":
+        return "koi8-r"
+    return "cp1251"
+
+
 class EmailParser:
     def __init__(self):
         self.policy = policy.default
@@ -91,6 +107,8 @@ class EmailParser:
         charset = part.get_content_charset() or "utf-8"
         for encoding in dict.fromkeys((charset, "utf-8", "cp1251", "latin-1")):
             try:
+                if encoding == "cp1251" and not part.get_content_charset():
+                    encoding = legacy_russian(data)
                 text = data.decode(encoding)
                 if encoding != charset:
                     warnings.append(f"вместо кодировки {charset} использована {encoding}")
@@ -203,6 +221,8 @@ def clean_email_body(text: str) -> str:
     if not text:
         return ""
 
+    # после первой строки с автором цитаты может идти собственный ответ
+    text = re.sub(r"\A\s*On [^\r\n]+ wrote:\s*(?:\r?\n|$)", "", text, count=1, flags=re.I)
     # отрезаем историю переписки по распространённым разделителям
     history_patterns = [
         r"-----Original Message-----",
