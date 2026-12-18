@@ -41,23 +41,24 @@
   },
   "overall": {
     "test": {
-      "precision": 0.6960167714884696,
-      "recall": 0.39618138424821003,
-      "f1": 0.5049429657794676,
-      "roc_auc": 0.6725461520497149,
-      "fpr": 0.1730310262529833,
-      "accuracy": 0.6115751789976134,
-      "brier": 0.22732933131075858,
+      "precision": 0.8815943728018757,
+      "recall": 0.8973747016706444,
+      "f1": 0.8894145476049673,
+      "roc_auc": 0.9615212091523744,
+      "fpr": 0.12052505966587113,
+      "accuracy": 0.8884248210023866,
+      "brier": 0.07655436767423737,
       "confusion": {
-        "tp": 332.0,
-        "fp": 145.0,
-        "fn": 506.0,
-        "tn": 693.0
+        "tp": 752.0,
+        "fp": 101.0,
+        "fn": 86.0,
+        "tn": 737.0
       }
     },
-    "threshold": 0.5816236553204612,
     "emails": 1676,
-    "scope": "PASTED без HTML и изображений, общий индекс равен CatBoost"
+    "paragraphs": 1672,
+    "fallback": 4,
+    "scope": "PASTED без изображений, порог каждой модели свой"
   },
   "comparison": {
     "test": {
@@ -143,21 +144,6 @@
     "annotations_sha256": "825fa83933bd8e5da874b9371fc3eb6179949a39fdbfdc065b34e7cc797d41f9",
     "duplicates_removed": 0
   },
-  "html": {
-    "status": "not_trained"
-  },
-  "multilingual": {
-    "status": "not_trained"
-  },
-  "spans": {
-    "status": "not_trained"
-  },
-  "image_net": {
-    "status": "not_trained"
-  },
-  "fusion": {
-    "status": "not_trained"
-  },
   "fast_previous": {
     "test": {
       "precision": 0.65,
@@ -177,5 +163,37 @@
     "threshold": 0.5786523069759818,
     "emails": 100,
     "scope": "сохранённая проверка FastDetector на PASTED"
+  },
+  "html": {
+    "test": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5867768595041323,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.24863633730296708,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 11.0,
+        "tn": 11.0
+      }
+    },
+    "threshold": 0.5294787934269655,
+    "emails": 33,
+    "scope": "парный HTML test"
+  },
+  "multilingual": {
+    "status": "not_trained"
+  },
+  "spans": {
+    "status": "not_trained"
+  },
+  "image_net": {
+    "status": "not_trained"
+  },
+  "fusion": {
+    "status": "not_trained"
   }
 }

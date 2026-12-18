@@ -1,6 +1,16 @@
 {
   "total": 1941,
   "errors": 0,
+  "languages": {
+    "en": 1877,
+    "ru": 51,
+    "de": 4,
+    "ja": 3,
+    "nl": 3,
+    "oc": 1,
+    "it": 1,
+    "yue": 1
+  },
   "analyzed": 1941,
   "has_html": 1940,
   "has_images": 4,
@@ -9,25 +19,41 @@
     "AI_generated_emails": {
       "total": 1,
       "analyzed": 1,
-      "scored": 1
+      "flagged": 1,
+      "paragraphs": 1,
+      "scored": 1,
+      "templates": 1,
+      "repeated_layout": 0
     },
     "samples_gray": {
       "total": 29,
       "analyzed": 29,
-      "scored": 29
+      "flagged": 9,
+      "paragraphs": 8,
+      "scored": 29,
+      "templates": 26,
+      "repeated_layout": 6
     },
     "samples_prompt": {
       "total": 1850,
       "analyzed": 1850,
-      "scored": 1850
+      "flagged": 1850,
+      "paragraphs": 1850,
+      "scored": 1850,
+      "templates": 49,
+      "repeated_layout": 1838
     },
     "samples_spam": {
       "total": 61,
       "analyzed": 61,
-      "scored": 61
+      "flagged": 20,
+      "paragraphs": 18,
+      "scored": 61,
+      "templates": 41,
+      "repeated_layout": 35
     }
   },
-  "seconds": 101.895,
-  "seconds_per_email": 0.052496,
-  "note": "разметки авторства каждого письма нет, поэтому F1 и ROC-AUC кейса не вычисляются"
+  "seconds": 212.518,
+  "seconds_per_email": 0.109489,
+  "note": "samples_prompt содержит сгенерированные письма одного задания. Остальные папки не образуют контрольную выборку. Язык определён автоматически."
 }

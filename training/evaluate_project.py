@@ -16,6 +16,7 @@ BASE_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE_DIR / "analysis"))
 
 import boosting_analyze
+import fragment_analyze
 import html_analyze
 import image_analyze
 import text_analyze
@@ -58,8 +59,10 @@ def evaluate_saved(args):
     text_model = text_analyze.TextClassifier(json.loads((BASE_DIR / "models/text_classifier.json").read_text(encoding="utf-8")))
     base = boosting_analyze.BoostingClassifier()
     feature_rows, text_scores, labels, weights = [], [], [], []
+    lexical = []
     for row in test:
         parsed = parser.parse_from_file(row["path"])
+        lexical.append(fragment_analyze.analyze(parsed.text_plain or parsed.extracted_text_from_html))
         text = clean_email_body(parsed.text_plain or parsed.extracted_text_from_html)
         values = text_analyze.extract_all_features(text, include_score=False)
         feature_rows.append(boosting_analyze.extract_email_features(parsed, text_values=values))
@@ -71,7 +74,15 @@ def evaluate_saved(args):
     probabilities = boosting_probabilities(base, feature_rows)
     result["catboost"] = metrics_entry("catboost", probabilities, labels, weights, base.calibration["threshold"], reports,
                                          "официальный test локального PASTED")
-    result["overall"] = dict(result["catboost"], scope="PASTED без HTML и изображений, общий индекс равен CatBoost")
+    scores = [row["ai_index"] if row else p for row, p in zip(lexical, probabilities)]
+    limits = [row["threshold"] if row else base.calibration["threshold"] for row in lexical]
+    decisions = [int(p >= t) for p, t in zip(scores, limits)]
+    metrics = calculate_metrics(decisions, labels, weights)
+    ranking = calculate_metrics(scores, labels, weights)
+    metrics.update(roc_auc=ranking["roc_auc"], brier=ranking["brier"])
+    result["overall"] = dict(test=metrics, emails=len(labels), paragraphs=sum(bool(row) for row in lexical),
+                             fallback=lexical.count(None), scope="PASTED без изображений, порог каждой модели свой")
+    chart(labels, scores, reports / "overall_roc.png", weights)
     print(f"PASTED: проверено {len(labels)} писем", flush=True)
     if args.neural_table.is_file():
         from train_boosting import read_table
@@ -138,7 +149,7 @@ def write_summary(result, path):
         else:
             lines.append(f'| {name} | {row.get("status", "нет метрик")} | — | — | — |')
     lines.extend(["", "Цели ТЗ: F1 ≥ 0,70, ROC-AUC ≥ 0,70 и FPR ≤ 0,20.",
-                  "Кейс куратора не имеет пофайловой разметки авторства; для него сохраняется отдельный отчёт покрытия.",
+                  "В кейсе куратора 1 850 писем по одному заданию. Для оценки ложных тревог нужна отдельная контрольная группа.",
                   "Результаты разных тестовых выборок нельзя напрямую сравнивать."])
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -151,6 +162,7 @@ def evaluate_case(source, output, reports):
     image, boosting = load_models()
     begun = perf_counter()
     counters, by_folder, errors, records = Counter(), {}, [], []
+    languages, templates = Counter(), {}
     for index, path in enumerate(emails, 1):
         name = path.relative_to(source).as_posix()
         folder = by_folder.setdefault(path.parent.name, Counter())
@@ -158,7 +170,11 @@ def evaluate_case(source, output, reports):
         try:
             result = analyze_email_from_bytes(path.read_bytes(), image_model=image, boosting_model=boosting)
             result["file"] = name
+            languages[result["language"]] += 1
+            templates.setdefault(path.parent.name, Counter())[result["template_id"]] += 1
             folder["analyzed"] += 1
+            folder["flagged"] += result["overall"]["verdict"] not in (None, "Human-Written")
+            folder["paragraphs"] += "paragraphs" in result
             counters["analyzed"] += 1
             counters["has_html"] += bool(result["html"]["has_html"])
             counters["has_images"] += bool(result["images"]["counts"]["total"])
@@ -173,10 +189,14 @@ def evaluate_case(source, output, reports):
         if index % 100 == 0:
             print(f"кейс: {index}/{len(emails)}", flush=True)
     elapsed = perf_counter() - begun
-    summary = dict(total=len(emails), errors=len(errors), **counters,
+    for folder, counts in templates.items():
+        counts.pop(None, None)
+        by_folder[folder]["templates"] = len(counts)
+        by_folder[folder]["repeated_layout"] = sum(n for n in counts.values() if n > 1)
+    summary = dict(total=len(emails), errors=len(errors), languages=dict(languages.most_common()), **counters,
                   folders={name: dict(values) for name, values in by_folder.items()}, seconds=round(elapsed, 3),
                   seconds_per_email=round(elapsed / len(emails), 6),
-                  note="разметки авторства каждого письма нет, поэтому F1 и ROC-AUC кейса не вычисляются")
+                  note="samples_prompt содержит сгенерированные письма одного задания. Остальные папки не образуют контрольную выборку. Язык определён автоматически.")
     save_json(output / "summary.json", dict(summary=summary, errors=errors, records=records))
     save_json(reports / "case_coverage.json", summary)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
