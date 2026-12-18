@@ -206,3 +206,7 @@ pre { overflow: auto; max-height: 340px; padding: 10px; background: #fff; border
     th, td { padding-inline: 5px; }
     .detail { padding: 10px; }
 }
+
+.demo { width: 100%; margin-top: 12px; }
+.message-body mark { color: inherit; background: #ffe4a3; }
+.badge.review { color: #70470d; background: #ffedc9; }

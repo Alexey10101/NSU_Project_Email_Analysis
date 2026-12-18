@@ -18,6 +18,7 @@ sys.path.insert(0, str(BASE_DIR / "analysis"))
 
 from email_analyze import analyze_email_from_bytes, load_models
 from email_inputs import MAX_EMAIL_SIZE, MAX_ZIP_SIZE, analyze_input, zip_emails
+from mail_context import group_templates
 from model_utils import print_error
 
 
@@ -87,6 +88,7 @@ def analyze():
                 results.append(analyze_input(name, file.stream.read(MAX_EMAIL_SIZE + 1), run))
             else:
                 results.append(dict(file=name, status="parse_error", error="ожидается файл eml"))
+    group_templates(results)
     done = sum(result["status"] == "ok" for result in results)
     return jsonify(total=len(results), analyzed=done, errors=len(results) - done, results=results), 200 if done else 422
 

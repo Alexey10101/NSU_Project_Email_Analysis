@@ -38,6 +38,8 @@
                     <ul id="file-list" class="file-list" aria-label="Выбранные файлы"></ul>
                 </div>
                 <button id="submit" class="primary" type="submit" disabled>Запустить анализ</button>
+                <button type="button" class="demo" id="demo">Проверить три примера</button>
+                <p class="limits">Примеры вымышлены. Индекс показывает признаки ИИ-правок и может ошибаться.</p>
                 <p id="progress" class="notice" role="status" aria-live="polite" hidden></p>
             </form>
         </section>
@@ -64,6 +66,7 @@
                             <option value="all">Все письма</option>
                             <option value="ai">С признаками ИИ</option>
                             <option value="human">Без явных признаков ИИ</option>
+                            <option value="review">Требуют проверки</option>
                             <option value="unscored">Без оценки</option>
                             <option value="error">Ошибки</option>
                         </select>

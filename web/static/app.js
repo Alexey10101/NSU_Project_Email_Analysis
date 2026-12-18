@@ -4,6 +4,7 @@ const dropzone = document.querySelector('#dropzone');
 const queue = document.querySelector('#queue');
 const fileList = document.querySelector('#file-list');
 const clear = document.querySelector('#clear');
+const demo = document.querySelector('#demo');
 const submit = document.querySelector('#submit');
 const progress = document.querySelector('#progress');
 const results = document.querySelector('#results');
@@ -54,6 +55,7 @@ function fileSize(bytes) {
 
 function showQueue() {
     queue.hidden = !files.length;
+    demo.disabled = pending || files.length > 0;
     clear.disabled = pending;
     input.disabled = pending;
     submit.disabled = pending || !files.length;
@@ -105,6 +107,25 @@ function addFiles(incoming) {
     showQueue();
 }
 
+demo.addEventListener('click', async () => {
+    pending = true;
+    showQueue();
+    try {
+        const names = ['revision.eml', 'meeting.eml', 'schedule.eml'];
+        files = await Promise.all(names.map(async name => {
+            const response = await fetch('/static/examples/' + name);
+            if (!response.ok) throw new Error('Не удалось загрузить примеры.');
+            return new File([await response.blob()], name, {type: 'message/rfc822'});
+        }));
+    } catch (error) {
+        notice(error.message, true);
+    } finally {
+        pending = false;
+        showQueue();
+    }
+    if (files.length) form.requestSubmit();
+});
+
 input.addEventListener('change', () => {
     addFiles(input.files);
     input.value = '';
@@ -129,11 +150,13 @@ dropzone.addEventListener('drop', event => {
 function category(item) {
     if (item.status !== 'ok') return 'error';
     if (!item.overall.verdict) return 'unscored';
+    if (item.overall.status === 'experimental_language') return 'review';
     return item.overall.verdict === 'Human-Written' ? 'human' : 'ai';
 }
 
 function verdictLabel(item, status) {
     const score = item.overall?.ai_score;
+    if (item.overall?.status === 'experimental_language' && item.overall.verdict) return 'Проверить';
     if (Number.isFinite(score)) {
         if (status === 'ai' && score >= strongThreshold) return 'Да';
         if (status === 'human' && score <= 100 - strongThreshold) return 'Нет';
@@ -180,15 +203,36 @@ function showDetail(item) {
     if (Number.isFinite(overall.ai_score)) score.append(element('strong', percent(overall.ai_score), 'detail-score'));
     score.append(element('span', `ИИ-правки — ${verdictLabel(item, verdict).toLowerCase()}`, `badge ${verdict}`));
     heading.append(score);
-    if (overall.status === 'experimental') {
+    const languages = new Intl.DisplayNames(['ru'], {type: 'language'});
+    const language = item.language === 'und' ? 'не определён' : languages.of(item.language);
+    detail.append(element('p', 'Язык по тексту — ' + language, 'detail-note'));
+    if (item.template_count > 1) {
+        detail.append(element('p', 'Та же структура HTML у ' + item.template_count +
+            ' писем в загрузке. Совпадение само по себе не доказывает генерацию.', 'detail-note'));
+    }
+    if (overall.status === 'experimental_language') {
+        detail.append(element('p', 'Индекс предварительный. Проверьте письмо вручную.', 'detail-note'));
+    } else if (overall.status === 'experimental') {
         detail.append(element('p', 'Экспериментальная оценка с учётом изображений.', 'detail-note'));
     } else if (overall.status === 'partial') {
         detail.append(element('p', 'Итог рассчитан по доступным признакам.', 'detail-note'));
     }
+    if (Number.isFinite(overall.threshold)) {
+        const method = {paragraphs: 'Абзацы', catboost: 'CatBoost', weighted_paragraphs_image: 'Абзацы и изображения',
+            weighted_catboost_image: 'CatBoost и изображения', image_only: 'Изображения'};
+        const label = method[overall.method] || overall.method;
+        detail.append(element('p', label + ' · порог решения ' + percent(overall.threshold * 100), 'detail-note'));
+    }
+    if (item.language === 'en' && !item.paragraphs && overall.method.includes('catboost')) {
+        detail.append(element('p', 'Для этого текста модель абзацев не применялась.', 'detail-note'));
+    }
+    if (html.html_ai_score != null) {
+        detail.append(element('p', 'Оценка HTML экспериментальная. На итог она не влияет.', 'detail-note'));
+    }
     const signals = element('dl', null, 'signals');
     const imageSummary = images.counts.total ? `${images.counts.scored} из ${images.counts.total} оценено` : 'нет доступных';
     const blocks = [
-        ['Текст', percent(text.text_ai_score)],
+        item.paragraphs ? ['По абзацам', percent(item.paragraphs.ai_score)] : ['Стиль текста', percent(text.text_ai_score)],
         ['HTML', percent(html.html_ai_score, html.has_html ? 'нет оценки' : 'нет HTML')],
         ['Изображения', imageSummary],
     ];
@@ -204,7 +248,18 @@ function showDetail(item) {
     const preview = item.body_preview;
     detail.append(element('h4', 'Текст письма'));
     if (preview?.text) {
-        const body = element('div', preview.text, 'message-body');
+        const body = element('div', null, 'message-body');
+        const chars = Array.from(preview.text);
+        let cursor = 0;
+        for (const zone of item.zones || []) {
+            if (zone.zone !== 'paragraph' || zone.ai_index < zone.threshold || zone.start >= chars.length) continue;
+            const mark = element('mark', chars.slice(zone.start, zone.end).join(''));
+            mark.title = 'Индекс абзаца ' + percent(zone.ai_index * 100);
+            body.append(chars.slice(cursor, zone.start).join(''), mark);
+            cursor = zone.end;
+        }
+        body.append(chars.slice(cursor).join(''));
+        if (cursor) detail.append(element('p', 'Цветом выделены абзацы с признаками ИИ-правок.', 'detail-note'));
         body.tabIndex = 0;
         body.setAttribute('aria-label', 'Текст письма');
         detail.append(body);
