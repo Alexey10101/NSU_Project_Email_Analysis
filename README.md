@@ -25,7 +25,7 @@ py -3.12 -m venv .venv
 
 Откройте http://127.0.0.1:8000 и нажмите «Проверить четыре примера». Перед отправкой своего набора очистите список. Примеры вымышленные, их оценки рассчитываются при каждом запуске. Для демонстрации после установки не нужны интернет, CUDA или датасеты. В Docker используйте `docker compose up --build web`.
 
-[Презентация](info/DW-1_Защита.pptx) · [Метрики](training/metrics/README.md) · [Кейс куратора](training/reports/check/case_coverage.json)
+[Презентация](DW-1_Защита.pptx) · [Метрики в Excel](Метрики_DW-1.xlsx) · [Каталог метрик](training/metrics/README.md) · [Кейс куратора](training/reports/check/case_coverage.json)
 
 ### Как читать отчёт
 
