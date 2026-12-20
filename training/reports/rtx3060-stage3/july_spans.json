@@ -1,0 +1,98 @@
+{
+  "test": {
+    "precision": 0.8842105263157894,
+    "recall": 0.7433628318584071,
+    "f1": 0.8076923076923077,
+    "roc_auc": 0.8866003602474744,
+    "fpr": 0.09734513274336283,
+    "accuracy": 0.8230088495575221,
+    "brier": 0.13731637179803538,
+    "confusion": {
+      "tp": 84.0,
+      "fp": 11.0,
+      "fn": 29.0,
+      "tn": 102.0
+    }
+  },
+  "localization": {
+    "char_f1": 0.6998831991147723,
+    "char_precision": 0.7110736368746486,
+    "char_recall": 0.6890395206681595,
+    "confusion": {
+      "tp": 11385,
+      "fp": 4626,
+      "fn": 5138,
+      "tn": 75882
+    }
+  },
+  "thresholds": {
+    "ru": 0.7002,
+    "en": 0.603095
+  },
+  "by_language": {
+    "ru": {
+      "count": 106,
+      "groups": 53,
+      "localization": {
+        "char_f1": 0.593143552640476,
+        "char_precision": 0.6589543269230769,
+        "char_recall": 0.5392843969015123,
+        "confusion": {
+          "tp": 4386,
+          "fp": 2270,
+          "fn": 3747,
+          "tn": 28276
+        }
+      },
+      "threshold": 0.7002,
+      "precision": 0.9428571428571428,
+      "recall": 0.6226415094339622,
+      "f1": 0.7500000000000001,
+      "roc_auc": 0.8017087931648273,
+      "fpr": 0.03773584905660377,
+      "accuracy": 0.7924528301886793,
+      "brier": 0.17971270324534908,
+      "confusion": {
+        "tp": 33.0,
+        "fp": 2.0,
+        "fn": 20.0,
+        "tn": 51.0
+      }
+    },
+    "en": {
+      "count": 120,
+      "groups": 60,
+      "localization": {
+        "char_f1": 0.7888419273034658,
+        "char_precision": 0.7481560662747194,
+        "char_recall": 0.834207389749702,
+        "confusion": {
+          "tp": 6999,
+          "fp": 2356,
+          "fn": 1391,
+          "tn": 47606
+        }
+      },
+      "threshold": 0.603095,
+      "precision": 0.85,
+      "recall": 0.85,
+      "f1": 0.85,
+      "roc_auc": 0.9463888888888888,
+      "fpr": 0.15,
+      "accuracy": 0.85,
+      "brier": 0.099866279019575,
+      "confusion": {
+        "tp": 51.0,
+        "fp": 9.0,
+        "fn": 9.0,
+        "tn": 51.0
+      }
+    }
+  },
+  "n": 226,
+  "groups": 113,
+  "frozen": true,
+  "disjoint_groups_sources_and_text": true,
+  "annotations_sha256": "0b8af1503ffaeab4bb22d968831c8af5a342d08e9d64507071aa447bb2b27355",
+  "meets_quality_target": true
+}

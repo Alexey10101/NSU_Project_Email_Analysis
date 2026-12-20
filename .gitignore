@@ -25,3 +25,4 @@ models/**/*.safetensors
 models/**/*.pt
 models/**/*.bin
 /info/Выступление.md
+/training/reports/rtx3060-baseline/html/examples.json

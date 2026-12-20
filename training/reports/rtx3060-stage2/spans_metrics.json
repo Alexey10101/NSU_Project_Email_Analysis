@@ -1,0 +1,213 @@
+{
+  "validation": {
+    "precision": 0.7894736842105263,
+    "recall": 0.7394366197183099,
+    "f1": 0.7636363636363638,
+    "roc_auc": 0.8388464590359056,
+    "fpr": 0.19718309859154928,
+    "accuracy": 0.7711267605633803,
+    "brier": 0.16882593944531238,
+    "confusion": {
+      "tp": 210.0,
+      "fp": 56.0,
+      "fn": 74.0,
+      "tn": 228.0
+    }
+  },
+  "test": {
+    "precision": 0.8132464712269273,
+    "recall": 0.7942735949098622,
+    "f1": 0.8036480686695279,
+    "roc_auc": 0.881709172571462,
+    "fpr": 0.1823966065747614,
+    "accuracy": 0.8059384941675504,
+    "brier": 0.14794679652049886,
+    "confusion": {
+      "tp": 749.0,
+      "fp": 172.0,
+      "fn": 194.0,
+      "tn": 771.0
+    }
+  },
+  "counts": {
+    "train": 2452,
+    "validation": 568,
+    "test": 1886
+  },
+  "threshold": 0.6003992068569807,
+  "by_language": {
+    "de": {
+      "count": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 1.0,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.41950061756380097,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 1.0,
+        "tn": 1.0
+      }
+    },
+    "en": {
+      "count": 1772,
+      "precision": 0.817451205510907,
+      "recall": 0.8036117381489842,
+      "f1": 0.8104723961297666,
+      "roc_auc": 0.8914599564838547,
+      "fpr": 0.17945823927765236,
+      "accuracy": 0.8120767494356659,
+      "brier": 0.1441489794936603,
+      "confusion": {
+        "tp": 712.0,
+        "fp": 159.0,
+        "fn": 174.0,
+        "tn": 727.0
+      }
+    },
+    "it": {
+      "count": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.4444444444444444,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.3713120652220534,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 3.0,
+        "tn": 3.0
+      }
+    },
+    "ja": {
+      "count": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5555555555555556,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.3467945640741577,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 3.0,
+        "tn": 3.0
+      }
+    },
+    "nl": {
+      "count": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.34490518668056963,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 3.0,
+        "tn": 3.0
+      }
+    },
+    "ru": {
+      "count": 94,
+      "precision": 0.74,
+      "recall": 0.7872340425531915,
+      "f1": 0.7628865979381443,
+      "roc_auc": 0.8388411045722046,
+      "fpr": 0.2765957446808511,
+      "accuracy": 0.7553191489361702,
+      "brier": 0.17424036642453702,
+      "confusion": {
+        "tp": 37.0,
+        "fp": 13.0,
+        "fn": 10.0,
+        "tn": 34.0
+      }
+    }
+  },
+  "by_source": {
+    "llmtrace_spans": {
+      "count": 180,
+      "precision": 0.7777777777777778,
+      "recall": 0.7,
+      "f1": 0.7368421052631577,
+      "roc_auc": 0.8237037037037037,
+      "fpr": 0.2,
+      "accuracy": 0.75,
+      "brier": 0.17474980690834208,
+      "confusion": {
+        "tp": 63.0,
+        "fp": 18.0,
+        "fn": 27.0,
+        "tn": 72.0
+      }
+    },
+    "multilingual": {
+      "count": 30,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.54,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.35864765807980226,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 15.0,
+        "tn": 15.0
+      }
+    },
+    "pasted": {
+      "count": 1676,
+      "precision": 0.8166666666666667,
+      "recall": 0.8186157517899761,
+      "f1": 0.8176400476758044,
+      "roc_auc": 0.8993576306810738,
+      "fpr": 0.18377088305489261,
+      "accuracy": 0.8174224343675418,
+      "brier": 0.14129669645093387,
+      "confusion": {
+        "tp": 686.0,
+        "fp": 154.0,
+        "fn": 152.0,
+        "tn": 684.0
+      }
+    }
+  },
+  "localization": {
+    "char_f1": 0.6716243336083033,
+    "char_precision": 0.6656185470245917,
+    "char_recall": 0.6777394857915068,
+    "confusion": {
+      "tp": 354575,
+      "fp": 178125,
+      "fn": 168598,
+      "tn": 2106865
+    }
+  },
+  "task": "spans",
+  "dataset_sha256": "abecf7057d66dd743d18e6cf8f57474be00ece28ab94a2a75b5e71b3ef7fcc47",
+  "settings": {
+    "task": "spans",
+    "model": "Z:\\DW1\\baseline\\models\\spans",
+    "revision": null,
+    "max_length": 192,
+    "batch_size": 4,
+    "accumulate": 4,
+    "epochs": 2,
+    "lr": 1e-05,
+    "seed": 42
+  },
+  "seconds": 193.48,
+  "model": "Z:\\DW1\\baseline\\models\\spans",
+  "meets_quality_target": true
+}

@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "known_original": 67,
+    "known_layouts_permitted_for_low_volume_pilot": 1,
+    "selected": 0
+  },
+  "source": "SpamAssassin historical ham",
+  "seed": 42
+}

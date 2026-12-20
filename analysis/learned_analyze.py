@@ -57,6 +57,22 @@ def character_scores(text, token_scores):
     return result
 
 
+def smooth_scores(scores, radius):
+    """Mean of available logits in a centered character window, including interior whitespace."""
+    if not radius:
+        return scores
+    totals, counts = [0.0], [0]
+    for score in scores:
+        totals.append(totals[-1] + (score if score is not None else 0.0))
+        counts.append(counts[-1] + int(score is not None))
+    result = []
+    for i in range(len(scores)):
+        a, b = max(0, i - radius), min(len(scores), i + radius + 1)
+        n = counts[b] - counts[a]
+        result.append((totals[b] - totals[a]) / n if n else None)
+    return result
+
+
 def span_labels(length, spans):
     values = bytearray(length)
     for start, end in spans:
@@ -140,7 +156,7 @@ def load_detector(task, root=MODEL_DIR):
     return model, tokenizer, meta, device
 
 
-def analyze_text(text, task="multilingual", root=MODEL_DIR):
+def analyze_text(text, task="multilingual", root=MODEL_DIR, region_settings=None):
     if not (Path(root) / task / "metadata.json").is_file():
         return dict(status="not_trained", ai_index=None, ai_score=None)
     if not text.strip():
@@ -151,8 +167,18 @@ def analyze_text(text, task="multilingual", root=MODEL_DIR):
         return dict(status="no_text", ai_index=None, ai_score=None)
     if task == "spans":
         chars = character_scores(text, scores)
-        result = probability_result(max(value for _, _, value in scores), meta["document_calibration"])
-        result["regions"] = [{**region, "zone": "body"} for region in predicted_spans(text, chars, meta["calibration"])]
+        radius = meta.get("smoothing_radius", 0)
+        chars = smooth_scores(chars, radius)
+        peak = max(x for x in chars if x is not None) if radius else max(value for _, _, value in scores)
+        result = probability_result(peak, meta["document_calibration"])
+        cal = meta["calibration"]
+        if region_settings:
+            cal = dict(cal, threshold=region_settings["threshold"])
+        regions = predicted_spans(text, chars, cal)
+        if region_settings:
+            from mail_policy import merge_regions
+            regions = merge_regions(text, regions, region_settings["gap"], region_settings["minimum"])
+        result["regions"] = [dict(region, zone="body") for region in regions]
     else:
         result = probability_result(max(scores), meta["calibration"])
     return dict(result, model=meta["base_model"], method=task)

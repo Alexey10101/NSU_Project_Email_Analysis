@@ -1,0 +1,48 @@
+{
+  "models": [
+    {
+      "model": "overall-rules",
+      "variant": "case",
+      "training_datasets": [],
+      "test_dataset": "Кейс_1 samples_prompt",
+      "report": "case.json",
+      "unit": "email",
+      "positive_controls": "samples_prompt"
+    },
+    {
+      "model": "overall-rules",
+      "variant": "text",
+      "training_datasets": [],
+      "test_dataset": "Ubuntu RU/EN Aug–Sep 2010",
+      "report": "text.json",
+      "unit": "email",
+      "language_slices": true
+    },
+    {
+      "model": "overall-rules",
+      "variant": "mixed",
+      "training_datasets": [],
+      "test_dataset": "Ubuntu RU/EN Aug–Sep 2010, mixed synthetic mail",
+      "report": "mixed.json",
+      "unit": "email",
+      "language_slices": true
+    },
+    {
+      "model": "overall-rules",
+      "variant": "business",
+      "training_datasets": [],
+      "test_dataset": "Humanual-Email EN paired test, disjoint authors",
+      "report": "business.json",
+      "unit": "email"
+    },
+    {
+      "model": "overall-rules",
+      "variant": "controls",
+      "training_datasets": [],
+      "test_dataset": "Humanual-Email (Enron, negatives)",
+      "report": "controls.json",
+      "unit": "email",
+      "negative_controls": "restored"
+    }
+  ]
+}

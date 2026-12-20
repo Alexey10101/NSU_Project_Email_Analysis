@@ -1,0 +1,12 @@
+{
+  "multilingual": {
+    "epochs": 2,
+    "steps": 308,
+    "bytes": 3336810819
+  },
+  "spans": {
+    "epochs": 2,
+    "steps": 308,
+    "bytes": 3329721139
+  }
+}

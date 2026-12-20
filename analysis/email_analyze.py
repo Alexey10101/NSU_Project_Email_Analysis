@@ -42,11 +42,19 @@ def calibrate_neural(result, root):
                 neural_ai_verdict=("AI-Edited" if p >= cal["threshold"] else "Human-Written") if cal.get("usable", True) else None)
 
 
-def learned_results(report, parsed, root):
+def learned_results(report, parsed, root, policy=None):
     from learned_analyze import analyze_text, analyze_picture
     text = parsed.text_plain or parsed.extracted_text_from_html
     for name in ("multilingual", "spans"):
-        report[name] = analyze_text(text, name, root)
+        if name == "spans" and policy and report["language"] in policy["regions"]:
+            lang = report["language"]
+            block = analyze_text(text, name, root, region_settings=policy["regions"][lang])
+            if block.get("status") == "ok":
+                threshold = policy["thresholds"][lang]
+                block.update(threshold=threshold, verdict="AI-Edited" if block["ai_index"] >= threshold else "Human-Written")
+            report[name] = block
+        else:
+            report[name] = analyze_text(text, name, root)
     if text and report["multilingual"].get("ai_index") is not None:
         report["zones"].append(dict(zone="body", start=0, end=len(text), ai_index=report["multilingual"]["ai_index"], method="multilingual"))
     report["zones"].extend(report["spans"].get("regions", []))
@@ -149,10 +157,15 @@ def analyze_email_from_bytes(raw_bytes, image_model=None, boosting_model=None, i
     if include_neural:
         result["neural"] = dict(subject=parsed.subject, **neural_result)
     if include_learned:
-        learned_results(result, parsed, Path(model_root))
+        from mail_policy import load_policy, signals, combine
+        root = Path(model_root)
+        policy = load_policy(root) if include_fusion else None
+        learned_results(result, parsed, root, policy)
         if include_fusion:
             from fusion_analyze import evaluate_fusion
-            combined = evaluate_fusion(result, model_root)
+            combined = combine(signals(result, parsed, root), policy) if policy else None
+            if combined is None:
+                combined = evaluate_fusion(result, model_root, raw_text, parsed)
             if combined is not None:
                 result["overall"] = combined
                 result["zones"] = [row for row in result["zones"] if row["ai_index"] is not None]

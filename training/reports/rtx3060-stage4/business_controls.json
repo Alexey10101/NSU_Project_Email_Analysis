@@ -1,0 +1,25 @@
+{
+  "dataset": "snap-stanford/humanual-email",
+  "subset": "test, one per thread, English 20-180 words",
+  "evaluations": {
+    "mail_policy": {
+      "n": 230,
+      "fp": 47,
+      "fpr": 0.20434782608695654,
+      "threshold": 0.603095
+    },
+    "classifier_before": {
+      "n": 230,
+      "fp": 20,
+      "fpr": 0.08695652173913043,
+      "threshold": 0.7652311666709581
+    },
+    "classifier_after": {
+      "n": 230,
+      "fp": 66,
+      "fpr": 0.28695652173913044,
+      "threshold": 0.5902222351547738
+    }
+  },
+  "positive_labels": false
+}

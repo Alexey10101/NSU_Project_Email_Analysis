@@ -1,0 +1,54 @@
+{
+  "validation": {
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.8571428571428571,
+    "roc_auc": 0.8125,
+    "fpr": 0.0,
+    "accuracy": 0.875,
+    "brier": 0.22490805616987009,
+    "confusion": {
+      "tp": 3.0,
+      "fp": 0.0,
+      "fn": 1.0,
+      "tn": 4.0
+    }
+  },
+  "test": {
+    "precision": 0.6666666666666666,
+    "recall": 0.5,
+    "f1": 0.5714285714285715,
+    "roc_auc": 0.875,
+    "fpr": 0.25,
+    "accuracy": 0.625,
+    "brier": 0.18328009992253835,
+    "confusion": {
+      "tp": 2.0,
+      "fp": 1.0,
+      "fn": 2.0,
+      "tn": 3.0
+    }
+  },
+  "counts": {
+    "train": 8,
+    "validation": 8,
+    "test": 8
+  },
+  "threshold": 0.5665711905682109,
+  "task": "image_net",
+  "dataset_sha256": "287d912236fe1ee85d68f864f9a7e990cd1a8b5e78d1c539a68fdf291c405f5d",
+  "settings": {
+    "task": "image_net",
+    "model": "FacebookAI/xlm-roberta-base",
+    "revision": null,
+    "max_length": 256,
+    "batch_size": 4,
+    "accumulate": 1,
+    "epochs": 1,
+    "lr": 2e-05,
+    "seed": 42
+  },
+  "seconds": 1.05,
+  "model": "torchvision/resnet18-IMAGENET1K_V1",
+  "meets_quality_target": false
+}

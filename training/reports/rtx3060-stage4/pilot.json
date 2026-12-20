@@ -1,0 +1,26 @@
+{
+  "test": {
+    "precision": 0.732142857142857,
+    "recall": 0.5694444444444444,
+    "f1": 0.640625,
+    "roc_auc": 0.8015046296296294,
+    "fpr": 0.20833333333333334,
+    "accuracy": 0.6805555555555555,
+    "brier": 0.18470774577006624,
+    "confusion": {
+      "tp": 6.833333333333331,
+      "fp": 2.5,
+      "fn": 5.166666666666666,
+      "tn": 9.5
+    }
+  },
+  "n": 52,
+  "groups": 12,
+  "reused_test": true,
+  "threshold": 0.5,
+  "methods": {
+    "mail_policy": 44,
+    "fusion_catboost": 8
+  },
+  "fast": false
+}

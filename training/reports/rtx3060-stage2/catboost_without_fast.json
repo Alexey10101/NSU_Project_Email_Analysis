@@ -1,0 +1,83 @@
+{
+  "model_sha256": "61861ffd46f4d3dcedb2def1e09d69d9213f585c4c08604c2b57776dc1d0d29d",
+  "mode": "feature_baseline",
+  "used_blocks": [
+    "text_features",
+    "html_features"
+  ],
+  "splits": {
+    "train": {
+      "emails": 517,
+      "groups": 244
+    },
+    "validation": {
+      "emails": 365,
+      "groups": 180
+    },
+    "test": {
+      "emails": 369,
+      "groups": 181
+    }
+  },
+  "threshold": 0.5451864684812787,
+  "validation": {
+    "precision": 0.6236559139784946,
+    "recall": 0.32222222222222224,
+    "f1": 0.4249084249084249,
+    "roc_auc": 0.5973996913580247,
+    "fpr": 0.19444444444444445,
+    "accuracy": 0.5638888888888889,
+    "brier": 0.24116950650630128,
+    "confusion": {
+      "tp": 58.0,
+      "fp": 35.0,
+      "fn": 122.0,
+      "tn": 145.0
+    }
+  },
+  "test": {
+    "precision": 0.6481481481481481,
+    "recall": 0.3867403314917127,
+    "f1": 0.4844290657439447,
+    "roc_auc": 0.6013323769115717,
+    "fpr": 0.20994475138121546,
+    "accuracy": 0.5883977900552486,
+    "brier": 0.24299169942907978,
+    "confusion": {
+      "tp": 70.0,
+      "fp": 38.0,
+      "fn": 111.0,
+      "tn": 143.0
+    }
+  },
+  "feature_importance": {
+    "text_sentence_count": 8.216461951619138,
+    "text_avg_sentence_len": 27.722338756945742,
+    "text_sentence_len_variance": 19.484231246022027,
+    "text_burstiness_ratio": 14.662950581709035,
+    "text_vocab_richness_ttr": 15.03474333511229,
+    "text_ai_buzzwords_count": 4.910825924229884,
+    "text_multi_punctuation_count": 2.9292855466981726,
+    "text_bracket_smiles_count": 0.0,
+    "text_caps_words_count": 3.741067377437696,
+    "html_tags_count": 0.6964975371046198,
+    "html_tables_count": 0.19277534525845003,
+    "html_inline_style_ratio": 0.3571293020120694,
+    "html_hidden_elements_count": 0.0,
+    "html_comments_count": 0.20538797789882007,
+    "html_images_count": 0.05867263947051074,
+    "html_links_count": 0.1338432346203052,
+    "html_unique_domains_count": 0.21677050917581467,
+    "html_ip_links_count": 0.0,
+    "html_tracking_links_count": 0.0,
+    "html_url_mismatch_count": 0.09641137501863263,
+    "html_headers_count": 0.9236104548523786,
+    "html_received_count": 0.2807621542863274,
+    "html_has_mailer": 0.07442989907228513,
+    "html_has_list_unsubscribe": 0.012156286008868231,
+    "html_reply_to_mismatch": 0.015382726238963465,
+    "has_html": 0.0342658392080039
+  },
+  "meets_quality_target": false,
+  "note": "калибровка и порог получены только на validation; test использован один раз для итоговой проверки"
+}

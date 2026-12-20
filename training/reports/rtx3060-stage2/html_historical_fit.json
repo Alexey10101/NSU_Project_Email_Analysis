@@ -1,0 +1,51 @@
+{
+  "model_id": "1d57bab77d7b7d6ae532d2d029407f8924b7dbdd28b3a2452fd33638fa184222",
+  "dataset": "html_legacy",
+  "splits": {
+    "train": {
+      "emails": 89,
+      "groups": 30
+    },
+    "validation": {
+      "emails": 17,
+      "groups": 6
+    },
+    "test": {
+      "emails": 21,
+      "groups": 7
+    }
+  },
+  "validation": {
+    "precision": 0.75,
+    "recall": 0.5,
+    "f1": 0.6,
+    "roc_auc": 0.6041666666666666,
+    "fpr": 0.16666666666666666,
+    "accuracy": 0.6666666666666666,
+    "brier": 0.23578798386313052,
+    "confusion": {
+      "tp": 3.0,
+      "fp": 1.0,
+      "fn": 3.0,
+      "tn": 5.0
+    }
+  },
+  "test": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5510204081632653,
+    "fpr": 0.0,
+    "accuracy": 0.5,
+    "brier": 0.2532540393784967,
+    "confusion": {
+      "tp": 0.0,
+      "fp": 0.0,
+      "fn": 7.0,
+      "tn": 7.0
+    }
+  },
+  "threshold": 0.4943666618519901,
+  "meets_quality_target": false,
+  "note": "тест не участвовал в обучении, калибровке и выборе порога; интервалы объясняют признаки, а не заменяют локализацию ИИ"
+}

@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "model": "characters",
+  "name": "Символьная модель",
+  "runs": [
+    {
+      "id": "legacy",
+      "training_datasets": [
+        "Multilingual"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "validation",
+          "unit": "email",
+          "n": 44,
+          "groups": null,
+          "metrics": {
+            "precision": 0.6,
+            "recall": 0.2727272727272727,
+            "f1": 0.37499999999999994,
+            "roc_auc": 0.5413223140495868,
+            "fpr": 0.18181818181818182,
+            "accuracy": 0.5454545454545454,
+            "brier": 0.3006427945159112,
+            "confusion": {
+              "tp": 6.0,
+              "fp": 4.0,
+              "fn": 16.0,
+              "tn": 18.0
+            }
+          },
+          "source": {
+            "path": "training/reports/check/characters.json",
+            "pointer": "/validation"
+          },
+          "threshold": 0.8235338529029043
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 46,
+          "groups": null,
+          "metrics": {
+            "precision": 0.5,
+            "recall": 0.21739130434782608,
+            "f1": 0.30303030303030304,
+            "roc_auc": 0.504725897920605,
+            "fpr": 0.21739130434782608,
+            "accuracy": 0.5,
+            "brier": 0.3131947598998604,
+            "confusion": {
+              "tp": 5.0,
+              "fp": 5.0,
+              "fn": 18.0,
+              "tn": 18.0
+            }
+          },
+          "source": {
+            "path": "training/reports/check/characters.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.8235338529029043
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 6,
+          "groups": 3,
+          "metrics": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1": 0.4,
+            "roc_auc": 0.5555555555555556,
+            "fpr": 0.3333333333333333,
+            "accuracy": 0.5,
+            "brier": 0.3009266409554365,
+            "confusion": {
+              "tp": 1.0,
+              "fp": 1.0,
+              "fn": 2.0,
+              "tn": 2.0
+            }
+          },
+          "source": {
+            "path": "training/reports/check/characters.json",
+            "pointer": "/by_language/de/characters"
+          },
+          "language": "de"
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 12,
+          "groups": 6,
+          "metrics": {
+            "precision": 0.5,
+            "recall": 0.16666666666666666,
+            "f1": 0.25,
+            "roc_auc": 0.5138888888888888,
+            "fpr": 0.16666666666666666,
+            "accuracy": 0.5,
+            "brier": 0.32293109106406875,
+            "confusion": {
+              "tp": 1.0,
+              "fp": 1.0,
+              "fn": 5.0,
+              "tn": 5.0
+            }
+          },
+          "source": {
+            "path": "training/reports/check/characters.json",
+            "pointer": "/by_language/en/characters"
+          },
+          "language": "en"
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 6,
+          "groups": 3,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.2699428827250212,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 3.0,
+              "tn": 3.0
+            }
+          },
+          "source": {
+            "path": "training/reports/check/characters.json",
+            "pointer": "/by_language/it/characters"
+          },
+          "language": "it"
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 6,
+          "groups": 3,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.28588621650285045,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 3.0,
+              "tn": 3.0
+            }
+          },
+          "source": {
+            "path": "training/reports/check/characters.json",
+            "pointer": "/by_language/ja/characters"
+          },
+          "language": "ja"
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 6,
+          "groups": 3,
+          "metrics": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1": 0.5714285714285715,
+            "roc_auc": 0.5,
+            "fpr": 0.6666666666666666,
+            "accuracy": 0.5,
+            "brier": 0.37520426604004325,
+            "confusion": {
+              "tp": 2.0,
+              "fp": 2.0,
+              "fn": 1.0,
+              "tn": 1.0
+            }
+          },
+          "source": {
+            "path": "training/reports/check/characters.json",
+            "pointer": "/by_language/nl/characters"
+          },
+          "language": "nl"
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 10,
+          "groups": 5,
+          "metrics": {
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.28571428571428575,
+            "roc_auc": 0.44,
+            "fpr": 0.2,
+            "accuracy": 0.5,
+            "brier": 0.3140025825284646,
+            "confusion": {
+              "tp": 1.0,
+              "fp": 1.0,
+              "fn": 4.0,
+              "tn": 4.0
+            }
+          },
+          "source": {
+            "path": "training/reports/check/characters.json",
+            "pointer": "/by_language/ru/characters"
+          },
+          "language": "ru"
+        }
+      ],
+      "split_counts": {
+        "train": {
+          "samples": 172
+        },
+        "validation": {
+          "samples": 44
+        },
+        "test": {
+          "samples": 46
+        }
+      },
+      "annotations_sha256": "ea1badcbbd284637c2087fbcca6b9196c506ce318e44863771b5ec8c4f538596"
+    },
+    {
+      "id": "rtx3060-stage2",
+      "training_datasets": [
+        "Multilingual"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "validation",
+          "unit": "email",
+          "n": 28,
+          "groups": null,
+          "metrics": {
+            "precision": 0.6,
+            "recall": 0.21428571428571427,
+            "f1": 0.3157894736842105,
+            "roc_auc": 0.5102040816326531,
+            "fpr": 0.14285714285714285,
+            "accuracy": 0.5357142857142857,
+            "brier": 0.25879684138129233,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 2.0,
+              "fn": 11.0,
+              "tn": 12.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/characters.json",
+            "pointer": "/validation"
+          },
+          "threshold": 0.592177184934121
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 30,
+          "groups": null,
+          "metrics": {
+            "precision": 0.6,
+            "recall": 0.2,
+            "f1": 0.3,
+            "roc_auc": 0.5422222222222223,
+            "fpr": 0.13333333333333333,
+            "accuracy": 0.5333333333333333,
+            "brier": 0.2533166513858247,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 2.0,
+              "fn": 12.0,
+              "tn": 13.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/characters.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.592177184934121
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 2,
+          "groups": 1,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 1.0,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.22668104774372308,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 1.0,
+              "tn": 1.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/characters.json",
+            "pointer": "/by_language/de/characters"
+          },
+          "language": "de"
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 6,
+          "groups": 3,
+          "metrics": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "roc_auc": 0.7777777777777778,
+            "fpr": 0.3333333333333333,
+            "accuracy": 0.6666666666666666,
+            "brier": 0.2601184595633547,
+            "confusion": {
+              "tp": 2.0,
+              "fp": 1.0,
+              "fn": 1.0,
+              "tn": 2.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/characters.json",
+            "pointer": "/by_language/en/characters"
+          },
+          "language": "en"
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 6,
+          "groups": 3,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5555555555555556,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.24976930349276674,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 3.0,
+              "tn": 3.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/characters.json",
+            "pointer": "/by_language/it/characters"
+          },
+          "language": "it"
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 6,
+          "groups": 3,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5555555555555556,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.25127590239384523,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 3.0,
+              "tn": 3.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/characters.json",
+            "pointer": "/by_language/ja/characters"
+          },
+          "language": "ja"
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 6,
+          "groups": 3,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.4444444444444444,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.25272339033770463,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 3.0,
+              "tn": 3.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/characters.json",
+            "pointer": "/by_language/nl/characters"
+          },
+          "language": "nl"
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 4,
+          "groups": 2,
+          "metrics": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "roc_auc": 0.25,
+            "fpr": 0.5,
+            "accuracy": 0.5,
+            "brier": 0.2657037778403167,
+            "confusion": {
+              "tp": 1.0,
+              "fp": 1.0,
+              "fn": 1.0,
+              "tn": 1.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/characters.json",
+            "pointer": "/by_language/ru/characters"
+          },
+          "language": "ru"
+        }
+      ],
+      "split_counts": {
+        "train": {
+          "samples": 112
+        },
+        "validation": {
+          "samples": 28
+        },
+        "test": {
+          "samples": 30
+        }
+      },
+      "annotations_sha256": "0081bba4f9e438968c203194779ed9a4382bbd9109e8a5df8bcbfde7bb27e2a0"
+    }
+  ]
+}

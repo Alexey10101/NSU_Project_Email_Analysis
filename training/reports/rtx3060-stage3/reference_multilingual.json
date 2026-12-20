@@ -1,0 +1,56 @@
+{
+  "test": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.6241975308641975,
+    "fpr": 0.0,
+    "accuracy": 0.5,
+    "brier": 0.3278964185387834,
+    "confusion": {
+      "tp": 0.0,
+      "fp": 0.0,
+      "fn": 90.0,
+      "tn": 90.0
+    }
+  },
+  "by_language": {
+    "ru": {
+      "count": 90,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.6409876543209877,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.3517772852157111,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 45.0,
+        "tn": 45.0
+      }
+    },
+    "en": {
+      "count": 90,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.6237037037037036,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.3040155518618555,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 45.0,
+        "tn": 45.0
+      }
+    }
+  },
+  "n": 180,
+  "groups": 90,
+  "annotations_sha256": "c002fa9cc4334bfa1feca773515756dcb100d21854e2c2d356b91c8c220a0082",
+  "threshold": 0.5716528230833128,
+  "adjusted_on_new_mail": false
+}

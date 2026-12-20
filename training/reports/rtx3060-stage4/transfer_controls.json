@@ -1,0 +1,18 @@
+{
+  "evaluations": {
+    "combined": {
+      "n": 230,
+      "fp": 23,
+      "fpr": 0.1,
+      "threshold": 0.7116666079060664
+    },
+    "business": {
+      "n": 230,
+      "fp": 16,
+      "fpr": 0.06956521739130435,
+      "threshold": 0.7009111657458622
+    }
+  },
+  "positive_labels": false,
+  "reused_test": true
+}

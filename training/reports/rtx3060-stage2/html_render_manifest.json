@@ -1,0 +1,11 @@
+{
+  "groups": {
+    "train": 300,
+    "validation": 80,
+    "test": 100
+  },
+  "same_template_within_pair": true,
+  "independent_template_families": true,
+  "source": "PASTED pre-existing human/edited pairs",
+  "synthetic_layout": true
+}

@@ -1,0 +1,230 @@
+{
+  "models": [
+    {
+      "model": "fusion-catboost",
+      "variant": "pilot-control",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "test_dataset": "Fusion (held-out mail and attached images)",
+      "unit": "email",
+      "report": "fusion_metrics.json"
+    },
+    {
+      "model": "fusion-catboost",
+      "variant": "pilot-local-html",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "test_dataset": "Fusion (held-out mail and attached images)",
+      "unit": "email",
+      "report": "local/fusion_metrics.json"
+    },
+    {
+      "model": "fusion-catboost",
+      "variant": "pilot-adapted",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage",
+        "Ubuntu RU/EN 2010 (Qwen 1.5B)"
+      ],
+      "test_dataset": "Fusion (held-out mail and attached images)",
+      "unit": "email",
+      "report": "adapted/fusion_metrics.json"
+    },
+    {
+      "model": "fusion-catboost",
+      "variant": "frozen-reference",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "test_dataset": "Ubuntu RU/EN May 2010",
+      "unit": "email",
+      "report": "reference_frozen_fusion.json",
+      "language_slices": true
+    },
+    {
+      "model": "fusion-catboost",
+      "variant": "adapted-june",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage",
+        "Ubuntu RU/EN 2010 (Qwen 1.5B)"
+      ],
+      "test_dataset": "Ubuntu RU/EN June 2010 holdout",
+      "unit": "email",
+      "report": "june_overall.json",
+      "language_slices": true
+    },
+    {
+      "model": "html",
+      "variant": "local",
+      "training_datasets": [
+        "HTML_AI/data_v2"
+      ],
+      "test_dataset": "HTML_AI/data_v2 (historical test)",
+      "unit": "email",
+      "report": "html_local.json"
+    },
+    {
+      "model": "html",
+      "variant": "local-reserve",
+      "training_datasets": [
+        "HTML_AI/data_v2"
+      ],
+      "test_dataset": "HTML_AI/data_v2 (fusion reserve)",
+      "unit": "email",
+      "report": "html_reserve.json"
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "frozen-reference",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual"
+      ],
+      "test_dataset": "Ubuntu RU/EN May 2010",
+      "unit": "email",
+      "report": "reference_spans.json",
+      "language_slices": true
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "adapted",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010 (Qwen 1.5B)"
+      ],
+      "test_dataset": "Ubuntu RU/EN 2010 (April validation, May test)",
+      "unit": "email",
+      "report": "spans_metrics.json",
+      "language_slices": true
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "conservative",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010 (Qwen 1.5B)"
+      ],
+      "test_dataset": "Ubuntu RU/EN 2010 (April validation, May test)",
+      "unit": "email",
+      "report": "spans_conservative.json",
+      "language_slices": true
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "conservative-june",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010 (Qwen 1.5B)"
+      ],
+      "test_dataset": "Ubuntu RU/EN June 2010 holdout",
+      "unit": "email",
+      "report": "june_spans.json",
+      "language_slices": true
+    },
+    {
+      "model": "xlmr-classification",
+      "variant": "frozen-reference",
+      "training_datasets": [
+        "LLMTrace Classification",
+        "PASTED",
+        "Multilingual"
+      ],
+      "test_dataset": "Ubuntu RU/EN May 2010",
+      "unit": "email",
+      "report": "reference_multilingual.json",
+      "language_slices": true
+    },
+    {
+      "model": "xlmr-classification",
+      "variant": "adapted",
+      "training_datasets": [
+        "LLMTrace Classification",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010 (Qwen 1.5B)"
+      ],
+      "test_dataset": "Ubuntu RU/EN 2010 (April validation, May test)",
+      "unit": "email",
+      "report": "multilingual_metrics.json",
+      "language_slices": true
+    },
+    {
+      "model": "xlmr-classification",
+      "variant": "conservative",
+      "training_datasets": [
+        "LLMTrace Classification",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010 (Qwen 1.5B)"
+      ],
+      "test_dataset": "Ubuntu RU/EN 2010 (April validation, May test)",
+      "unit": "email",
+      "report": "multilingual_conservative.json",
+      "language_slices": true
+    },
+    {
+      "model": "xlmr-classification",
+      "variant": "conservative-june",
+      "training_datasets": [
+        "LLMTrace Classification",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010 (Qwen 1.5B)"
+      ],
+      "test_dataset": "Ubuntu RU/EN June 2010 holdout",
+      "unit": "email",
+      "report": "june_multilingual.json",
+      "language_slices": true
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "language-profile-july",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010 (Qwen 1.5B)"
+      ],
+      "test_dataset": "Ubuntu RU/EN July 2010 holdout",
+      "unit": "email",
+      "report": "july_spans.json",
+      "language_slices": true,
+      "calibration_datasets": [
+        "Ubuntu RU/EN 2009 controls (500 originals)",
+        "Ubuntu RU/EN April 2010"
+      ]
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "conservative-july",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010 (Qwen 1.5B)"
+      ],
+      "test_dataset": "Ubuntu RU/EN July 2010 holdout",
+      "unit": "email",
+      "report": "july_control.json",
+      "language_slices": true
+    }
+  ]
+}

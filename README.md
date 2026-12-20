@@ -11,6 +11,8 @@
 - `info` — план и материалы проекта.
 - `web` — форма загрузки писем и API.
 
+[Активная версия и краткая сводка метрик](training/reports/rtx3060-restored/README.md)
+
 ## Демонстрация без видеокарты
 
 Из корня проекта в Windows выполните команды в PowerShell. Если окружение уже настроено, достаточно последней команды.
@@ -23,7 +25,7 @@ py -3.12 -m venv .venv
 
 Откройте http://127.0.0.1:8000 и нажмите «Проверить четыре примера». Перед отправкой своего набора очистите список. Примеры вымышленные, их оценки рассчитываются при каждом запуске. Для демонстрации после установки не нужны интернет, CUDA или датасеты. В Docker используйте `docker compose up --build web`.
 
-[Презентация](info/DW-1_Защита.pptx) · [Метрики](training/reports/check/saved_models.md) · [Кейс куратора](training/reports/check/case_coverage.json)
+[Презентация](info/DW-1_Защита.pptx) · [Метрики](training/metrics/README.md) · [Кейс куратора](training/reports/check/case_coverage.json)
 
 ### Как читать отчёт
 
@@ -140,4 +142,4 @@ python analysis/boosting_analyze.py письмо.eml --models models/neural
 
 Для многоязычного анализа и локализации фрагментов подготовлены XLM-RoBERTa, для изображений ResNet18. Веса этих моделей создаются отдельными командами. Общий CatBoost обучается на зарезервированных письмах, не использованных для обучения базовых моделей. Подробные команды, этапы и сохранение checkpoint описаны в [инструкции](training/README.md).
 
-Текущие метрики доступны в [сводке](training/reports/check/saved_models.md), подробный JSON и графики ROC находятся рядом. Повторная проверка уже сохранённых моделей: `python training/evaluate_project.py`. Проверка полного кейса и сохранение JSON по каждому письму: `python training/evaluate_project.py --case "datasets/Кейс_1/AI_generated_emails"`.
+Текущие метрики доступны в [каталоге метрик](training/metrics/README.md), подробный JSON и графики ROC находятся рядом. Повторная проверка уже сохранённых моделей: `python training/evaluate_project.py`. Проверка полного кейса и сохранение JSON по каждому письму: `python training/evaluate_project.py --case "datasets/Кейс_1/AI_generated_emails"`.
