@@ -1,4 +1,4 @@
-"""Experimental score of local HTML changes. Used only by explicitly compatible fusion models."""
+"""экспериментальная оценка локальных правок HTML для совместимых моделей объединения признаков."""
 import json
 import re
 from collections import Counter

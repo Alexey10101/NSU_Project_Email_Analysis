@@ -58,7 +58,7 @@ def character_scores(text, token_scores):
 
 
 def smooth_scores(scores, radius):
-    """Mean of available logits in a centered character window, including interior whitespace."""
+    """среднее доступных логитов в окне вокруг символа, включая пробелы внутри окна."""
     if not radius:
         return scores
     totals, counts = [0.0], [0]
