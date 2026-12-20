@@ -1,4 +1,4 @@
-"""Verify the restored final decision for each local message without exporting private content."""
+"""проверка восстановленного итогового решения по каждому локальному письму с сохранением обезличенных результатов."""
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -48,7 +48,7 @@ def check(path):
                     mismatches[key]+=1
             if i%500==0:
                 print(i,flush=True)
-    # Learned heads add diagnostic fields only. Check both execution paths with one example per method.
+    # проверяем диагностические поля обученных моделей и оба пути выполнения на одном примере для каждого метода.
     init(path)
     samples={}
     for file in files:

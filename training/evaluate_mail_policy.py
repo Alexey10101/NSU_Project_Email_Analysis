@@ -1,4 +1,4 @@
-"""Evaluate the frozen policy on new paired mail, attachments, historical negatives, and the old pilot."""
+"""проверка готового профиля на новых парах писем, вложениях, старых оригиналах и прежней пробной выборке."""
 import argparse
 from collections import defaultdict, Counter
 from email import policy

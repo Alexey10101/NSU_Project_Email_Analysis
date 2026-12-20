@@ -1,4 +1,4 @@
-"""Compare old and updated ResNet18, with a conservative validation-only operating point."""
+"""сравнение версий ResNet18 с подбором порога на валидации по допустимой доле ложных срабатываний."""
 import argparse
 from pathlib import Path
 import json

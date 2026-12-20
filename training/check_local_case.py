@@ -1,4 +1,4 @@
-"""Local inference only. Persist counts and anonymized resume state, never message text."""
+"""локальная проверка писем с сохранением счётчиков и обезличенных данных для продолжения."""
 import argparse
 from collections import Counter
 import hashlib

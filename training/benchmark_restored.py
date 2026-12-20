@@ -1,4 +1,4 @@
-"""Replay the stage 4 datasets using only the restored final decision logic."""
+"""повторная проверка датасетов четвёртого этапа по восстановленным правилам итогового решения."""
 from collections import Counter, defaultdict
 from email import policy
 from email.parser import BytesParser

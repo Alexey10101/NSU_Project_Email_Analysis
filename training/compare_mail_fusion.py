@@ -1,4 +1,4 @@
-"""Compare cached fusion inputs, with optional English paragraph scoring, on validation only."""
+"""сравнение сохранённых входов ансамбля на валидации с возможностью учесть оценки английских абзацев."""
 import argparse
 import hashlib
 import json
