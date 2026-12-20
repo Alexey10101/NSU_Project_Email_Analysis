@@ -1,0 +1,22 @@
+{
+  "multilingual": {
+    "epoch_completed": 3,
+    "optimizer_steps": 159,
+    "bytes": 3336810819,
+    "checkpoint_read": "passed",
+    "saved_tokenizer_equivalence": "passed"
+  },
+  "spans": {
+    "epoch_completed": 3,
+    "optimizer_steps": 159,
+    "bytes": 3329721203,
+    "checkpoint_read": "passed",
+    "saved_tokenizer_equivalence": "passed"
+  },
+  "image_net": {
+    "epoch_completed": 5,
+    "optimizer_steps": 245,
+    "bytes": 134272419,
+    "checkpoint_read": "passed"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "validation": {
+    "precision": 0.7058823529411765,
+    "recall": 0.47368421052631576,
+    "f1": 0.5669291338582677,
+    "roc_auc": 0.8052285318559557,
+    "fpr": 0.19736842105263158,
+    "accuracy": 0.6381578947368421,
+    "brier": 0.16964700905610672,
+    "confusion": {
+      "tp": 36.0,
+      "fp": 15.0,
+      "fn": 40.0,
+      "tn": 61.0
+    }
+  },
+  "test": {
+    "precision": 0.6708860759493671,
+    "recall": 0.5888888888888889,
+    "f1": 0.6272189349112426,
+    "roc_auc": 0.7540123456790123,
+    "fpr": 0.28888888888888886,
+    "accuracy": 0.65,
+    "brier": 0.19893912621230728,
+    "confusion": {
+      "tp": 53.0,
+      "fp": 26.0,
+      "fn": 37.0,
+      "tn": 64.0
+    }
+  },
+  "counts": {
+    "train": 532,
+    "validation": 152,
+    "test": 180
+  },
+  "threshold": 0.7196827931636367,
+  "by_language": {
+    "en": {
+      "count": 90,
+      "precision": 0.8064516129032258,
+      "recall": 0.5555555555555556,
+      "f1": 0.6578947368421053,
+      "roc_auc": 0.8538271604938271,
+      "fpr": 0.13333333333333333,
+      "accuracy": 0.7111111111111111,
+      "brier": 0.1511932250798943,
+      "confusion": {
+        "tp": 25.0,
+        "fp": 6.0,
+        "fn": 20.0,
+        "tn": 39.0
+      }
+    },
+    "ru": {
+      "count": 90,
+      "precision": 0.5833333333333334,
+      "recall": 0.6222222222222222,
+      "f1": 0.6021505376344085,
+      "roc_auc": 0.6619753086419753,
+      "fpr": 0.4444444444444444,
+      "accuracy": 0.5888888888888889,
+      "brier": 0.24668502734472023,
+      "confusion": {
+        "tp": 28.0,
+        "fp": 20.0,
+        "fn": 17.0,
+        "tn": 25.0
+      }
+    }
+  },
+  "by_source": {
+    "mail": {
+      "count": 180,
+      "precision": 0.6708860759493671,
+      "recall": 0.5888888888888889,
+      "f1": 0.6272189349112426,
+      "roc_auc": 0.7540123456790123,
+      "fpr": 0.28888888888888886,
+      "accuracy": 0.65,
+      "brier": 0.19893912621230728,
+      "confusion": {
+        "tp": 53.0,
+        "fp": 26.0,
+        "fn": 37.0,
+        "tn": 64.0
+      }
+    }
+  },
+  "task": "multilingual",
+  "dataset_sha256": "a77e8d886b056c0d435c8d82bb30febe2c2de1d85b3624d70a13b95d17fc3d43",
+  "settings": {
+    "task": "multilingual",
+    "model": "Z:\\DW1\\stage2\\models\\multilingual",
+    "revision": null,
+    "max_length": 192,
+    "batch_size": 4,
+    "accumulate": 3,
+    "epochs": 3,
+    "lr": 1.2e-05,
+    "seed": 42
+  },
+  "seconds": 68.95,
+  "model": "Z:\\DW1\\stage2\\models\\multilingual",
+  "meets_quality_target": false
+}

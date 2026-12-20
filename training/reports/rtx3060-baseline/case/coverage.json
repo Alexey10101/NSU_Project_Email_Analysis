@@ -1,0 +1,54 @@
+{
+  "counts": {
+    "total": 1941,
+    "processed": 1941,
+    "with_html": 1940,
+    "with_spans": 1528,
+    "marked_spans": 94685,
+    "with_images": 4,
+    "image_attachments": 6
+  },
+  "generated_samples_prompt": {
+    "total": 1850,
+    "marked_by_system": 1850,
+    "scored_by_system": 1850,
+    "verdict_methods": {
+      "paragraphs": 1849,
+      "weighted_paragraphs_image": 1
+    }
+  },
+  "languages": {
+    "en": 1877,
+    "ru": 51,
+    "de": 4,
+    "oc": 1,
+    "ja": 3,
+    "nl": 3,
+    "it": 1,
+    "yue": 1
+  },
+  "models": {
+    "multilingual": {
+      "ok": 1941,
+      "scored": 1941,
+      "flagged": 396
+    },
+    "spans": {
+      "ok": 1941,
+      "scored": 1941,
+      "flagged": 738
+    },
+    "image_net": {
+      "ok": 6,
+      "scored": 6,
+      "flagged": 4
+    },
+    "html": {
+      "ok": 1940,
+      "scored": 1940,
+      "flagged": 0,
+      "no_html": 1
+    }
+  },
+  "scope": "Покрытие на локальных письмах без полной эталонной разметки"
+}

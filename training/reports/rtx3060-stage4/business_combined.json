@@ -1,0 +1,61 @@
+{
+  "test": {
+    "precision": 0.8627450980392157,
+    "recall": 0.6111111111111112,
+    "f1": 0.7154471544715448,
+    "roc_auc": 0.8686342592592593,
+    "fpr": 0.09722222222222222,
+    "accuracy": 0.7569444444444444,
+    "brier": 0.14846505754715789,
+    "confusion": {
+      "tp": 44.0,
+      "fp": 7.0,
+      "fn": 28.0,
+      "tn": 65.0
+    }
+  },
+  "validation": {
+    "precision": 0.8620689655172413,
+    "recall": 0.5952380952380952,
+    "f1": 0.7042253521126761,
+    "roc_auc": 0.8418367346938775,
+    "fpr": 0.09523809523809523,
+    "accuracy": 0.75,
+    "brier": 0.16529423488193312,
+    "confusion": {
+      "tp": 25.0,
+      "fp": 4.0,
+      "fn": 17.0,
+      "tn": 38.0
+    }
+  },
+  "splits": {
+    "train": {
+      "emails": 300,
+      "groups": 150
+    },
+    "validation": {
+      "emails": 84,
+      "groups": 42
+    },
+    "test": {
+      "emails": 144,
+      "groups": 72
+    }
+  },
+  "localization": {
+    "char_f1": 0.6909714179830454,
+    "char_precision": 0.6171286719073231,
+    "char_recall": 0.7848873921279731,
+    "confusion": {
+      "tp": 7458,
+      "fp": 4627,
+      "fn": 2044,
+      "tn": 29292
+    }
+  },
+  "threshold": 0.7116666079060664,
+  "char_threshold": 0.46,
+  "dataset_sha256": "915f5115bf8a3736cb6cf4a3146d16fdb246123f0a1b9f166833976fcfec5f5a",
+  "validation_max_fpr": 0.1
+}

@@ -1,0 +1,202 @@
+{
+  "validation": {
+    "precision": 0.8036363636363636,
+    "recall": 0.778169014084507,
+    "f1": 0.7906976744186045,
+    "roc_auc": 0.8522738543939694,
+    "fpr": 0.19014084507042253,
+    "accuracy": 0.7940140845070423,
+    "brier": 0.1661279512235233,
+    "confusion": {
+      "tp": 221.0,
+      "fp": 54.0,
+      "fn": 63.0,
+      "tn": 230.0
+    }
+  },
+  "test": {
+    "precision": 0.7917570498915402,
+    "recall": 0.7741251325556734,
+    "f1": 0.7828418230563003,
+    "roc_auc": 0.8536366079691965,
+    "fpr": 0.20360551431601273,
+    "accuracy": 0.7852598091198303,
+    "brier": 0.16518467594833106,
+    "confusion": {
+      "tp": 730.0,
+      "fp": 192.0,
+      "fn": 213.0,
+      "tn": 751.0
+    }
+  },
+  "counts": {
+    "train": 2452,
+    "validation": 568,
+    "test": 1886
+  },
+  "threshold": 0.5716528230833128,
+  "by_language": {
+    "de": {
+      "count": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 1.0,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.3669558621753623,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 1.0,
+        "tn": 1.0
+      }
+    },
+    "en": {
+      "count": 1772,
+      "precision": 0.7881548974943052,
+      "recall": 0.781038374717833,
+      "f1": 0.7845804988662132,
+      "roc_auc": 0.8582642459324633,
+      "fpr": 0.20993227990970656,
+      "accuracy": 0.7855530474040632,
+      "brier": 0.1642525636933226,
+      "confusion": {
+        "tp": 692.0,
+        "fp": 186.0,
+        "fn": 194.0,
+        "tn": 700.0
+      }
+    },
+    "it": {
+      "count": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.6666666666666666,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.34202095403047483,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 3.0,
+        "tn": 3.0
+      }
+    },
+    "ja": {
+      "count": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5555555555555556,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.3401298019556372,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 3.0,
+        "tn": 3.0
+      }
+    },
+    "nl": {
+      "count": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.3888888888888889,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.3437612710345066,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 3.0,
+        "tn": 3.0
+      }
+    },
+    "ru": {
+      "count": 94,
+      "precision": 0.8636363636363636,
+      "recall": 0.8085106382978723,
+      "f1": 0.8351648351648351,
+      "roc_auc": 0.8786781349026709,
+      "fpr": 0.1276595744680851,
+      "accuracy": 0.8404255319148937,
+      "brier": 0.14461034135649226,
+      "confusion": {
+        "tp": 38.0,
+        "fp": 6.0,
+        "fn": 9.0,
+        "tn": 41.0
+      }
+    }
+  },
+  "by_source": {
+    "llmtrace": {
+      "count": 180,
+      "precision": 0.78,
+      "recall": 0.8666666666666667,
+      "f1": 0.8210526315789474,
+      "roc_auc": 0.8774074074074074,
+      "fpr": 0.24444444444444444,
+      "accuracy": 0.8111111111111111,
+      "brier": 0.16008645357742446,
+      "confusion": {
+        "tp": 78.0,
+        "fp": 22.0,
+        "fn": 12.0,
+        "tn": 68.0
+      }
+    },
+    "multilingual": {
+      "count": 30,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5488888888888889,
+      "fpr": 0.0,
+      "accuracy": 0.5,
+      "brier": 0.3487350712346905,
+      "confusion": {
+        "tp": 0.0,
+        "fp": 0.0,
+        "fn": 15.0,
+        "tn": 15.0
+      }
+    },
+    "pasted": {
+      "count": 1676,
+      "precision": 0.7931873479318735,
+      "recall": 0.7780429594272077,
+      "f1": 0.7855421686746988,
+      "roc_auc": 0.8624552149964969,
+      "fpr": 0.20286396181384247,
+      "accuracy": 0.7875894988066826,
+      "brier": 0.1624467094615604,
+      "confusion": {
+        "tp": 652.0,
+        "fp": 170.0,
+        "fn": 186.0,
+        "tn": 668.0
+      }
+    }
+  },
+  "task": "multilingual",
+  "dataset_sha256": "bd6e0d79e23a57881b7b8feae8bd85dd44204df2e529e8fbc2ab7e76dfb86063",
+  "settings": {
+    "task": "multilingual",
+    "model": "Z:\\DW1\\baseline\\models\\multilingual",
+    "revision": null,
+    "max_length": 192,
+    "batch_size": 4,
+    "accumulate": 4,
+    "epochs": 2,
+    "lr": 1e-05,
+    "seed": 42
+  },
+  "seconds": 187.06,
+  "model": "Z:\\DW1\\baseline\\models\\multilingual",
+  "meets_quality_target": false
+}

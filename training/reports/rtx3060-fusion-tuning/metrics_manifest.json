@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "model": "fusion-catboost",
+      "variant": "validation-selected",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "test_dataset": "Fusion (held-out mail and attached images)",
+      "unit": "email",
+      "report": "fusion_metrics.json"
+    }
+  ]
+}

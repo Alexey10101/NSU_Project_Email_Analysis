@@ -1,0 +1,1342 @@
+{
+  "schema_version": 1,
+  "model": "fusion-catboost",
+  "name": "Итоговый CatBoost",
+  "runs": [
+    {
+      "id": "rtx3060-fusion-tuning/validation-selected",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fit",
+          "split": "validation",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.7073170731707317,
+            "recall": 0.40277777777777785,
+            "f1": 0.5132743362831859,
+            "roc_auc": 0.6666666666666666,
+            "fpr": 0.16666666666666666,
+            "accuracy": 0.6180555555555555,
+            "brier": 0.21731766287626686,
+            "confusion": {
+              "tp": 4.833333333333333,
+              "fp": 2.0,
+              "fn": 7.166666666666664,
+              "tn": 10.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-fusion-tuning/fusion_metrics.json",
+            "pointer": "/validation"
+          },
+          "threshold": 0.5841977047354479
+        },
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.75,
+            "recall": 0.3750000000000001,
+            "f1": 0.5000000000000002,
+            "roc_auc": 0.708912037037037,
+            "fpr": 0.125,
+            "accuracy": 0.625,
+            "brier": 0.2139333340114097,
+            "confusion": {
+              "tp": 4.5,
+              "fp": 1.5,
+              "fn": 7.499999999999997,
+              "tn": 10.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-fusion-tuning/fusion_metrics.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.5841977047354479
+        }
+      ],
+      "split_counts": {
+        "train": {
+          "samples": 172,
+          "groups": 46
+        },
+        "validation": {
+          "samples": 52,
+          "groups": 12
+        },
+        "test": {
+          "samples": 52,
+          "groups": 12
+        }
+      }
+    },
+    {
+      "id": "rtx3060-stage2",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fit",
+          "split": "validation",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.7073170731707317,
+            "recall": 0.4027777777777778,
+            "f1": 0.5132743362831858,
+            "roc_auc": 0.646412037037037,
+            "fpr": 0.16666666666666666,
+            "accuracy": 0.6180555555555555,
+            "brier": 0.22635737223464636,
+            "confusion": {
+              "tp": 4.833333333333333,
+              "fp": 2.0,
+              "fn": 7.166666666666665,
+              "tn": 10.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_metrics.json",
+            "pointer": "/validation"
+          },
+          "threshold": 0.593447757818937
+        },
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.8571428571428571,
+            "recall": 0.25000000000000006,
+            "f1": 0.38709677419354843,
+            "roc_auc": 0.7297453703703705,
+            "fpr": 0.041666666666666664,
+            "accuracy": 0.6041666666666666,
+            "brier": 0.2143404467026875,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 0.5,
+              "fn": 8.999999999999998,
+              "tn": 11.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_metrics.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.593447757818937
+        },
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.8571428571428571,
+            "recall": 0.25000000000000006,
+            "f1": 0.38709677419354843,
+            "roc_auc": 0.7297453703703705,
+            "fpr": 0.041666666666666664,
+            "accuracy": 0.6041666666666666,
+            "brier": 0.2143404467026875,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 0.5,
+              "fn": 8.999999999999998,
+              "tn": 11.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/all_blocks/all"
+          }
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 32,
+          "groups": 8,
+          "metrics": {
+            "precision": 0.8571428571428571,
+            "recall": 0.375,
+            "f1": 0.5217391304347825,
+            "roc_auc": 0.734375,
+            "fpr": 0.0625,
+            "accuracy": 0.65625,
+            "brier": 0.212094992687557,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 0.5,
+              "fn": 5.0,
+              "tn": 7.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/all_blocks/Multilingual"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 20,
+          "groups": 4,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.7447916666666666,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.21883135473294854,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 4.0,
+              "tn": 4.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/all_blocks/HTML_AI~1data_v2"
+          }
+        }
+      ],
+      "split_counts": {
+        "train": {
+          "samples": 172,
+          "groups": 46
+        },
+        "validation": {
+          "samples": 52,
+          "groups": 12
+        },
+        "test": {
+          "samples": 52,
+          "groups": 12
+        }
+      }
+    },
+    {
+      "id": "rtx3060-stage2/ablation/without_catboost",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.6666666666666666,
+            "recall": 0.25000000000000006,
+            "f1": 0.36363636363636365,
+            "roc_auc": 0.7395833333333335,
+            "fpr": 0.125,
+            "accuracy": 0.5625,
+            "brier": 0.21707596326332237,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 1.5,
+              "fn": 8.999999999999998,
+              "tn": 10.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_catboost/all"
+          }
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 32,
+          "groups": 8,
+          "metrics": {
+            "precision": 0.6666666666666666,
+            "recall": 0.375,
+            "f1": 0.4800000000000001,
+            "roc_auc": 0.73828125,
+            "fpr": 0.1875,
+            "accuracy": 0.59375,
+            "brier": 0.21364641262692832,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 1.5,
+              "fn": 5.0,
+              "tn": 6.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_catboost/Multilingual"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 20,
+          "groups": 4,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.7239583333333334,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.22393506453611053,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 4.0,
+              "tn": 4.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_catboost/HTML_AI~1data_v2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rtx3060-stage2/ablation/without_fast",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.7,
+            "recall": 0.2916666666666667,
+            "f1": 0.4117647058823529,
+            "roc_auc": 0.7459490740740743,
+            "fpr": 0.125,
+            "accuracy": 0.5833333333333334,
+            "brier": 0.21497921695307756,
+            "confusion": {
+              "tp": 3.5,
+              "fp": 1.5,
+              "fn": 8.499999999999998,
+              "tn": 10.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_fast/all"
+          }
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 32,
+          "groups": 8,
+          "metrics": {
+            "precision": 0.7,
+            "recall": 0.4375,
+            "f1": 0.5384615384615384,
+            "roc_auc": 0.74609375,
+            "fpr": 0.1875,
+            "accuracy": 0.625,
+            "brier": 0.2125279455231085,
+            "confusion": {
+              "tp": 3.5,
+              "fp": 1.5,
+              "fn": 4.5,
+              "tn": 6.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_fast/Multilingual"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 20,
+          "groups": 4,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.7447916666666665,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.21988175981301575,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 4.0,
+              "tn": 4.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_fast/HTML_AI~1data_v2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rtx3060-stage2/ablation/without_html",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.7272727272727273,
+            "recall": 0.3333333333333334,
+            "f1": 0.4571428571428572,
+            "roc_auc": 0.7170138888888886,
+            "fpr": 0.125,
+            "accuracy": 0.6041666666666666,
+            "brier": 0.21843936249845589,
+            "confusion": {
+              "tp": 4.0,
+              "fp": 1.5,
+              "fn": 7.999999999999997,
+              "tn": 10.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_html/all"
+          }
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 32,
+          "groups": 8,
+          "metrics": {
+            "precision": 0.6666666666666666,
+            "recall": 0.375,
+            "f1": 0.4800000000000001,
+            "roc_auc": 0.7109375,
+            "fpr": 0.1875,
+            "accuracy": 0.59375,
+            "brier": 0.21855960005551842,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 1.5,
+              "fn": 5.0,
+              "tn": 6.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_html/Multilingual"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 20,
+          "groups": 4,
+          "metrics": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "roc_auc": 0.6979166666666667,
+            "fpr": 0.0,
+            "accuracy": 0.625,
+            "brier": 0.2181988873843309,
+            "confusion": {
+              "tp": 1.0,
+              "fp": 0.0,
+              "fn": 3.0,
+              "tn": 4.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_html/HTML_AI~1data_v2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rtx3060-stage2/ablation/without_image",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.7692307692307692,
+            "recall": 0.27777777777777785,
+            "f1": 0.4081632653061225,
+            "roc_auc": 0.7621527777777778,
+            "fpr": 0.08333333333333333,
+            "accuracy": 0.5972222222222222,
+            "brier": 0.2153923315631259,
+            "confusion": {
+              "tp": 3.3333333333333335,
+              "fp": 1.0,
+              "fn": 8.666666666666664,
+              "tn": 11.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_image/all"
+          }
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 32,
+          "groups": 8,
+          "metrics": {
+            "precision": 0.75,
+            "recall": 0.375,
+            "f1": 0.5,
+            "roc_auc": 0.765625,
+            "fpr": 0.125,
+            "accuracy": 0.625,
+            "brier": 0.21166864146266204,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 1.0,
+              "fn": 5.0,
+              "tn": 7.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_image/Multilingual"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 20,
+          "groups": 4,
+          "metrics": {
+            "precision": 1.0,
+            "recall": 0.08333333333333333,
+            "f1": 0.15384615384615385,
+            "roc_auc": 0.703125,
+            "fpr": 0.0,
+            "accuracy": 0.5416666666666666,
+            "brier": 0.22283971176405362,
+            "confusion": {
+              "tp": 0.3333333333333333,
+              "fp": 0.0,
+              "fn": 3.666666666666667,
+              "tn": 4.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_image/HTML_AI~1data_v2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rtx3060-stage2/ablation/without_image_net",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.5,
+            "recall": 0.08333333333333331,
+            "f1": 0.14285714285714285,
+            "roc_auc": 0.6342592592592592,
+            "fpr": 0.08333333333333333,
+            "accuracy": 0.5,
+            "brier": 0.24285068258462358,
+            "confusion": {
+              "tp": 1.0,
+              "fp": 1.0,
+              "fn": 11.000000000000004,
+              "tn": 11.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_image_net/all"
+          }
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 32,
+          "groups": 8,
+          "metrics": {
+            "precision": 0.6666666666666666,
+            "recall": 0.125,
+            "f1": 0.21052631578947367,
+            "roc_auc": 0.66015625,
+            "fpr": 0.0625,
+            "accuracy": 0.53125,
+            "brier": 0.23996909952452006,
+            "confusion": {
+              "tp": 1.0,
+              "fp": 0.5,
+              "fn": 7.0,
+              "tn": 7.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_image_net/Multilingual"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 20,
+          "groups": 4,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5156249999999999,
+            "fpr": 0.125,
+            "accuracy": 0.4375,
+            "brier": 0.24861384870483058,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.5,
+              "fn": 4.0,
+              "tn": 3.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_image_net/HTML_AI~1data_v2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rtx3060-stage2/ablation/without_multilingual",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.7142857142857143,
+            "recall": 0.20833333333333334,
+            "f1": 0.3225806451612903,
+            "roc_auc": 0.7612847222222223,
+            "fpr": 0.08333333333333333,
+            "accuracy": 0.5625,
+            "brier": 0.2056982623030339,
+            "confusion": {
+              "tp": 2.5,
+              "fp": 1.0,
+              "fn": 9.5,
+              "tn": 11.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_multilingual/all"
+          }
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 32,
+          "groups": 8,
+          "metrics": {
+            "precision": 0.7142857142857143,
+            "recall": 0.3125,
+            "f1": 0.43478260869565216,
+            "roc_auc": 0.763671875,
+            "fpr": 0.125,
+            "accuracy": 0.59375,
+            "brier": 0.20202275442251916,
+            "confusion": {
+              "tp": 2.5,
+              "fp": 1.0,
+              "fn": 5.5,
+              "tn": 7.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_multilingual/Multilingual"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 20,
+          "groups": 4,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.796875,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.21304927806406337,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 4.0,
+              "tn": 4.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_multilingual/HTML_AI~1data_v2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rtx3060-stage2/ablation/without_spans",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.7692307692307692,
+            "recall": 0.27777777777777785,
+            "f1": 0.4081632653061225,
+            "roc_auc": 0.6967592592592594,
+            "fpr": 0.08333333333333333,
+            "accuracy": 0.5972222222222222,
+            "brier": 0.22290672257791513,
+            "confusion": {
+              "tp": 3.3333333333333335,
+              "fp": 1.0,
+              "fn": 8.666666666666664,
+              "tn": 11.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_spans/all"
+          }
+        },
+        {
+          "dataset": "Multilingual",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 32,
+          "groups": 8,
+          "metrics": {
+            "precision": 0.75,
+            "recall": 0.375,
+            "f1": 0.5,
+            "roc_auc": 0.6953125,
+            "fpr": 0.125,
+            "accuracy": 0.625,
+            "brier": 0.22216897137715752,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 1.0,
+              "fn": 5.0,
+              "tn": 7.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_spans/Multilingual"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fusion-pilot",
+          "split": "test",
+          "unit": "email",
+          "n": 20,
+          "groups": 4,
+          "metrics": {
+            "precision": 1.0,
+            "recall": 0.08333333333333333,
+            "f1": 0.15384615384615385,
+            "roc_auc": 0.7135416666666665,
+            "fpr": 0.0,
+            "accuracy": 0.5416666666666666,
+            "brier": 0.22438222497943042,
+            "confusion": {
+              "tp": 0.3333333333333333,
+              "fp": 0.0,
+              "fn": 3.666666666666667,
+              "tn": 4.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/fusion_common_benchmark.json",
+            "pointer": "/ablations/without_spans/HTML_AI~1data_v2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rtx3060-stage3/adapted-june",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage",
+        "Ubuntu RU/EN 2010 (Qwen 1.5B)"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Ubuntu RU/EN June 2010 holdout",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 154,
+          "groups": 77,
+          "metrics": {
+            "precision": 0.8421052631578947,
+            "recall": 0.4155844155844156,
+            "f1": 0.5565217391304348,
+            "roc_auc": 0.8361443751054141,
+            "fpr": 0.07792207792207792,
+            "accuracy": 0.6688311688311688,
+            "brier": 0.1998838387884091,
+            "confusion": {
+              "tp": 32.0,
+              "fp": 6.0,
+              "fn": 45.0,
+              "tn": 71.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/june_overall.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.6911331388255877
+        },
+        {
+          "dataset": "Ubuntu RU/EN June 2010 holdout",
+          "cohort": "by-language",
+          "split": "test",
+          "unit": "email",
+          "n": 74,
+          "groups": 37,
+          "metrics": {
+            "precision": 0.8461538461538461,
+            "recall": 0.2972972972972973,
+            "f1": 0.44000000000000006,
+            "roc_auc": 0.8184806428049671,
+            "fpr": 0.05405405405405406,
+            "accuracy": 0.6216216216216216,
+            "brier": 0.20641566216685137,
+            "confusion": {
+              "tp": 11.0,
+              "fp": 2.0,
+              "fn": 26.0,
+              "tn": 35.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/june_overall.json",
+            "pointer": "/by_language/ru"
+          },
+          "language": "ru",
+          "threshold": 0.6911331388255877
+        },
+        {
+          "dataset": "Ubuntu RU/EN June 2010 holdout",
+          "cohort": "by-language",
+          "split": "test",
+          "unit": "email",
+          "n": 80,
+          "groups": 40,
+          "metrics": {
+            "precision": 0.84,
+            "recall": 0.525,
+            "f1": 0.6461538461538462,
+            "roc_auc": 0.84625,
+            "fpr": 0.1,
+            "accuracy": 0.7125,
+            "brier": 0.19384190216335,
+            "confusion": {
+              "tp": 21.0,
+              "fp": 4.0,
+              "fn": 19.0,
+              "tn": 36.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/june_overall.json",
+            "pointer": "/by_language/en"
+          },
+          "language": "en",
+          "threshold": 0.6911331388255877
+        }
+      ],
+      "annotations_sha256": "2dd60a9890f219f71e47c1545725b313edf2e04256a5ce472620b7c2aae0307f",
+      "model_id": "f64b7042b5254410eed3e58ea0b47f8ffac462087d320dba943e84ed4f703367"
+    },
+    {
+      "id": "rtx3060-stage3/frozen-reference",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Ubuntu RU/EN May 2010",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 180,
+          "groups": 90,
+          "metrics": {
+            "precision": 0.45454545454545453,
+            "recall": 0.05555555555555555,
+            "f1": 0.099009900990099,
+            "roc_auc": 0.6109259259259259,
+            "fpr": 0.06666666666666667,
+            "accuracy": 0.49444444444444446,
+            "brier": 0.2430245791183821,
+            "confusion": {
+              "tp": 5.0,
+              "fp": 6.0,
+              "fn": 85.0,
+              "tn": 84.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/reference_frozen_fusion.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.5841977047354479
+        },
+        {
+          "dataset": "Ubuntu RU/EN May 2010",
+          "cohort": "by-language",
+          "split": "test",
+          "unit": "email",
+          "n": 90,
+          "groups": null,
+          "metrics": {
+            "precision": 0.4444444444444444,
+            "recall": 0.08888888888888889,
+            "f1": 0.14814814814814814,
+            "roc_auc": 0.5817283950617284,
+            "fpr": 0.1111111111111111,
+            "accuracy": 0.4888888888888889,
+            "brier": 0.24702533604650181,
+            "confusion": {
+              "tp": 4.0,
+              "fp": 5.0,
+              "fn": 41.0,
+              "tn": 40.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/reference_frozen_fusion.json",
+            "pointer": "/by_language/ru"
+          },
+          "language": "ru",
+          "threshold": 0.5841977047354479
+        },
+        {
+          "dataset": "Ubuntu RU/EN May 2010",
+          "cohort": "by-language",
+          "split": "test",
+          "unit": "email",
+          "n": 90,
+          "groups": null,
+          "metrics": {
+            "precision": 0.5,
+            "recall": 0.022222222222222223,
+            "f1": 0.0425531914893617,
+            "roc_auc": 0.6387654320987655,
+            "fpr": 0.022222222222222223,
+            "accuracy": 0.5,
+            "brier": 0.23902382219026236,
+            "confusion": {
+              "tp": 1.0,
+              "fp": 1.0,
+              "fn": 44.0,
+              "tn": 44.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/reference_frozen_fusion.json",
+            "pointer": "/by_language/en"
+          },
+          "language": "en",
+          "threshold": 0.5841977047354479
+        }
+      ],
+      "annotations_sha256": "c002fa9cc4334bfa1feca773515756dcb100d21854e2c2d356b91c8c220a0082"
+    },
+    {
+      "id": "rtx3060-stage3/pilot-adapted",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage",
+        "Ubuntu RU/EN 2010 (Qwen 1.5B)"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fit",
+          "split": "validation",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.8378378378378378,
+            "recall": 0.43055555555555564,
+            "f1": 0.5688073394495413,
+            "roc_auc": 0.7511574074074074,
+            "fpr": 0.08333333333333333,
+            "accuracy": 0.673611111111111,
+            "brier": 0.2013820669302608,
+            "confusion": {
+              "tp": 5.166666666666666,
+              "fp": 1.0,
+              "fn": 6.833333333333331,
+              "tn": 11.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/adapted/fusion_metrics.json",
+            "pointer": "/validation"
+          },
+          "threshold": 0.6911331388255877
+        },
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.8285714285714285,
+            "recall": 0.4027777777777778,
+            "f1": 0.5420560747663551,
+            "roc_auc": 0.7887731481481478,
+            "fpr": 0.08333333333333333,
+            "accuracy": 0.6597222222222222,
+            "brier": 0.18834287208296252,
+            "confusion": {
+              "tp": 4.833333333333333,
+              "fp": 1.0,
+              "fn": 7.166666666666665,
+              "tn": 11.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/adapted/fusion_metrics.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.6911331388255877
+        }
+      ],
+      "split_counts": {
+        "train": {
+          "samples": 172,
+          "groups": 46
+        },
+        "validation": {
+          "samples": 52,
+          "groups": 12
+        },
+        "test": {
+          "samples": 52,
+          "groups": 12
+        }
+      },
+      "dataset_sha256": "1f147789310522fdb21bb81194befdf05c2f407216a45c58557556b385d405ef",
+      "model_sha256": "79ea4ce47c52287f6e8337d6cfa5372fa061a967750686db658dd576309f28cf"
+    },
+    {
+      "id": "rtx3060-stage3/pilot-control",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fit",
+          "split": "validation",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.7073170731707317,
+            "recall": 0.40277777777777785,
+            "f1": 0.5132743362831859,
+            "roc_auc": 0.6666666666666666,
+            "fpr": 0.16666666666666666,
+            "accuracy": 0.6180555555555555,
+            "brier": 0.2173176628762669,
+            "confusion": {
+              "tp": 4.833333333333333,
+              "fp": 2.0,
+              "fn": 7.166666666666664,
+              "tn": 10.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/fusion_metrics.json",
+            "pointer": "/validation"
+          },
+          "threshold": 0.5841977047354479
+        },
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.75,
+            "recall": 0.3750000000000001,
+            "f1": 0.5000000000000002,
+            "roc_auc": 0.708912037037037,
+            "fpr": 0.125,
+            "accuracy": 0.625,
+            "brier": 0.2139333340114097,
+            "confusion": {
+              "tp": 4.5,
+              "fp": 1.5,
+              "fn": 7.499999999999997,
+              "tn": 10.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/fusion_metrics.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.5841977047354479
+        }
+      ],
+      "split_counts": {
+        "train": {
+          "samples": 172,
+          "groups": 46
+        },
+        "validation": {
+          "samples": 52,
+          "groups": 12
+        },
+        "test": {
+          "samples": 52,
+          "groups": 12
+        }
+      },
+      "dataset_sha256": "1f147789310522fdb21bb81194befdf05c2f407216a45c58557556b385d405ef",
+      "model_sha256": "a19834fe01846d5e6b3fc90a9dd4404bcbc2bc7e4e73d09ccef5041059959d08"
+    },
+    {
+      "id": "rtx3060-stage3/pilot-local-html",
+      "training_datasets": [
+        "Multilingual",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fit",
+          "split": "validation",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.7446808510638298,
+            "recall": 0.48611111111111116,
+            "f1": 0.5882352941176471,
+            "roc_auc": 0.714699074074074,
+            "fpr": 0.16666666666666666,
+            "accuracy": 0.6597222222222222,
+            "brier": 0.21380867594406758,
+            "confusion": {
+              "tp": 5.833333333333332,
+              "fp": 2.0,
+              "fn": 6.166666666666665,
+              "tn": 10.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/local/fusion_metrics.json",
+            "pointer": "/validation"
+          },
+          "threshold": 0.548854750963127
+        },
+        {
+          "dataset": "Fusion (held-out mail and attached images)",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.6582278481012658,
+            "recall": 0.7222222222222222,
+            "f1": 0.6887417218543045,
+            "roc_auc": 0.7682291666666666,
+            "fpr": 0.375,
+            "accuracy": 0.673611111111111,
+            "brier": 0.19855183672136004,
+            "confusion": {
+              "tp": 8.666666666666666,
+              "fp": 4.5,
+              "fn": 3.333333333333334,
+              "tn": 7.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/local/fusion_metrics.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.548854750963127
+        }
+      ],
+      "split_counts": {
+        "train": {
+          "samples": 172,
+          "groups": 46
+        },
+        "validation": {
+          "samples": 52,
+          "groups": 12
+        },
+        "test": {
+          "samples": 52,
+          "groups": 12
+        }
+      },
+      "dataset_sha256": "1f147789310522fdb21bb81194befdf05c2f407216a45c58557556b385d405ef",
+      "model_sha256": "b9bdcdcfb34e28f4e75659c6a707ad9c9e1bb77ae15252607c5bbe97a08bfb46"
+    }
+  ]
+}

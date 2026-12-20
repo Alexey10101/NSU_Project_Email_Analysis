@@ -1,0 +1,38 @@
+{
+  "total": 1941,
+  "subsets": {
+    "other": {
+      "n": 1,
+      "scored": 1,
+      "flagged": 1
+    },
+    "samples_gray": {
+      "n": 29,
+      "scored": 29,
+      "flagged": 9
+    },
+    "samples_prompt": {
+      "n": 1850,
+      "scored": 1850,
+      "flagged": 1850
+    },
+    "samples_spam": {
+      "n": 61,
+      "scored": 61,
+      "flagged": 20
+    }
+  },
+  "generated_methods": {
+    "paragraphs": 1849,
+    "weighted_paragraphs_image": 1
+  },
+  "generated_recall": 1.0,
+  "differences_from_baseline": {},
+  "learned_mode_spot_checks": {
+    "paragraphs": true,
+    "catboost": true,
+    "weighted_catboost_image": true,
+    "weighted_paragraphs_image": true
+  },
+  "note": "All overall decisions recomputed. Separate learned heads checked once per decision method."
+}

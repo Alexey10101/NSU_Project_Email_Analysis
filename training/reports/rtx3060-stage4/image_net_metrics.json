@@ -1,0 +1,54 @@
+{
+  "validation": {
+    "precision": 0.7924528301886793,
+    "recall": 0.7,
+    "f1": 0.743362831858407,
+    "roc_auc": 0.8091666666666667,
+    "fpr": 0.18333333333333332,
+    "accuracy": 0.7583333333333333,
+    "brier": 0.176202531545981,
+    "confusion": {
+      "tp": 42.0,
+      "fp": 11.0,
+      "fn": 18.0,
+      "tn": 49.0
+    }
+  },
+  "test": {
+    "precision": 0.7596153846153846,
+    "recall": 0.79,
+    "f1": 0.7745098039215687,
+    "roc_auc": 0.8503,
+    "fpr": 0.25,
+    "accuracy": 0.77,
+    "brier": 0.16114394786643568,
+    "confusion": {
+      "tp": 79.0,
+      "fp": 25.0,
+      "fn": 21.0,
+      "tn": 75.0
+    }
+  },
+  "counts": {
+    "train": 500,
+    "validation": 120,
+    "test": 200
+  },
+  "threshold": 0.6051979941030142,
+  "task": "image_net",
+  "dataset_sha256": "12395c7f955cf23739d51f9b9a3ae66987c06a7fa2045166a648e80adc314549",
+  "settings": {
+    "task": "image_net",
+    "model": "Z:\\DW1\\stage4\\combined\\image_net",
+    "revision": null,
+    "max_length": 256,
+    "batch_size": 16,
+    "accumulate": 1,
+    "epochs": 3,
+    "lr": 4e-05,
+    "seed": 42
+  },
+  "seconds": 13.6,
+  "model": "Z:\\DW1\\stage4\\combined\\image_net",
+  "meets_quality_target": false
+}

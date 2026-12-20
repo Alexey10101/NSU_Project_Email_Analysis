@@ -1,0 +1,117 @@
+{
+  "validation": {
+    "precision": 0.7567567567567568,
+    "recall": 0.6222222222222222,
+    "f1": 0.6829268292682927,
+    "roc_auc": 0.7887654320987655,
+    "fpr": 0.2,
+    "accuracy": 0.7111111111111111,
+    "brier": 0.1910758182578876,
+    "confusion": {
+      "tp": 56.0,
+      "fp": 18.0,
+      "fn": 34.0,
+      "tn": 72.0
+    }
+  },
+  "test": {
+    "precision": 0.7916666666666666,
+    "recall": 0.6333333333333333,
+    "f1": 0.7037037037037038,
+    "roc_auc": 0.8587654320987654,
+    "fpr": 0.16666666666666666,
+    "accuracy": 0.7333333333333333,
+    "brier": 0.1594727604414307,
+    "confusion": {
+      "tp": 57.0,
+      "fp": 15.0,
+      "fn": 33.0,
+      "tn": 75.0
+    }
+  },
+  "counts": {
+    "train": 840,
+    "validation": 180,
+    "test": 180
+  },
+  "threshold": 0.6326738127583369,
+  "by_language": {
+    "en": {
+      "count": 90,
+      "precision": 0.8275862068965517,
+      "recall": 0.5333333333333333,
+      "f1": 0.6486486486486487,
+      "roc_auc": 0.8617283950617284,
+      "fpr": 0.1111111111111111,
+      "accuracy": 0.7111111111111111,
+      "brier": 0.1606831916011351,
+      "confusion": {
+        "tp": 24.0,
+        "fp": 5.0,
+        "fn": 21.0,
+        "tn": 40.0
+      }
+    },
+    "ru": {
+      "count": 90,
+      "precision": 0.7674418604651163,
+      "recall": 0.7333333333333333,
+      "f1": 0.7499999999999999,
+      "roc_auc": 0.8725925925925926,
+      "fpr": 0.2222222222222222,
+      "accuracy": 0.7555555555555555,
+      "brier": 0.1582623292817263,
+      "confusion": {
+        "tp": 33.0,
+        "fp": 10.0,
+        "fn": 12.0,
+        "tn": 35.0
+      }
+    }
+  },
+  "by_source": {
+    "llmtrace_spans": {
+      "count": 180,
+      "precision": 0.7916666666666666,
+      "recall": 0.6333333333333333,
+      "f1": 0.7037037037037038,
+      "roc_auc": 0.8587654320987654,
+      "fpr": 0.16666666666666666,
+      "accuracy": 0.7333333333333333,
+      "brier": 0.1594727604414307,
+      "confusion": {
+        "tp": 57.0,
+        "fp": 15.0,
+        "fn": 33.0,
+        "tn": 75.0
+      }
+    }
+  },
+  "localization": {
+    "char_f1": 0.6416330080582991,
+    "char_precision": 0.7342340983804325,
+    "char_recall": 0.5697735650342285,
+    "confusion": {
+      "tp": 48690,
+      "fp": 17624,
+      "fn": 36765,
+      "tn": 161371
+    }
+  },
+  "task": "spans",
+  "dataset_sha256": "9922565033ef2213b95dac312444bab395b960da6cff02a3501fb8b991ea9465",
+  "settings": {
+    "task": "spans",
+    "model": "FacebookAI/xlm-roberta-base",
+    "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "max_length": 192,
+    "batch_size": 4,
+    "accumulate": 4,
+    "epochs": 3,
+    "lr": 2e-05,
+    "seed": 42
+  },
+  "seconds": 97.48,
+  "model": "FacebookAI/xlm-roberta-base",
+  "meets_quality_target": true
+}

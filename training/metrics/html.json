@@ -1,0 +1,1097 @@
+{
+  "schema_version": 1,
+  "model": "html",
+  "name": "HTML-классификатор",
+  "runs": [
+    {
+      "id": "legacy",
+      "training_datasets": [
+        "HTML_AI/data_v2"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fit",
+          "split": "validation",
+          "unit": "email",
+          "n": 29,
+          "groups": 10,
+          "metrics": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1": 0.5,
+            "roc_auc": 0.5625,
+            "fpr": 0.2,
+            "accuracy": 0.6,
+            "brier": 0.24319496258636425,
+            "confusion": {
+              "tp": 4.0,
+              "fp": 2.0,
+              "fn": 6.0,
+              "tn": 8.0
+            }
+          },
+          "source": {
+            "path": "training/reports/html_metrics.json",
+            "pointer": "/validation"
+          },
+          "threshold": 0.5294787934269655
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 33,
+          "groups": 11,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5867768595041323,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.24863633730296708,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 11.0,
+              "tn": 11.0
+            }
+          },
+          "source": {
+            "path": "training/reports/html_metrics.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.5294787934269655
+        }
+      ],
+      "split_counts": {
+        "train": {
+          "samples": 137,
+          "groups": 46
+        },
+        "validation": {
+          "samples": 29,
+          "groups": 10
+        },
+        "test": {
+          "samples": 33,
+          "groups": 11
+        }
+      },
+      "model_id": "f71b6277ec56851a43d1d8c9619ff7346867616a8e8c85f39d6925a53467afb1"
+    },
+    {
+      "id": "rtx3060-baseline",
+      "training_datasets": [
+        "HTML_AI/data_v2"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fit",
+          "split": "validation",
+          "unit": "email",
+          "n": 29,
+          "groups": 10,
+          "metrics": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1": 0.5,
+            "roc_auc": 0.5625,
+            "fpr": 0.2,
+            "accuracy": 0.6,
+            "brier": 0.24319496258636425,
+            "confusion": {
+              "tp": 4.0,
+              "fp": 2.0,
+              "fn": 6.0,
+              "tn": 8.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-baseline/html/html_metrics.json",
+            "pointer": "/validation"
+          },
+          "threshold": 0.5294787934269655
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 33,
+          "groups": 11,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5867768595041323,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.24863633730296708,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 11.0,
+              "tn": 11.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-baseline/html/html_metrics.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.5294787934269655
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "html-common",
+          "split": "test",
+          "unit": "email",
+          "n": 21,
+          "groups": 7,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5510204081632653,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.2508555677299927,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 7.0,
+              "tn": 7.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_common_benchmark.json",
+            "pointer": "/variants/baseline/historical_test/test"
+          }
+        },
+        {
+          "dataset": "PASTED/rendered-html",
+          "cohort": "html-common",
+          "split": "test",
+          "unit": "email",
+          "n": 200,
+          "groups": 100,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.4903,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.25369489473804935,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 100.0,
+              "tn": 100.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_common_benchmark.json",
+            "pointer": "/variants/baseline/pasted_rendered_test/test"
+          }
+        }
+      ],
+      "split_counts": {
+        "train": {
+          "samples": 137,
+          "groups": 46
+        },
+        "validation": {
+          "samples": 29,
+          "groups": 10
+        },
+        "test": {
+          "samples": 33,
+          "groups": 11
+        }
+      },
+      "model_id": "f71b6277ec56851a43d1d8c9619ff7346867616a8e8c85f39d6925a53467afb1"
+    },
+    {
+      "id": "rtx3060-stage2/features/all_features",
+      "training_datasets": [
+        "HTML_AI/data_v2",
+        "PASTED/rendered-html"
+      ],
+      "unit": "email",
+      "features": [
+        "tags_count",
+        "tables_count",
+        "inline_style_ratio",
+        "hidden_elements_count",
+        "comments_count",
+        "images_count",
+        "links_count",
+        "unique_domains_count",
+        "ip_links_count",
+        "tracking_links_count",
+        "url_mismatch_count",
+        "headers_count",
+        "received_count",
+        "has_mailer",
+        "has_list_unsubscribe",
+        "reply_to_mismatch",
+        "visible_word_count",
+        "visible_avg_sentence_len",
+        "visible_vocab_ttr",
+        "emphasis_ratio",
+        "text_tag_ratio"
+      ],
+      "evaluations": [
+        {
+          "dataset": "HTML_AI/data_v2 + PASTED/rendered-html",
+          "cohort": "html-feature-ablation",
+          "split": "validation",
+          "unit": "email",
+          "n": null,
+          "groups": null,
+          "metrics": {
+            "precision": 0.631578947368421,
+            "recall": 0.27906976744186046,
+            "f1": 0.3870967741935483,
+            "roc_auc": 0.5880543537047053,
+            "fpr": 0.16279069767441862,
+            "accuracy": 0.5581395348837209,
+            "brier": 0.24728379858694904,
+            "confusion": {
+              "tp": 24.0,
+              "fp": 14.0,
+              "fn": 62.0,
+              "tn": 72.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_feature_ablation.json",
+            "pointer": "/variants/all_features/validation"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "html-feature-ablation",
+          "split": "test",
+          "unit": "email",
+          "n": 21,
+          "groups": 7,
+          "metrics": {
+            "precision": 0.5555555555555556,
+            "recall": 0.35714285714285715,
+            "f1": 0.43478260869565216,
+            "roc_auc": 0.5102040816326531,
+            "fpr": 0.2857142857142857,
+            "accuracy": 0.5357142857142857,
+            "brier": 0.250974984407313,
+            "confusion": {
+              "tp": 2.5,
+              "fp": 2.0,
+              "fn": 4.5,
+              "tn": 5.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_feature_ablation.json",
+            "pointer": "/variants/all_features/historical/test"
+          }
+        },
+        {
+          "dataset": "PASTED/rendered-html",
+          "cohort": "html-feature-ablation",
+          "split": "test",
+          "unit": "email",
+          "n": 200,
+          "groups": 100,
+          "metrics": {
+            "precision": 0.6511627906976745,
+            "recall": 0.28,
+            "f1": 0.39160839160839167,
+            "roc_auc": 0.6023,
+            "fpr": 0.15,
+            "accuracy": 0.565,
+            "brier": 0.2468022559732873,
+            "confusion": {
+              "tp": 28.0,
+              "fp": 15.0,
+              "fn": 72.0,
+              "tn": 85.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_feature_ablation.json",
+            "pointer": "/variants/all_features/PASTED rendered/test"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rtx3060-stage2/features/without_links_and_headers",
+      "training_datasets": [
+        "HTML_AI/data_v2",
+        "PASTED/rendered-html"
+      ],
+      "unit": "email",
+      "features": [
+        "tags_count",
+        "tables_count",
+        "inline_style_ratio",
+        "hidden_elements_count",
+        "comments_count",
+        "images_count",
+        "visible_word_count",
+        "visible_avg_sentence_len",
+        "visible_vocab_ttr",
+        "emphasis_ratio",
+        "text_tag_ratio"
+      ],
+      "evaluations": [
+        {
+          "dataset": "HTML_AI/data_v2 + PASTED/rendered-html",
+          "cohort": "html-feature-ablation",
+          "split": "validation",
+          "unit": "email",
+          "n": null,
+          "groups": null,
+          "metrics": {
+            "precision": 0.631578947368421,
+            "recall": 0.27906976744186046,
+            "f1": 0.3870967741935483,
+            "roc_auc": 0.5869050838290968,
+            "fpr": 0.16279069767441862,
+            "accuracy": 0.5581395348837209,
+            "brier": 0.24727368281157822,
+            "confusion": {
+              "tp": 24.0,
+              "fp": 14.0,
+              "fn": 62.0,
+              "tn": 72.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_feature_ablation.json",
+            "pointer": "/variants/without_links_and_headers/validation"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "html-feature-ablation",
+          "split": "test",
+          "unit": "email",
+          "n": 21,
+          "groups": 7,
+          "metrics": {
+            "precision": 0.5,
+            "recall": 0.42857142857142855,
+            "f1": 0.4615384615384615,
+            "roc_auc": 0.5306122448979592,
+            "fpr": 0.42857142857142855,
+            "accuracy": 0.5,
+            "brier": 0.25107103629662375,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 3.0,
+              "fn": 4.0,
+              "tn": 4.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_feature_ablation.json",
+            "pointer": "/variants/without_links_and_headers/historical/test"
+          }
+        },
+        {
+          "dataset": "PASTED/rendered-html",
+          "cohort": "html-feature-ablation",
+          "split": "test",
+          "unit": "email",
+          "n": 200,
+          "groups": 100,
+          "metrics": {
+            "precision": 0.6511627906976745,
+            "recall": 0.28,
+            "f1": 0.39160839160839167,
+            "roc_auc": 0.6013,
+            "fpr": 0.15,
+            "accuracy": 0.565,
+            "brier": 0.246813222921916,
+            "confusion": {
+              "tp": 28.0,
+              "fp": 15.0,
+              "fn": 72.0,
+              "tn": 85.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_feature_ablation.json",
+            "pointer": "/variants/without_links_and_headers/PASTED rendered/test"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rtx3060-stage2/features/without_markup",
+      "training_datasets": [
+        "HTML_AI/data_v2",
+        "PASTED/rendered-html"
+      ],
+      "unit": "email",
+      "features": [
+        "links_count",
+        "unique_domains_count",
+        "ip_links_count",
+        "tracking_links_count",
+        "url_mismatch_count",
+        "headers_count",
+        "received_count",
+        "has_mailer",
+        "has_list_unsubscribe",
+        "reply_to_mismatch",
+        "visible_word_count",
+        "visible_avg_sentence_len",
+        "visible_vocab_ttr"
+      ],
+      "evaluations": [
+        {
+          "dataset": "HTML_AI/data_v2 + PASTED/rendered-html",
+          "cohort": "html-feature-ablation",
+          "split": "validation",
+          "unit": "email",
+          "n": null,
+          "groups": null,
+          "metrics": {
+            "precision": 0.575,
+            "recall": 0.26744186046511625,
+            "f1": 0.365079365079365,
+            "roc_auc": 0.5756489994591671,
+            "fpr": 0.19767441860465115,
+            "accuracy": 0.5348837209302325,
+            "brier": 0.2484694755060863,
+            "confusion": {
+              "tp": 23.0,
+              "fp": 17.0,
+              "fn": 63.0,
+              "tn": 69.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_feature_ablation.json",
+            "pointer": "/variants/without_markup/validation"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "html-feature-ablation",
+          "split": "test",
+          "unit": "email",
+          "n": 21,
+          "groups": 7,
+          "metrics": {
+            "precision": 0.5,
+            "recall": 0.42857142857142855,
+            "f1": 0.4615384615384615,
+            "roc_auc": 0.4897959183673469,
+            "fpr": 0.42857142857142855,
+            "accuracy": 0.5,
+            "brier": 0.25111112190204915,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 3.0,
+              "fn": 4.0,
+              "tn": 4.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_feature_ablation.json",
+            "pointer": "/variants/without_markup/historical/test"
+          }
+        },
+        {
+          "dataset": "PASTED/rendered-html",
+          "cohort": "html-feature-ablation",
+          "split": "test",
+          "unit": "email",
+          "n": 200,
+          "groups": 100,
+          "metrics": {
+            "precision": 0.6382978723404256,
+            "recall": 0.3,
+            "f1": 0.4081632653061224,
+            "roc_auc": 0.6025,
+            "fpr": 0.17,
+            "accuracy": 0.565,
+            "brier": 0.24766919468476872,
+            "confusion": {
+              "tp": 30.0,
+              "fp": 17.0,
+              "fn": 70.0,
+              "tn": 83.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_feature_ablation.json",
+            "pointer": "/variants/without_markup/PASTED rendered/test"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rtx3060-stage2/features/without_visible_text",
+      "training_datasets": [
+        "HTML_AI/data_v2",
+        "PASTED/rendered-html"
+      ],
+      "unit": "email",
+      "features": [
+        "tags_count",
+        "tables_count",
+        "inline_style_ratio",
+        "hidden_elements_count",
+        "comments_count",
+        "images_count",
+        "links_count",
+        "unique_domains_count",
+        "ip_links_count",
+        "tracking_links_count",
+        "url_mismatch_count",
+        "headers_count",
+        "received_count",
+        "has_mailer",
+        "has_list_unsubscribe",
+        "reply_to_mismatch",
+        "emphasis_ratio",
+        "text_tag_ratio"
+      ],
+      "evaluations": [
+        {
+          "dataset": "HTML_AI/data_v2 + PASTED/rendered-html",
+          "cohort": "html-feature-ablation",
+          "split": "validation",
+          "unit": "email",
+          "n": null,
+          "groups": null,
+          "metrics": {
+            "precision": 0.5294117647058824,
+            "recall": 0.20930232558139536,
+            "f1": 0.3,
+            "roc_auc": 0.5142306652244456,
+            "fpr": 0.18604651162790697,
+            "accuracy": 0.5116279069767442,
+            "brier": 0.24988985770397226,
+            "confusion": {
+              "tp": 18.0,
+              "fp": 16.0,
+              "fn": 68.0,
+              "tn": 70.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_feature_ablation.json",
+            "pointer": "/variants/without_visible_text/validation"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "html-feature-ablation",
+          "split": "test",
+          "unit": "email",
+          "n": 21,
+          "groups": 7,
+          "metrics": {
+            "precision": 0.5,
+            "recall": 0.42857142857142855,
+            "f1": 0.4615384615384615,
+            "roc_auc": 0.5459183673469388,
+            "fpr": 0.42857142857142855,
+            "accuracy": 0.5,
+            "brier": 0.24985840840533036,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 3.0,
+              "fn": 4.0,
+              "tn": 4.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_feature_ablation.json",
+            "pointer": "/variants/without_visible_text/historical/test"
+          }
+        },
+        {
+          "dataset": "PASTED/rendered-html",
+          "cohort": "html-feature-ablation",
+          "split": "test",
+          "unit": "email",
+          "n": 200,
+          "groups": 100,
+          "metrics": {
+            "precision": 0.5,
+            "recall": 0.11,
+            "f1": 0.18032786885245902,
+            "roc_auc": 0.50805,
+            "fpr": 0.11,
+            "accuracy": 0.5,
+            "brier": 0.2499931389787361,
+            "confusion": {
+              "tp": 11.0,
+              "fp": 11.0,
+              "fn": 89.0,
+              "tn": 89.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_feature_ablation.json",
+            "pointer": "/variants/without_visible_text/PASTED rendered/test"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rtx3060-stage2/historical",
+      "training_datasets": [
+        "HTML_AI/data_v2"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fit",
+          "split": "validation",
+          "unit": "email",
+          "n": 17,
+          "groups": 6,
+          "metrics": {
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1": 0.6,
+            "roc_auc": 0.6041666666666666,
+            "fpr": 0.16666666666666666,
+            "accuracy": 0.6666666666666666,
+            "brier": 0.23578798386313052,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 1.0,
+              "fn": 3.0,
+              "tn": 5.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_historical_fit.json",
+            "pointer": "/validation"
+          },
+          "threshold": 0.4943666618519901
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 21,
+          "groups": 7,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5510204081632653,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.2532540393784967,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 7.0,
+              "tn": 7.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_historical_fit.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.4943666618519901
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "html-common",
+          "split": "test",
+          "unit": "email",
+          "n": 21,
+          "groups": 7,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5510204081632653,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.2532540393784967,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 7.0,
+              "tn": 7.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_common_benchmark.json",
+            "pointer": "/variants/historical/historical_test/test"
+          }
+        },
+        {
+          "dataset": "PASTED/rendered-html",
+          "cohort": "html-common",
+          "split": "test",
+          "unit": "email",
+          "n": 200,
+          "groups": 100,
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.4799,
+            "fpr": 0.0,
+            "accuracy": 0.5,
+            "brier": 0.25429478699206437,
+            "confusion": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 100.0,
+              "tn": 100.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_common_benchmark.json",
+            "pointer": "/variants/historical/pasted_rendered_test/test"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "html-common",
+          "split": "validation",
+          "unit": "email",
+          "n": 17,
+          "groups": 6,
+          "metrics": {
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1": 0.6,
+            "roc_auc": 0.6041666666666666,
+            "fpr": 0.16666666666666666,
+            "accuracy": 0.6666666666666666,
+            "brier": 0.23578798386313052,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 1.0,
+              "fn": 3.0,
+              "tn": 5.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_common_benchmark.json",
+            "pointer": "/variants/historical/historical_validation/test"
+          }
+        }
+      ],
+      "split_counts": {
+        "train": {
+          "samples": 89,
+          "groups": 30
+        },
+        "validation": {
+          "samples": 17,
+          "groups": 6
+        },
+        "test": {
+          "samples": 21,
+          "groups": 7
+        }
+      },
+      "model_id": "1d57bab77d7b7d6ae532d2d029407f8924b7dbdd28b3a2452fd33638fa184222"
+    },
+    {
+      "id": "rtx3060-stage2/mixed",
+      "training_datasets": [
+        "HTML_AI/data_v2",
+        "PASTED/rendered-html"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "HTML_AI/data_v2 + PASTED/rendered-html",
+          "cohort": "fit",
+          "split": "validation",
+          "unit": "email",
+          "n": 177,
+          "groups": 86,
+          "metrics": {
+            "precision": 0.631578947368421,
+            "recall": 0.27906976744186046,
+            "f1": 0.3870967741935483,
+            "roc_auc": 0.5880543537047053,
+            "fpr": 0.16279069767441862,
+            "accuracy": 0.5581395348837209,
+            "brier": 0.24728379858694904,
+            "confusion": {
+              "tp": 24.0,
+              "fp": 14.0,
+              "fn": 62.0,
+              "tn": 72.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_mixed_fit.json",
+            "pointer": "/validation"
+          },
+          "threshold": 0.5171491746167911
+        },
+        {
+          "dataset": "HTML_AI/data_v2 + PASTED/rendered-html",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 221,
+          "groups": 107,
+          "metrics": {
+            "precision": 0.6421052631578947,
+            "recall": 0.2850467289719626,
+            "f1": 0.3948220064724919,
+            "roc_auc": 0.5943313826535068,
+            "fpr": 0.1588785046728972,
+            "accuracy": 0.5630841121495327,
+            "brier": 0.24707523820728897,
+            "confusion": {
+              "tp": 30.5,
+              "fp": 17.0,
+              "fn": 76.5,
+              "tn": 90.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_mixed_fit.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.5171491746167911
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "html-common",
+          "split": "test",
+          "unit": "email",
+          "n": 21,
+          "groups": 7,
+          "metrics": {
+            "precision": 0.5555555555555556,
+            "recall": 0.35714285714285715,
+            "f1": 0.43478260869565216,
+            "roc_auc": 0.5102040816326531,
+            "fpr": 0.2857142857142857,
+            "accuracy": 0.5357142857142857,
+            "brier": 0.250974984407313,
+            "confusion": {
+              "tp": 2.5,
+              "fp": 2.0,
+              "fn": 4.5,
+              "tn": 5.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_common_benchmark.json",
+            "pointer": "/variants/mixed/historical_test/test"
+          }
+        },
+        {
+          "dataset": "PASTED/rendered-html",
+          "cohort": "html-common",
+          "split": "test",
+          "unit": "email",
+          "n": 200,
+          "groups": 100,
+          "metrics": {
+            "precision": 0.6511627906976745,
+            "recall": 0.28,
+            "f1": 0.39160839160839167,
+            "roc_auc": 0.6023,
+            "fpr": 0.15,
+            "accuracy": 0.565,
+            "brier": 0.2468022559732873,
+            "confusion": {
+              "tp": 28.0,
+              "fp": 15.0,
+              "fn": 72.0,
+              "tn": 85.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_common_benchmark.json",
+            "pointer": "/variants/mixed/pasted_rendered_test/test"
+          }
+        },
+        {
+          "dataset": "HTML_AI/data_v2",
+          "cohort": "html-common",
+          "split": "validation",
+          "unit": "email",
+          "n": 17,
+          "groups": 6,
+          "metrics": {
+            "precision": 0.6,
+            "recall": 0.5,
+            "f1": 0.5454545454545454,
+            "roc_auc": 0.6180555555555556,
+            "fpr": 0.3333333333333333,
+            "accuracy": 0.5833333333333334,
+            "brier": 0.24591243995638287,
+            "confusion": {
+              "tp": 3.0,
+              "fp": 2.0,
+              "fn": 3.0,
+              "tn": 4.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage2/html_common_benchmark.json",
+            "pointer": "/variants/mixed/historical_validation/test"
+          }
+        }
+      ],
+      "split_counts": {
+        "train": {
+          "samples": 689,
+          "groups": 330
+        },
+        "validation": {
+          "samples": 177,
+          "groups": 86
+        },
+        "test": {
+          "samples": 221,
+          "groups": 107
+        }
+      },
+      "model_id": "073b8c32cde9871cc49887ff42a9f49fa43af8d6c3bc5d0d11c926405199e352"
+    },
+    {
+      "id": "rtx3060-stage3/local",
+      "training_datasets": [
+        "HTML_AI/data_v2"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "HTML_AI/data_v2 (historical test)",
+          "cohort": "fit",
+          "split": "validation",
+          "unit": "email",
+          "n": 17,
+          "groups": 6,
+          "metrics": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1": 0.8333333333333334,
+            "roc_auc": 0.8611111111111112,
+            "fpr": 0.16666666666666666,
+            "accuracy": 0.8333333333333334,
+            "brier": 0.15682682284621285,
+            "confusion": {
+              "tp": 5.0,
+              "fp": 1.0,
+              "fn": 1.0,
+              "tn": 5.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/html_local.json",
+            "pointer": "/validation"
+          },
+          "threshold": 0.28911835931287605
+        },
+        {
+          "dataset": "HTML_AI/data_v2 (historical test)",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 21,
+          "groups": 7,
+          "metrics": {
+            "precision": 0.8,
+            "recall": 0.5714285714285714,
+            "f1": 0.6666666666666666,
+            "roc_auc": 0.7857142857142857,
+            "fpr": 0.14285714285714285,
+            "accuracy": 0.7142857142857143,
+            "brier": 0.1830287676379226,
+            "confusion": {
+              "tp": 4.0,
+              "fp": 1.0,
+              "fn": 3.0,
+              "tn": 6.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/html_local.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.28911835931287605
+        }
+      ],
+      "split_counts": {
+        "train": {
+          "samples": 89,
+          "groups": 30
+        },
+        "validation": {
+          "samples": 17,
+          "groups": 6
+        },
+        "test": {
+          "samples": 21,
+          "groups": 7
+        }
+      },
+      "dataset_sha256": "e656e82362cde801f5ba9bf38f9157a7bc4139186ca8a5dc43ec6c3f21577dd7"
+    },
+    {
+      "id": "rtx3060-stage3/local-reserve",
+      "training_datasets": [
+        "HTML_AI/data_v2"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "HTML_AI/data_v2 (fusion reserve)",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 72,
+          "groups": 24,
+          "metrics": {
+            "precision": 0.6551724137931034,
+            "recall": 0.7916666666666666,
+            "f1": 0.7169811320754716,
+            "roc_auc": 0.7756076388888888,
+            "fpr": 0.4166666666666667,
+            "accuracy": 0.6875,
+            "brier": 0.19986819416101184,
+            "confusion": {
+              "tp": 19.0,
+              "fp": 10.0,
+              "fn": 5.0,
+              "tn": 14.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage3/html_reserve.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.28911835931287605
+        }
+      ],
+      "dataset_sha256": "e656e82362cde801f5ba9bf38f9157a7bc4139186ca8a5dc43ec6c3f21577dd7"
+    }
+  ]
+}

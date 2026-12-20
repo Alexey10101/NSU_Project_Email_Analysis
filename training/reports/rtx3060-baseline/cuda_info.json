@@ -1,0 +1,14 @@
+{
+  "python": "3.13.7",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "vram_mib": 12287,
+  "compute_capability": [
+    8,
+    6
+  ],
+  "cuda_matrix_test": "passed"
+}

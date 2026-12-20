@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "model": "mail-policy",
+  "name": "Сводная оценка письма по типам правок",
+  "runs": [
+    {
+      "id": "rtx3060-stage4/case1",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Кейс_1 samples_prompt",
+          "cohort": "positive-controls",
+          "split": "test",
+          "unit": "email",
+          "n": 1850,
+          "groups": null,
+          "metrics": {
+            "recall": 0.053513513513513515,
+            "confusion": {
+              "tp": 99,
+              "fn": 1751
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage4/case.json",
+            "pointer": "/subsets/samples_prompt"
+          }
+        }
+      ],
+      "calibration_datasets": [
+        "Ubuntu RU/EN 2009 controls",
+        "Ubuntu RU/EN April 2010",
+        "Stage2 fusion validation",
+        "Tiny-GenImage reserve validation"
+      ]
+    },
+    {
+      "id": "rtx3060-stage4/mail_policy",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Humanual-Email (Enron, negatives)",
+          "cohort": "negative-controls",
+          "split": "test",
+          "unit": "email",
+          "n": 230,
+          "groups": null,
+          "metrics": {
+            "fpr": 0.20434782608695654,
+            "confusion": {
+              "fp": 47,
+              "tn": 183
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage4/business_controls.json",
+            "pointer": "/evaluations/mail_policy"
+          },
+          "threshold": 0.603095
+        }
+      ]
+    },
+    {
+      "id": "rtx3060-stage4/mixed",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Ubuntu RU/EN Aug–Sep 2010, mixed synthetic mail",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 356,
+          "groups": 178,
+          "metrics": {
+            "precision": 0.8129496402877698,
+            "recall": 0.6348314606741573,
+            "f1": 0.7129337539432177,
+            "roc_auc": 0.8229390228506501,
+            "fpr": 0.14606741573033707,
+            "accuracy": 0.7443820224719101,
+            "brier": 0.18018651298743393,
+            "confusion": {
+              "tp": 113.0,
+              "fp": 26.0,
+              "fn": 65.0,
+              "tn": 152.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage4/mixed.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.5
+        },
+        {
+          "dataset": "Ubuntu RU/EN Aug–Sep 2010, mixed synthetic mail",
+          "cohort": "html_text",
+          "split": "test",
+          "unit": "email",
+          "n": 118,
+          "groups": 59,
+          "metrics": {
+            "precision": 0.8936170212765957,
+            "recall": 0.711864406779661,
+            "f1": 0.7924528301886792,
+            "roc_auc": 0.8876759551852916,
+            "fpr": 0.0847457627118644,
+            "accuracy": 0.8135593220338984,
+            "brier": 0.1500291960207782,
+            "confusion": {
+              "tp": 42.0,
+              "fp": 5.0,
+              "fn": 17.0,
+              "tn": 54.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage4/mixed.json",
+            "pointer": "/by_kind/html_text"
+          },
+          "threshold": 0.5
+        },
+        {
+          "dataset": "Ubuntu RU/EN Aug–Sep 2010, mixed synthetic mail",
+          "cohort": "image_only",
+          "split": "test",
+          "unit": "email",
+          "n": 118,
+          "groups": 59,
+          "metrics": {
+            "precision": 0.7391304347826086,
+            "recall": 0.576271186440678,
+            "f1": 0.6476190476190476,
+            "roc_auc": 0.7678827923010629,
+            "fpr": 0.2033898305084746,
+            "accuracy": 0.6864406779661016,
+            "brier": 0.20329857953684602,
+            "confusion": {
+              "tp": 34.0,
+              "fp": 12.0,
+              "fn": 25.0,
+              "tn": 47.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage4/mixed.json",
+            "pointer": "/by_kind/image_only"
+          },
+          "threshold": 0.5
+        },
+        {
+          "dataset": "Ubuntu RU/EN Aug–Sep 2010, mixed synthetic mail",
+          "cohort": "plain",
+          "split": "test",
+          "unit": "email",
+          "n": 120,
+          "groups": 60,
+          "metrics": {
+            "precision": 0.8043478260869565,
+            "recall": 0.6166666666666667,
+            "f1": 0.6981132075471699,
+            "roc_auc": 0.8141666666666667,
+            "fpr": 0.15,
+            "accuracy": 0.7333333333333333,
+            "brier": 0.18711434256439016,
+            "confusion": {
+              "tp": 37.0,
+              "fp": 9.0,
+              "fn": 23.0,
+              "tn": 51.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage4/mixed.json",
+            "pointer": "/by_kind/plain"
+          },
+          "threshold": 0.5
+        },
+        {
+          "dataset": "Ubuntu RU/EN Aug–Sep 2010, mixed synthetic mail",
+          "cohort": "by-language",
+          "split": "test",
+          "unit": "email",
+          "n": 240,
+          "groups": 120,
+          "metrics": {
+            "precision": 0.797979797979798,
+            "recall": 0.6583333333333333,
+            "f1": 0.7214611872146119,
+            "roc_auc": 0.8286111111111111,
+            "fpr": 0.16666666666666666,
+            "accuracy": 0.7458333333333333,
+            "brier": 0.17587776353438014,
+            "confusion": {
+              "tp": 79.0,
+              "fp": 20.0,
+              "fn": 41.0,
+              "tn": 100.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage4/mixed.json",
+            "pointer": "/by_language/en"
+          },
+          "language": "en",
+          "threshold": 0.5
+        },
+        {
+          "dataset": "Ubuntu RU/EN Aug–Sep 2010, mixed synthetic mail",
+          "cohort": "by-language",
+          "split": "test",
+          "unit": "email",
+          "n": 116,
+          "groups": 58,
+          "metrics": {
+            "precision": 0.85,
+            "recall": 0.5862068965517241,
+            "f1": 0.6938775510204082,
+            "roc_auc": 0.812128418549346,
+            "fpr": 0.10344827586206896,
+            "accuracy": 0.7413793103448276,
+            "brier": 0.1891011670282348,
+            "confusion": {
+              "tp": 34.0,
+              "fp": 6.0,
+              "fn": 24.0,
+              "tn": 52.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage4/mixed.json",
+            "pointer": "/by_language/ru"
+          },
+          "language": "ru",
+          "threshold": 0.5
+        }
+      ],
+      "calibration_datasets": [
+        "Ubuntu RU/EN 2009 controls",
+        "Ubuntu RU/EN April 2010",
+        "Stage2 fusion validation",
+        "Tiny-GenImage reserve validation"
+      ]
+    },
+    {
+      "id": "rtx3060-stage4/pilot",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Stage2 mixed pilot",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 52,
+          "groups": 12,
+          "metrics": {
+            "precision": 0.732142857142857,
+            "recall": 0.5694444444444444,
+            "f1": 0.640625,
+            "roc_auc": 0.8015046296296294,
+            "fpr": 0.20833333333333334,
+            "accuracy": 0.6805555555555555,
+            "brier": 0.18470774577006624,
+            "confusion": {
+              "tp": 6.833333333333331,
+              "fp": 2.5,
+              "fn": 5.166666666666666,
+              "tn": 9.5
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage4/pilot.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.5
+        }
+      ],
+      "calibration_datasets": [
+        "Ubuntu RU/EN 2009 controls",
+        "Ubuntu RU/EN April 2010",
+        "Stage2 fusion validation",
+        "Tiny-GenImage reserve validation"
+      ]
+    },
+    {
+      "id": "rtx3060-stage4/text",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "unit": "email",
+      "evaluations": [
+        {
+          "dataset": "Ubuntu RU/EN Aug–Sep 2010",
+          "cohort": "fit",
+          "split": "test",
+          "unit": "email",
+          "n": 356,
+          "groups": 178,
+          "metrics": {
+            "precision": 0.8367346938775511,
+            "recall": 0.6910112359550562,
+            "f1": 0.7569230769230769,
+            "roc_auc": 0.854453351849514,
+            "fpr": 0.1348314606741573,
+            "accuracy": 0.7780898876404494,
+            "brier": 0.1596570440445962,
+            "confusion": {
+              "tp": 123.0,
+              "fp": 24.0,
+              "fn": 55.0,
+              "tn": 154.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage4/text.json",
+            "pointer": "/test"
+          },
+          "threshold": 0.5,
+          "localization": {
+            "char_f1": 0.6823244552058111,
+            "char_precision": 0.737696335078534,
+            "char_recall": 0.6346846846846846,
+            "confusion": {
+              "tp": 15499,
+              "fp": 5511,
+              "fn": 8921,
+              "tn": 144971
+            }
+          }
+        },
+        {
+          "dataset": "Ubuntu RU/EN Aug–Sep 2010",
+          "cohort": "by-language",
+          "split": "test",
+          "unit": "email",
+          "n": 240,
+          "groups": 120,
+          "metrics": {
+            "precision": 0.8348623853211009,
+            "recall": 0.7583333333333333,
+            "f1": 0.7947598253275109,
+            "roc_auc": 0.8832638888888888,
+            "fpr": 0.15,
+            "accuracy": 0.8041666666666667,
+            "brier": 0.13786595466555063,
+            "confusion": {
+              "tp": 91.0,
+              "fp": 18.0,
+              "fn": 29.0,
+              "tn": 102.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage4/text.json",
+            "pointer": "/by_language/en"
+          },
+          "language": "en",
+          "threshold": 0.5,
+          "localization": {
+            "char_f1": 0.7172870597164246,
+            "char_precision": 0.7732242469319449,
+            "char_recall": 0.6688971818298803,
+            "confusion": {
+              "tp": 10396,
+              "fp": 3049,
+              "fn": 5146,
+              "tn": 105148
+            }
+          }
+        },
+        {
+          "dataset": "Ubuntu RU/EN Aug–Sep 2010",
+          "cohort": "by-language",
+          "split": "test",
+          "unit": "email",
+          "n": 116,
+          "groups": 58,
+          "metrics": {
+            "precision": 0.8421052631578947,
+            "recall": 0.5517241379310345,
+            "f1": 0.6666666666666666,
+            "roc_auc": 0.7947384066587396,
+            "fpr": 0.10344827586206896,
+            "accuracy": 0.7241379310344828,
+            "brier": 0.2047420565529664,
+            "confusion": {
+              "tp": 32.0,
+              "fp": 6.0,
+              "fn": 26.0,
+              "tn": 52.0
+            }
+          },
+          "source": {
+            "path": "training/reports/rtx3060-stage4/text.json",
+            "pointer": "/by_language/ru"
+          },
+          "language": "ru",
+          "threshold": 0.5,
+          "localization": {
+            "char_f1": 0.6206896551724138,
+            "char_precision": 0.6745538664904164,
+            "char_recall": 0.5747916197341744,
+            "confusion": {
+              "tp": 5103,
+              "fp": 2462,
+              "fn": 3775,
+              "tn": 39823
+            }
+          }
+        }
+      ],
+      "calibration_datasets": [
+        "Ubuntu RU/EN 2009 controls",
+        "Ubuntu RU/EN April 2010",
+        "Stage2 fusion validation",
+        "Tiny-GenImage reserve validation"
+      ]
+    }
+  ]
+}

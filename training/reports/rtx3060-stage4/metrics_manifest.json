@@ -1,0 +1,347 @@
+{
+  "models": [
+    {
+      "model": "mail-policy",
+      "variant": "text",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "test_dataset": "Ubuntu RU/EN Aug–Sep 2010",
+      "unit": "email",
+      "report": "text.json",
+      "language_slices": true,
+      "kind_slices": false,
+      "calibration_datasets": [
+        "Ubuntu RU/EN 2009 controls",
+        "Ubuntu RU/EN April 2010",
+        "Stage2 fusion validation",
+        "Tiny-GenImage reserve validation"
+      ]
+    },
+    {
+      "model": "mail-policy",
+      "variant": "mixed",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "test_dataset": "Ubuntu RU/EN Aug–Sep 2010, mixed synthetic mail",
+      "unit": "email",
+      "report": "mixed.json",
+      "language_slices": true,
+      "kind_slices": true,
+      "calibration_datasets": [
+        "Ubuntu RU/EN 2009 controls",
+        "Ubuntu RU/EN April 2010",
+        "Stage2 fusion validation",
+        "Tiny-GenImage reserve validation"
+      ]
+    },
+    {
+      "model": "mail-policy",
+      "variant": "pilot",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "test_dataset": "Stage2 mixed pilot",
+      "unit": "email",
+      "report": "pilot.json",
+      "language_slices": false,
+      "kind_slices": false,
+      "calibration_datasets": [
+        "Ubuntu RU/EN 2009 controls",
+        "Ubuntu RU/EN April 2010",
+        "Stage2 fusion validation",
+        "Tiny-GenImage reserve validation"
+      ]
+    },
+    {
+      "model": "xlmr-classification",
+      "variant": "before-seq",
+      "training_datasets": [
+        "LLMTrace Classification",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010"
+      ],
+      "test_dataset": "SeqXGPT document-level",
+      "unit": "document",
+      "report": "seq_before.json"
+    },
+    {
+      "model": "xlmr-classification",
+      "variant": "seq",
+      "training_datasets": [
+        "LLMTrace Classification",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "SeqXGPT"
+      ],
+      "test_dataset": "SeqXGPT document-level",
+      "unit": "document",
+      "report": "multilingual_metrics.json"
+    },
+    {
+      "model": "mail-policy",
+      "variant": "mail_policy",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "test_dataset": "Humanual-Email (Enron, negatives)",
+      "unit": "email",
+      "report": "business_controls.json",
+      "negative_controls": "mail_policy"
+    },
+    {
+      "model": "xlmr-classification",
+      "variant": "classifier_before",
+      "training_datasets": [
+        "LLMTrace Classification",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010"
+      ],
+      "test_dataset": "Humanual-Email (Enron, negatives)",
+      "unit": "email",
+      "report": "business_controls.json",
+      "negative_controls": "classifier_before"
+    },
+    {
+      "model": "xlmr-classification",
+      "variant": "classifier_after",
+      "training_datasets": [
+        "LLMTrace Classification",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "SeqXGPT"
+      ],
+      "test_dataset": "Humanual-Email (Enron, negatives)",
+      "unit": "email",
+      "report": "business_controls.json",
+      "negative_controls": "classifier_after"
+    },
+    {
+      "model": "resnet18",
+      "variant": "image_test",
+      "training_datasets": [
+        "Tiny-GenImage"
+      ],
+      "test_dataset": "Tiny-GenImage independent reserve 220",
+      "unit": "image",
+      "report": "image_test.json"
+    },
+    {
+      "model": "resnet18",
+      "variant": "vision_before",
+      "training_datasets": [
+        "Tiny-GenImage"
+      ],
+      "test_dataset": "Tiny-GenImage extra 200",
+      "unit": "image",
+      "report": "vision_before.json"
+    },
+    {
+      "model": "resnet18",
+      "variant": "image_net_metrics",
+      "training_datasets": [
+        "Tiny-GenImage",
+        "Tiny-GenImage extra 500"
+      ],
+      "test_dataset": "Tiny-GenImage extra 200",
+      "unit": "image",
+      "report": "image_net_metrics.json"
+    },
+    {
+      "model": "resnet18",
+      "variant": "vision_conservative",
+      "training_datasets": [
+        "Tiny-GenImage",
+        "Tiny-GenImage extra 500"
+      ],
+      "test_dataset": "Tiny-GenImage extra 200",
+      "unit": "image",
+      "report": "vision_conservative.json"
+    },
+    {
+      "model": "mail-policy",
+      "variant": "case1",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "HTML_AI/data_v2",
+        "Tiny-GenImage"
+      ],
+      "test_dataset": "Кейс_1 samples_prompt",
+      "unit": "email",
+      "report": "case.json",
+      "language_slices": false,
+      "kind_slices": false,
+      "calibration_datasets": [
+        "Ubuntu RU/EN 2009 controls",
+        "Ubuntu RU/EN April 2010",
+        "Stage2 fusion validation",
+        "Tiny-GenImage reserve validation"
+      ],
+      "positive_controls": "samples_prompt"
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "business_frozen",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010"
+      ],
+      "unit": "email",
+      "test_dataset": "Humanual-Email EN paired test, disjoint authors",
+      "report": "business_frozen.json",
+      "calibration_datasets": [
+        "Ubuntu RU/EN July profile (April validation, 2009 controls)"
+      ]
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "spans_metrics",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "Humanual-Email EN with local Qwen edits"
+      ],
+      "unit": "email",
+      "test_dataset": "Humanual-Email EN paired test, disjoint authors",
+      "report": "spans_metrics.json",
+      "calibration_datasets": [
+        "Humanual-Email paired validation"
+      ]
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "business_combined",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010"
+      ],
+      "unit": "email",
+      "test_dataset": "Humanual-Email EN paired test, disjoint authors",
+      "report": "business_combined.json",
+      "calibration_datasets": [
+        "Humanual-Email paired validation"
+      ]
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "business_business",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "Humanual-Email EN with local Qwen edits"
+      ],
+      "unit": "email",
+      "test_dataset": "Humanual-Email EN paired test, disjoint authors",
+      "report": "business_business.json",
+      "calibration_datasets": [
+        "Humanual-Email paired validation"
+      ]
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "transfer_combined",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010"
+      ],
+      "unit": "email",
+      "test_dataset": "Ubuntu RU/EN Aug–Sep 2010",
+      "report": "transfer_combined.json",
+      "calibration_datasets": [
+        "Humanual-Email paired validation"
+      ],
+      "language_slices": true
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "transfer_business",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "Humanual-Email EN with local Qwen edits"
+      ],
+      "unit": "email",
+      "test_dataset": "Ubuntu RU/EN Aug–Sep 2010",
+      "report": "transfer_business.json",
+      "calibration_datasets": [
+        "Humanual-Email paired validation"
+      ],
+      "language_slices": true
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "transfer_controls-combined",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010"
+      ],
+      "unit": "email",
+      "test_dataset": "Humanual-Email (Enron, negatives)",
+      "report": "transfer_controls.json",
+      "calibration_datasets": [
+        "Humanual-Email paired validation"
+      ],
+      "negative_controls": "combined"
+    },
+    {
+      "model": "xlmr-localization",
+      "variant": "transfer_controls-business",
+      "training_datasets": [
+        "LLMTrace Detection",
+        "PASTED",
+        "Multilingual",
+        "Ubuntu RU/EN 2010",
+        "Humanual-Email EN with local Qwen edits"
+      ],
+      "unit": "email",
+      "test_dataset": "Humanual-Email (Enron, negatives)",
+      "report": "transfer_controls.json",
+      "calibration_datasets": [
+        "Humanual-Email paired validation"
+      ],
+      "negative_controls": "business"
+    }
+  ]
+}

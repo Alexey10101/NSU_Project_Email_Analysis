@@ -1,0 +1,36 @@
+{
+  "total": 1941,
+  "subsets": {
+    "other": {
+      "n": 1,
+      "scored": 1,
+      "flagged": 0,
+      "errors": 0
+    },
+    "samples_gray": {
+      "n": 29,
+      "scored": 29,
+      "flagged": 7,
+      "errors": 0
+    },
+    "samples_prompt": {
+      "n": 1850,
+      "scored": 1850,
+      "flagged": 99,
+      "errors": 0
+    },
+    "samples_spam": {
+      "n": 61,
+      "scored": 61,
+      "flagged": 37,
+      "errors": 0
+    }
+  },
+  "model_id": "3afdaa4759e3647fd40ad001c9fc3f44376228e57a4353529d885550bfdfb8a6",
+  "generated_methods": {
+    "mail_policy": 1850
+  },
+  "generated_recall": 0.053513513513513515,
+  "used_for_training": false,
+  "note": "Only samples_prompt used as labeled positives. No verified negatives."
+}

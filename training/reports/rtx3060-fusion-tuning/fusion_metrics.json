@@ -1,0 +1,150 @@
+{
+  "selected": "depth3",
+  "validation": {
+    "precision": 0.7073170731707317,
+    "recall": 0.40277777777777785,
+    "f1": 0.5132743362831859,
+    "roc_auc": 0.6666666666666666,
+    "fpr": 0.16666666666666666,
+    "accuracy": 0.6180555555555555,
+    "brier": 0.21731766287626686,
+    "confusion": {
+      "tp": 4.833333333333333,
+      "fp": 2.0,
+      "fn": 7.166666666666664,
+      "tn": 10.0
+    }
+  },
+  "test": {
+    "precision": 0.75,
+    "recall": 0.3750000000000001,
+    "f1": 0.5000000000000002,
+    "roc_auc": 0.708912037037037,
+    "fpr": 0.125,
+    "accuracy": 0.625,
+    "brier": 0.2139333340114097,
+    "confusion": {
+      "tp": 4.5,
+      "fp": 1.5,
+      "fn": 7.499999999999997,
+      "tn": 10.5
+    }
+  },
+  "threshold": 0.5841977047354479,
+  "splits": {
+    "train": {
+      "emails": 172,
+      "groups": 46
+    },
+    "validation": {
+      "emails": 52,
+      "groups": 12
+    },
+    "test": {
+      "emails": 52,
+      "groups": 12
+    }
+  },
+  "reused_test_from": "rtx3060-stage2",
+  "candidates": {
+    "stage2-recipe": {
+      "settings": {
+        "iterations": 300,
+        "depth": 4,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 3
+      },
+      "evaluation": {
+        "precision": 0.7073170731707317,
+        "recall": 0.4027777777777778,
+        "f1": 0.5132743362831858,
+        "roc_auc": 0.646412037037037,
+        "fpr": 0.16666666666666666,
+        "accuracy": 0.6180555555555555,
+        "brier": 0.22635737223464636,
+        "confusion": {
+          "tp": 4.833333333333333,
+          "fp": 2.0,
+          "fn": 7.166666666666665,
+          "tn": 10.0
+        }
+      },
+      "threshold": 0.593447757818937
+    },
+    "depth2": {
+      "settings": {
+        "iterations": 200,
+        "depth": 2,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 8
+      },
+      "evaluation": {
+        "precision": 0.8064516129032259,
+        "recall": 0.3472222222222224,
+        "f1": 0.48543689320388367,
+        "roc_auc": 0.6733217592592592,
+        "fpr": 0.08333333333333333,
+        "accuracy": 0.6319444444444445,
+        "brier": 0.21663434928147027,
+        "confusion": {
+          "tp": 4.166666666666667,
+          "fp": 1.0,
+          "fn": 7.83333333333333,
+          "tn": 11.0
+        }
+      },
+      "threshold": 0.5823480032217733
+    },
+    "depth3": {
+      "settings": {
+        "iterations": 200,
+        "depth": 3,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 8
+      },
+      "evaluation": {
+        "precision": 0.7073170731707317,
+        "recall": 0.40277777777777785,
+        "f1": 0.5132743362831859,
+        "roc_auc": 0.6666666666666666,
+        "fpr": 0.16666666666666666,
+        "accuracy": 0.6180555555555555,
+        "brier": 0.21731766287626686,
+        "confusion": {
+          "tp": 4.833333333333333,
+          "fp": 2.0,
+          "fn": 7.166666666666664,
+          "tn": 10.0
+        }
+      },
+      "threshold": 0.5841977047354479
+    },
+    "depth4-regularized": {
+      "settings": {
+        "iterations": 200,
+        "depth": 4,
+        "learning_rate": 0.035,
+        "l2_leaf_reg": 12
+      },
+      "evaluation": {
+        "precision": 0.6756756756756757,
+        "recall": 0.3472222222222224,
+        "f1": 0.4587155963302754,
+        "roc_auc": 0.6857638888888888,
+        "fpr": 0.16666666666666666,
+        "accuracy": 0.5902777777777778,
+        "brier": 0.21434053254367794,
+        "confusion": {
+          "tp": 4.166666666666667,
+          "fp": 2.0,
+          "fn": 7.83333333333333,
+          "tn": 10.0
+        }
+      },
+      "threshold": 0.577264456081339
+    }
+  },
+  "artifact_prediction_max_delta": 6.661338147750939e-16,
+  "metric_selection": "F1 on validation, then ROC-AUC, then lower FPR; FPR limit 0.20",
+  "passes_thresholds": false
+}

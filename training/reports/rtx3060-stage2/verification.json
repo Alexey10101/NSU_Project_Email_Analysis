@@ -1,0 +1,30 @@
+{
+  "checkpoints": {
+    "multilingual": {
+      "epochs": 2,
+      "steps": 308,
+      "bytes": 3336810819
+    },
+    "spans": {
+      "epochs": 2,
+      "steps": 308,
+      "bytes": 3329721139
+    }
+  },
+  "fusion_test_groups": 12,
+  "fusion_test_n": 52,
+  "model_groups_disjoint": true,
+  "fusion_fingerprint_valid": true,
+  "fusion_inference": {
+    "method": "fusion_catboost",
+    "blocks": [
+      "catboost",
+      "fast",
+      "multilingual",
+      "spans",
+      "image",
+      "image_net"
+    ]
+  },
+  "metrics_rows": 86
+}

@@ -1,0 +1,54 @@
+{
+  "validation": {
+    "precision": 0.7884615384615384,
+    "recall": 0.7068965517241379,
+    "f1": 0.7454545454545455,
+    "roc_auc": 0.8109393579072532,
+    "fpr": 0.1896551724137931,
+    "accuracy": 0.7586206896551724,
+    "brier": 0.17866936755238227,
+    "confusion": {
+      "tp": 41.0,
+      "fp": 11.0,
+      "fn": 17.0,
+      "tn": 47.0
+    }
+  },
+  "test": {
+    "precision": 0.8043478260869565,
+    "recall": 0.6379310344827587,
+    "f1": 0.7115384615384616,
+    "roc_auc": 0.8368014268727705,
+    "fpr": 0.15517241379310345,
+    "accuracy": 0.7413793103448276,
+    "brier": 0.16833906569566787,
+    "confusion": {
+      "tp": 37.0,
+      "fp": 9.0,
+      "fn": 21.0,
+      "tn": 49.0
+    }
+  },
+  "counts": {
+    "train": 776,
+    "validation": 116,
+    "test": 116
+  },
+  "threshold": 0.5549994846479936,
+  "task": "image_net",
+  "dataset_sha256": "3e0ba4d9447d414cb3660b732ef5f5a8064737cbf0063b2a44ffd8f16f1c88c4",
+  "settings": {
+    "task": "image_net",
+    "model": "FacebookAI/xlm-roberta-base",
+    "revision": null,
+    "max_length": 256,
+    "batch_size": 16,
+    "accumulate": 1,
+    "epochs": 5,
+    "lr": 0.0001,
+    "seed": 42
+  },
+  "seconds": 34.78,
+  "model": "torchvision/resnet18-IMAGENET1K_V1",
+  "meets_quality_target": true
+}

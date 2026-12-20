@@ -1,0 +1,26 @@
+{
+  "thresholds": {
+    "ru": 0.7002,
+    "en": 0.603095
+  },
+  "controls": {
+    "ru": {
+      "n": 200,
+      "fpr": 0.145
+    },
+    "en": {
+      "n": 300,
+      "fpr": 0.14666666666666667
+    }
+  },
+  "sha256": {
+    "metadata.json": "8fd886bdb0994e66a3dcaa2ea967a5d11622f27c27f00f0d9bc6c6a663f4847c",
+    "model.safetensors": "558367b47299a2d8aa190f99969292ab7a4c76ea80691b9ff7b53a5af374d7e1",
+    "tokenizer.json": "aba13223be0d39efee39c791e9e78b6cf98e4508feef856226d40dd689c26441",
+    "tokenizer_config.json": "1580e92a2ceb4e2cdcfc78872416ba1a85f9527ca0b0d9a31cdbff870e9fc662"
+  },
+  "controls_sha256": "71e5ffc78ab8aa4120206163bf41037d38cad615835f5395925575c673c247b6",
+  "quantile": 0.85,
+  "scope": "RU/EN plain mail only",
+  "calibration_positives": 0
+}

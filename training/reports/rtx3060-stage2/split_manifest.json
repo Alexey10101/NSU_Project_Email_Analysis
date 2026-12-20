@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "pasted_caps": {
+    "train": 750,
+    "validation": 180,
+    "test": 838
+  },
+  "raw_hash_disjoint": true,
+  "case_1_used": false,
+  "subsets": {
+    "pasted": {
+      "train": 750,
+      "validation": 180,
+      "test": 838
+    },
+    "multilingual": {
+      "train": 56,
+      "validation": 14,
+      "test": 15
+    },
+    "html_legacy": {
+      "train": 30,
+      "validation": 6,
+      "test": 7
+    },
+    "fusion": {
+      "train": 46,
+      "validation": 12,
+      "test": 12
+    }
+  },
+  "fusion_attached_images": {
+    "train": 64,
+    "validation": 24,
+    "test": 24
+  },
+  "annotation_sha256": {
+    "pasted": "1c58ab98d09290c6bb2d249ba3bb32871550d020cee1a98e716784683e9fbe27",
+    "multilingual": "0081bba4f9e438968c203194779ed9a4382bbd9109e8a5df8bcbfde7bb27e2a0",
+    "html_legacy": "e656e82362cde801f5ba9bf38f9157a7bc4139186ca8a5dc43ec6c3f21577dd7",
+    "fusion": "1f147789310522fdb21bb81194befdf05c2f407216a45c58557556b385d405ef"
+  }
+}

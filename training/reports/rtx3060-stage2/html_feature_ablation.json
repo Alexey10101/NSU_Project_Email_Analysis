@@ -1,0 +1,325 @@
+{
+  "feature_sets": {
+    "markup": [
+      "tags_count",
+      "tables_count",
+      "inline_style_ratio",
+      "hidden_elements_count",
+      "comments_count",
+      "images_count",
+      "emphasis_ratio",
+      "text_tag_ratio"
+    ],
+    "links_and_headers": [
+      "links_count",
+      "unique_domains_count",
+      "ip_links_count",
+      "tracking_links_count",
+      "url_mismatch_count",
+      "headers_count",
+      "received_count",
+      "has_mailer",
+      "has_list_unsubscribe",
+      "reply_to_mismatch"
+    ],
+    "visible_text": [
+      "visible_word_count",
+      "visible_avg_sentence_len",
+      "visible_vocab_ttr"
+    ]
+  },
+  "variants": {
+    "all_features": {
+      "validation": {
+        "precision": 0.631578947368421,
+        "recall": 0.27906976744186046,
+        "f1": 0.3870967741935483,
+        "roc_auc": 0.5880543537047053,
+        "fpr": 0.16279069767441862,
+        "accuracy": 0.5581395348837209,
+        "brier": 0.24728379858694904,
+        "confusion": {
+          "tp": 24.0,
+          "fp": 14.0,
+          "fn": 62.0,
+          "tn": 72.0
+        }
+      },
+      "features": [
+        "tags_count",
+        "tables_count",
+        "inline_style_ratio",
+        "hidden_elements_count",
+        "comments_count",
+        "images_count",
+        "links_count",
+        "unique_domains_count",
+        "ip_links_count",
+        "tracking_links_count",
+        "url_mismatch_count",
+        "headers_count",
+        "received_count",
+        "has_mailer",
+        "has_list_unsubscribe",
+        "reply_to_mismatch",
+        "visible_word_count",
+        "visible_avg_sentence_len",
+        "visible_vocab_ttr",
+        "emphasis_ratio",
+        "text_tag_ratio"
+      ],
+      "historical": {
+        "groups": 7,
+        "n": 21,
+        "test": {
+          "precision": 0.5555555555555556,
+          "recall": 0.35714285714285715,
+          "f1": 0.43478260869565216,
+          "roc_auc": 0.5102040816326531,
+          "fpr": 0.2857142857142857,
+          "accuracy": 0.5357142857142857,
+          "brier": 0.250974984407313,
+          "confusion": {
+            "tp": 2.5,
+            "fp": 2.0,
+            "fn": 4.5,
+            "tn": 5.0
+          }
+        }
+      },
+      "PASTED rendered": {
+        "groups": 100,
+        "n": 200,
+        "test": {
+          "precision": 0.6511627906976745,
+          "recall": 0.28,
+          "f1": 0.39160839160839167,
+          "roc_auc": 0.6023,
+          "fpr": 0.15,
+          "accuracy": 0.565,
+          "brier": 0.2468022559732873,
+          "confusion": {
+            "tp": 28.0,
+            "fp": 15.0,
+            "fn": 72.0,
+            "tn": 85.0
+          }
+        }
+      }
+    },
+    "without_markup": {
+      "validation": {
+        "precision": 0.575,
+        "recall": 0.26744186046511625,
+        "f1": 0.365079365079365,
+        "roc_auc": 0.5756489994591671,
+        "fpr": 0.19767441860465115,
+        "accuracy": 0.5348837209302325,
+        "brier": 0.2484694755060863,
+        "confusion": {
+          "tp": 23.0,
+          "fp": 17.0,
+          "fn": 63.0,
+          "tn": 69.0
+        }
+      },
+      "features": [
+        "links_count",
+        "unique_domains_count",
+        "ip_links_count",
+        "tracking_links_count",
+        "url_mismatch_count",
+        "headers_count",
+        "received_count",
+        "has_mailer",
+        "has_list_unsubscribe",
+        "reply_to_mismatch",
+        "visible_word_count",
+        "visible_avg_sentence_len",
+        "visible_vocab_ttr"
+      ],
+      "historical": {
+        "groups": 7,
+        "n": 21,
+        "test": {
+          "precision": 0.5,
+          "recall": 0.42857142857142855,
+          "f1": 0.4615384615384615,
+          "roc_auc": 0.4897959183673469,
+          "fpr": 0.42857142857142855,
+          "accuracy": 0.5,
+          "brier": 0.25111112190204915,
+          "confusion": {
+            "tp": 3.0,
+            "fp": 3.0,
+            "fn": 4.0,
+            "tn": 4.0
+          }
+        }
+      },
+      "PASTED rendered": {
+        "groups": 100,
+        "n": 200,
+        "test": {
+          "precision": 0.6382978723404256,
+          "recall": 0.3,
+          "f1": 0.4081632653061224,
+          "roc_auc": 0.6025,
+          "fpr": 0.17,
+          "accuracy": 0.565,
+          "brier": 0.24766919468476872,
+          "confusion": {
+            "tp": 30.0,
+            "fp": 17.0,
+            "fn": 70.0,
+            "tn": 83.0
+          }
+        }
+      }
+    },
+    "without_links_and_headers": {
+      "validation": {
+        "precision": 0.631578947368421,
+        "recall": 0.27906976744186046,
+        "f1": 0.3870967741935483,
+        "roc_auc": 0.5869050838290968,
+        "fpr": 0.16279069767441862,
+        "accuracy": 0.5581395348837209,
+        "brier": 0.24727368281157822,
+        "confusion": {
+          "tp": 24.0,
+          "fp": 14.0,
+          "fn": 62.0,
+          "tn": 72.0
+        }
+      },
+      "features": [
+        "tags_count",
+        "tables_count",
+        "inline_style_ratio",
+        "hidden_elements_count",
+        "comments_count",
+        "images_count",
+        "visible_word_count",
+        "visible_avg_sentence_len",
+        "visible_vocab_ttr",
+        "emphasis_ratio",
+        "text_tag_ratio"
+      ],
+      "historical": {
+        "groups": 7,
+        "n": 21,
+        "test": {
+          "precision": 0.5,
+          "recall": 0.42857142857142855,
+          "f1": 0.4615384615384615,
+          "roc_auc": 0.5306122448979592,
+          "fpr": 0.42857142857142855,
+          "accuracy": 0.5,
+          "brier": 0.25107103629662375,
+          "confusion": {
+            "tp": 3.0,
+            "fp": 3.0,
+            "fn": 4.0,
+            "tn": 4.0
+          }
+        }
+      },
+      "PASTED rendered": {
+        "groups": 100,
+        "n": 200,
+        "test": {
+          "precision": 0.6511627906976745,
+          "recall": 0.28,
+          "f1": 0.39160839160839167,
+          "roc_auc": 0.6013,
+          "fpr": 0.15,
+          "accuracy": 0.565,
+          "brier": 0.246813222921916,
+          "confusion": {
+            "tp": 28.0,
+            "fp": 15.0,
+            "fn": 72.0,
+            "tn": 85.0
+          }
+        }
+      }
+    },
+    "without_visible_text": {
+      "validation": {
+        "precision": 0.5294117647058824,
+        "recall": 0.20930232558139536,
+        "f1": 0.3,
+        "roc_auc": 0.5142306652244456,
+        "fpr": 0.18604651162790697,
+        "accuracy": 0.5116279069767442,
+        "brier": 0.24988985770397226,
+        "confusion": {
+          "tp": 18.0,
+          "fp": 16.0,
+          "fn": 68.0,
+          "tn": 70.0
+        }
+      },
+      "features": [
+        "tags_count",
+        "tables_count",
+        "inline_style_ratio",
+        "hidden_elements_count",
+        "comments_count",
+        "images_count",
+        "links_count",
+        "unique_domains_count",
+        "ip_links_count",
+        "tracking_links_count",
+        "url_mismatch_count",
+        "headers_count",
+        "received_count",
+        "has_mailer",
+        "has_list_unsubscribe",
+        "reply_to_mismatch",
+        "emphasis_ratio",
+        "text_tag_ratio"
+      ],
+      "historical": {
+        "groups": 7,
+        "n": 21,
+        "test": {
+          "precision": 0.5,
+          "recall": 0.42857142857142855,
+          "f1": 0.4615384615384615,
+          "roc_auc": 0.5459183673469388,
+          "fpr": 0.42857142857142855,
+          "accuracy": 0.5,
+          "brier": 0.24985840840533036,
+          "confusion": {
+            "tp": 3.0,
+            "fp": 3.0,
+            "fn": 4.0,
+            "tn": 4.0
+          }
+        }
+      },
+      "PASTED rendered": {
+        "groups": 100,
+        "n": 200,
+        "test": {
+          "precision": 0.5,
+          "recall": 0.11,
+          "f1": 0.18032786885245902,
+          "roc_auc": 0.50805,
+          "fpr": 0.11,
+          "accuracy": 0.5,
+          "brier": 0.2499931389787361,
+          "confusion": {
+            "tp": 11.0,
+            "fp": 11.0,
+            "fn": 89.0,
+            "tn": 89.0
+          }
+        }
+      }
+    }
+  },
+  "scope": "all comparisons use the same fixed data, each threshold fitted on validation"
+}

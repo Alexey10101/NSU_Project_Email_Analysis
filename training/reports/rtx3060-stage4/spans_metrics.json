@@ -1,0 +1,101 @@
+{
+  "validation": {
+    "precision": 0.8717948717948718,
+    "recall": 0.8095238095238095,
+    "f1": 0.8395061728395062,
+    "roc_auc": 0.9019274376417233,
+    "fpr": 0.11904761904761904,
+    "accuracy": 0.8452380952380952,
+    "brier": 0.13080928073414091,
+    "confusion": {
+      "tp": 34.0,
+      "fp": 5.0,
+      "fn": 8.0,
+      "tn": 37.0
+    }
+  },
+  "test": {
+    "precision": 0.8732394366197183,
+    "recall": 0.8611111111111112,
+    "f1": 0.8671328671328671,
+    "roc_auc": 0.9347993827160493,
+    "fpr": 0.125,
+    "accuracy": 0.8680555555555556,
+    "brier": 0.10981245673475058,
+    "confusion": {
+      "tp": 62.0,
+      "fp": 9.0,
+      "fn": 10.0,
+      "tn": 63.0
+    }
+  },
+  "counts": {
+    "train": 300,
+    "validation": 84,
+    "test": 144
+  },
+  "threshold": 0.6318516173876646,
+  "by_language": {
+    "en": {
+      "count": 144,
+      "precision": 0.8732394366197183,
+      "recall": 0.8611111111111112,
+      "f1": 0.8671328671328671,
+      "roc_auc": 0.9347993827160493,
+      "fpr": 0.125,
+      "accuracy": 0.8680555555555556,
+      "brier": 0.10981245673475058,
+      "confusion": {
+        "tp": 62.0,
+        "fp": 9.0,
+        "fn": 10.0,
+        "tn": 63.0
+      }
+    }
+  },
+  "by_source": {
+    "Humanual-Email paired": {
+      "count": 144,
+      "precision": 0.8732394366197183,
+      "recall": 0.8611111111111112,
+      "f1": 0.8671328671328671,
+      "roc_auc": 0.9347993827160493,
+      "fpr": 0.125,
+      "accuracy": 0.8680555555555556,
+      "brier": 0.10981245673475058,
+      "confusion": {
+        "tp": 62.0,
+        "fp": 9.0,
+        "fn": 10.0,
+        "tn": 63.0
+      }
+    }
+  },
+  "localization": {
+    "char_f1": 0.7293771817012676,
+    "char_precision": 0.8722718617255016,
+    "char_recall": 0.626710166280783,
+    "confusion": {
+      "tp": 5955,
+      "fp": 872,
+      "fn": 3547,
+      "tn": 33047
+    }
+  },
+  "task": "spans",
+  "dataset_sha256": "915f5115bf8a3736cb6cf4a3146d16fdb246123f0a1b9f166833976fcfec5f5a",
+  "settings": {
+    "task": "spans",
+    "model": "Z:\\DW1\\stage4\\combined\\spans",
+    "revision": null,
+    "max_length": 192,
+    "batch_size": 3,
+    "accumulate": 4,
+    "epochs": 2,
+    "lr": 8e-06,
+    "seed": 42
+  },
+  "seconds": 54.26,
+  "model": "Z:\\DW1\\stage4\\combined\\spans",
+  "meets_quality_target": true
+}

@@ -1,0 +1,106 @@
+{
+  "validation": {
+    "precision": 0.8,
+    "recall": 0.7555555555555555,
+    "f1": 0.7771428571428571,
+    "roc_auc": 0.8218518518518518,
+    "fpr": 0.18888888888888888,
+    "accuracy": 0.7833333333333333,
+    "brier": 0.16935910812871635,
+    "confusion": {
+      "tp": 68.0,
+      "fp": 17.0,
+      "fn": 22.0,
+      "tn": 73.0
+    }
+  },
+  "test": {
+    "precision": 0.7227722772277227,
+    "recall": 0.8111111111111111,
+    "f1": 0.7643979057591622,
+    "roc_auc": 0.808395061728395,
+    "fpr": 0.3111111111111111,
+    "accuracy": 0.75,
+    "brier": 0.17745271266113585,
+    "confusion": {
+      "tp": 73.0,
+      "fp": 28.0,
+      "fn": 17.0,
+      "tn": 62.0
+    }
+  },
+  "counts": {
+    "train": 840,
+    "validation": 180,
+    "test": 180
+  },
+  "threshold": 0.5958198290108438,
+  "by_language": {
+    "en": {
+      "count": 90,
+      "precision": 0.6557377049180327,
+      "recall": 0.8888888888888888,
+      "f1": 0.7547169811320755,
+      "roc_auc": 0.7866666666666666,
+      "fpr": 0.4666666666666667,
+      "accuracy": 0.7111111111111111,
+      "brier": 0.2023743092256017,
+      "confusion": {
+        "tp": 40.0,
+        "fp": 21.0,
+        "fn": 5.0,
+        "tn": 24.0
+      }
+    },
+    "ru": {
+      "count": 90,
+      "precision": 0.825,
+      "recall": 0.7333333333333333,
+      "f1": 0.776470588235294,
+      "roc_auc": 0.8538271604938271,
+      "fpr": 0.15555555555555556,
+      "accuracy": 0.7888888888888889,
+      "brier": 0.15253111609666997,
+      "confusion": {
+        "tp": 33.0,
+        "fp": 7.0,
+        "fn": 12.0,
+        "tn": 38.0
+      }
+    }
+  },
+  "by_source": {
+    "llmtrace": {
+      "count": 180,
+      "precision": 0.7227722772277227,
+      "recall": 0.8111111111111111,
+      "f1": 0.7643979057591622,
+      "roc_auc": 0.808395061728395,
+      "fpr": 0.3111111111111111,
+      "accuracy": 0.75,
+      "brier": 0.17745271266113585,
+      "confusion": {
+        "tp": 73.0,
+        "fp": 28.0,
+        "fn": 17.0,
+        "tn": 62.0
+      }
+    }
+  },
+  "task": "multilingual",
+  "dataset_sha256": "95ec140db78e83d85e8c8043aa7f0d58eb4148ce670bcd119e35f2a1f0ed9d6b",
+  "settings": {
+    "task": "multilingual",
+    "model": "FacebookAI/xlm-roberta-base",
+    "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "max_length": 192,
+    "batch_size": 4,
+    "accumulate": 4,
+    "epochs": 3,
+    "lr": 2e-05,
+    "seed": 42
+  },
+  "seconds": 89.42,
+  "model": "FacebookAI/xlm-roberta-base",
+  "meets_quality_target": false
+}
