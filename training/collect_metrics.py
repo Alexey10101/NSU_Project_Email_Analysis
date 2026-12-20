@@ -400,14 +400,14 @@ def main():
     directory = ROOT / "training" / "metrics"
     if args.check:
         stale = [name for name, body in files.items() if not (directory / name).is_file()
-                 or (directory / name).read_bytes() != body]
+                 or (directory / name).read_bytes().replace(b"\r\n", b"\n") != body]
         if stale:
             parser.exit(1, "Каталог устарел: " + ", ".join(stale) + "\n")
     else:
         directory.mkdir(parents=True, exist_ok=True)
         for name, body in files.items():
             path = directory / name
-            if path.is_file() and path.read_bytes() == body:
+            if path.is_file() and path.read_bytes().replace(b"\r\n", b"\n") == body:
                 continue
             temporary = path.with_suffix(path.suffix + ".tmp")
             temporary.write_bytes(body)
