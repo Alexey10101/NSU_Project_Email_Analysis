@@ -1,4 +1,4 @@
-"""Package the optional plain-text profile and verify it through actual MIME decoding."""
+"""сохранение дополнительного профиля для обычного текста и проверка на декодированных MIME-письмах."""
 import argparse
 import json
 from pathlib import Path

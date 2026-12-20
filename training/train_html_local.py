@@ -1,4 +1,4 @@
-"""Experimental HTML edit classifier. Only decoded text and DOM features, no MIME metadata."""
+"""экспериментальный классификатор правок HTML по декодированному тексту и признакам DOM."""
 import argparse
 import hashlib
 import sys

@@ -1,4 +1,4 @@
-"""Calibrate on older originals only. Evaluate the locked RU/EN text profile once on July."""
+"""калибровка по старым оригиналам и одна проверка готового профиля для русского и английского на июльских письмах."""
 import argparse
 import hashlib
 import json
@@ -32,7 +32,7 @@ def calibrate(models, reports):
         k = math.ceil(.85 * (n + 1))
         if k > n or n < 60:
             raise ValueError("insufficient controls")
-        # Six-decimal probabilities: first representable score above the empirical quantile.
+        # берём ближайшую оценку выше эмпирического квантиля с точностью до шести знаков.
         t = round(sorted(values)[k-1] + .000001, 6)
         if t > 1:
             raise ValueError("no feasible threshold")
@@ -99,7 +99,7 @@ def evaluate(models, reports):
         m, l = measure(sub)
         report["by_language"][lang] = dict(count=len(sub), groups=len(sub)//2, localization=l, threshold=threshold, **m)
     save_json(reports / "july_spans.json", report)
-    # Frozen April threshold on identical July scores. No change to predictions or weights.
+    # применяем апрельский порог к тем же июльским оценкам с готовыми предсказаниями и весами.
     threshold = json.loads((models / "spans/metadata.json").read_text("utf8"))["document_calibration"]["threshold"]
     for row in rows:
         row["score"]["verdict"] = "AI-Edited" if row["score"]["ai_index"] >= threshold else "Human-Written"

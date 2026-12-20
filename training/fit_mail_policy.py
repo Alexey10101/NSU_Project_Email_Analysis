@@ -1,4 +1,4 @@
-"""Freeze a multimodal profile using April, the old fusion validation and new validation images."""
+"""подбор и сохранение профиля по апрельским письмам, прежней валидации ансамбля и новым изображениям."""
 import argparse
 from collections import defaultdict
 import hashlib
@@ -89,12 +89,12 @@ def fit(source, profile_dir, target):
         values = dict(lang=lang, long_html=bool(parsed.text_html and len(text.split()) > 180), spans=analyze_text(text,"spans",source)["ai_index"],
                       html_local=html_score(parsed,source), image_net=max(pics,default=None))
         validation.append((values,r["target"],r["weight"]))
-    # Background risk of false alarms from attachments, independent of email text.
+    # оцениваем долю ложных срабатываний на вложениях отдельно от текста письма.
     pictures = [(analyze_picture(data, source)["ai_index"], row["label"]) for row,data in images("validation")]
     policy = dict(thresholds=profile["thresholds"], regions=regions, models=meta["base_models"],
                   fallback=meta["model_sha256"], spans=profile["sha256"])
-    # Add the complete paired April validation so the legacy pilot does not dominate
-    # the assessment of short mail in either language.
+    # добавляем все апрельские пары из валидации, чтобы оценка коротких писем
+    # на обоих языках меньше зависела от прежней пробной выборки.
     april = ROOT / "datasets/stage3/mail"
     for r in json_rows(april):
         if r["split"] == "validation":
