@@ -1,4 +1,4 @@
-"""Evaluate the frozen, serialized pipeline on a disjoint month without fitting any parameters."""
+"""проверка сохранённой цепочки анализа на письмах из отдельного месяца с готовыми параметрами."""
 import argparse
 import hashlib
 import json

@@ -1,4 +1,4 @@
-"""Frozen-model benchmark on new, temporally held-out mail. No threshold fitting."""
+"""проверка готовой модели на письмах из отдельного периода с фиксированным порогом."""
 import argparse
 import hashlib
 import json

@@ -1,4 +1,4 @@
-"""Conservative English document-level split for a separate XLM-R experiment."""
+"""разбиение английских текстов по документам для отдельного эксперимента с XLM-R."""
 from collections import Counter
 import hashlib
 import json
@@ -47,7 +47,7 @@ def main():
             records.append(dict(text=row["text"], label=label, source="SeqXGPT", language="en",
                                 group="seq:"+row["id"], agent=agent, split=split))
         if split=="test":
-            # Block the complete document evaluation domain even when downsampled.
+            # исключаем весь набор оценки из обучения даже при сокращении выборки.
             for row in rows:
                 if row["domain"]==domain:
                     used.update(keys(row["text"]))

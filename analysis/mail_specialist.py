@@ -1,4 +1,4 @@
-"""Opt-in RU/EN text-only detector for plain EML. Does not change the default ensemble."""
+"""дополнительная модель для русских и английских писем EML с обычным текстом."""
 import argparse
 import hashlib
 import json

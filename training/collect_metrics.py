@@ -1,4 +1,4 @@
-"""Build the DW-1 model metrics catalog from the saved training reports."""
+"""сбор метрик моделей DW-1 из сохранённых отчётов об обучении и проверке."""
 
 import argparse
 import csv

@@ -1,4 +1,4 @@
-"""Opt-in signal-specific thresholds for the stage 4 model directory."""
+"""дополнительные пороги по отдельным признакам для моделей четвёртого этапа."""
 import json
 from functools import lru_cache
 
@@ -40,7 +40,7 @@ def signals(report, parsed, root):
 
 
 def combine(data, policy):
-    """Align each decision boundary to 0.5. Output is a ranking score, not a posterior."""
+    """приводим все пороги к 0.5 и получаем балл для ранжирования."""
     text_limit = policy["thresholds"].get(data["lang"])
     if text_limit is None or data["spans"] is None:
         return None

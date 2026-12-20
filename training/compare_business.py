@@ -1,4 +1,4 @@
-"""Paired business benchmark, identical validation protocol before and after fine-tuning."""
+"""проверка на парах деловых писем по одной схеме до и после дообучения."""
 import argparse
 import json
 from pathlib import Path

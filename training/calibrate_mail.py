@@ -1,4 +1,4 @@
-"""Conservative calibration on April, then a single fixed-threshold check on May."""
+"""калибровка с ограничением ложных срабатываний на апрельских письмах и одна проверка порога на майских."""
 import argparse
 import json
 import sys
@@ -62,7 +62,7 @@ def run(task, models, output, reports):
     meta["smoothing_radius"] = radius
     char_val = None
     if task == "spans":
-        # Pick an operating point on all validation characters. Keep the original monotone mapping.
+        # подбираем порог по всем символам валидации с исходным монотонным преобразованием.
         base = meta["calibration"]
         def measure(t):
             c = dict(base, threshold=t)

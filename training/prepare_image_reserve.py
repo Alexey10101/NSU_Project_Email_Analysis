@@ -1,4 +1,4 @@
-"""Select unseen Tiny-GenImage attachments from the pinned offline parquet cache."""
+"""отбор новых вложений Tiny-GenImage из локального кэша фиксированной версии parquet."""
 import argparse
 import json
 import random

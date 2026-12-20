@@ -1,4 +1,4 @@
-"""Collect historical, unedited negative controls outside all paired splits."""
+"""сбор старых писем без правок для контрольной выборки вне всех парных разбиений."""
 from pathlib import Path
 import json
 import random

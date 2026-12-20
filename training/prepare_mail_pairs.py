@@ -1,4 +1,4 @@
-"""Build matched, month-disjoint mail pairs with a locally cached Qwen model."""
+"""подготовка пар писем локальной моделью Qwen с разбиением по месяцам."""
 import argparse
 import json
 import random

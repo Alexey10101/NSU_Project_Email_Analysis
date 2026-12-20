@@ -1,4 +1,4 @@
-"""Frozen business candidates on previously seen benchmarks. Diagnostic transfer, no fitting."""
+"""диагностическая проверка готовых моделей деловой переписки на прежних наборах."""
 import argparse
 from collections import Counter
 import sys

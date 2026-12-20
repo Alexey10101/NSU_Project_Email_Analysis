@@ -1,4 +1,4 @@
-"""Produce author- and thread-disjoint research pairs only from Humanual's training split."""
+"""подготовка пар из обучающей части Humanual с разбиением по авторам и цепочкам писем."""
 from collections import Counter
 import json
 import random
